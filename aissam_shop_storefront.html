@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AISSAM SHOP | المتجر الإلكتروني الرسمي</title>
+  <!-- استيراد خطوط Cairo للعربية و Orbitron للشعار والأرقام -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS للتخطيط السريع والمرن -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- أيقونات Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =========================================
+       متغيرات الهوية البصرية لمتجر AISSAM SHOP
+    ========================================= */
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #13131d;
+      --bg-tertiary: #1b1b29;
+      --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe;
+      --accent-pink: #ff2a6d;
+      --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-brand {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252538;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-cyan);
+    }
+
+    /* =========================================
+       التأثيرات المتحركة (CSS Animations)
+    ========================================= */
+    /* الشريط العلوي الزجاجي */
+    .glass-nav {
+      background: rgba(10, 10, 15, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* توهج الشعار */
+    .neon-text {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 15px rgba(0, 242, 254, 0.55);
+    }
+
+    /* حركة الطفو للعنصر البارز في الواجهة */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* حركة نبض التوهج الخلفي */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.08); }
+    }
+    .animate-glow {
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    /* حركة الظهور التدريجي */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* زر الدعوة لاتخاذ إجراء مع تأثير اللمعان (Shine Effect) */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+      background: var(--accent-gradient);
+      color: #050508;
+      font-weight: 800;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 24px rgba(0, 242, 254, 0.35);
+    }
+    .btn-shine::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: rotate(25deg);
+      transition: left 0.6s ease;
+    }
+    .btn-shine:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 32px rgba(0, 242, 254, 0.6);
+    }
+    .btn-shine:hover::after {
+      left: 130%;
+    }
+
+    /* بطاقة المنتج وتأثيرات التمرير */
+    .product-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                  border-color 0.3s ease,
+                  box-shadow 0.4s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0, 242, 254, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 242, 254, 0.14);
+    }
+    .product-img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.09);
+    }
+
+    /* تنسيق أزرار التصنيف النشطة */
+    .filter-btn.active {
+      background: var(--accent-gradient);
+      color: #050508;
+      font-weight: 800;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(0, 242, 254, 0.35);
+    }
+
+    /* إشعار منبثق (Toast) */
+    @keyframes slideInToast {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideInToast 0.35s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-black">
+
+  <!-- =========================================
+       1. الشريط العلوي الثابت (Glassmorphic Navbar)
+  ========================================= -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- الشعار -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-black font-black font-brand text-xl shadow-lg shadow-cyan-500/30 group-hover:rotate-6 transition-transform">
+          A
+        </div>
+        <div class="font-brand text-xl sm:text-2xl font-black tracking-wider text-white">
+          AISSAM <span class="neon-text">SHOP</span>
+        </div>
+      </a>
+
+      <!-- روابط التنقل -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-gray-300">
+        <a href="#home" class="hover:text-cyan-400 transition-colors">الرئيسية</a>
+        <a href="#products" class="hover:text-cyan-400 transition-colors">المنتجات</a>
+        <a href="#offers" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
+          <span>العروض الحصرية</span>
+          <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+        </a>
+        <a href="#features" class="hover:text-cyan-400 transition-colors">مميزاتنا</a>
+      </nav>
+
+      <!-- أزرار التفاعل (البحث + السلة) -->
+      <div class="flex items-center gap-3">
+        <!-- زر السلة التفاعلي -->
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#161624] border border-cyan-400/40 text-cyan-400 hover:bg-cyan-400 hover:text-black font-bold text-sm transition-all duration-300 shadow-md hover:shadow-cyan-400/40 cursor-pointer">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span class="hidden sm:inline">السلة</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center w-6 h-6 text-xs font-black rounded-full bg-cyan-400 text-black font-brand">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================
+       2. القسم الرئيسي (Hero Section)
+  ========================================= -->
+  <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+    <!-- إضاءة خلفية نيون -->
+    <div class="absolute top-10 right-1/4 w-96 h-96 bg-cyan-500/15 rounded-full blur-[130px] pointer-events-none animate-glow"></div>
+    <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- النصوص وزر الدعوة لاتخاذ إجراء -->
+        <div class="lg:col-span-7 text-center lg:text-right fade-in-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 text-xs sm:text-sm font-bold mb-6">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>تشكيلة 2026 الحصرية • توصيل مجاني وسريع</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+            ارتقِ بأسلوب حياتك مع <br />
+            <span class="font-brand neon-text tracking-wide">AISSAM SHOP</span>
+          </h1>
+
+          <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            وجهتك الأولى لأحدث الإلكترونيات، الإكسسوارات الذكية، والأزياء العصرية بجودة مضمونة وأسعار تنافسية. اطلب الآن وادفع نقداً عند استلام منتجك!
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#products" class="btn-shine w-full sm:w-auto px-8 py-4 rounded-full text-base flex items-center justify-center gap-2">
+              <span>تسوق الآن</span>
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </a>
+            <a href="#offers" class="w-full sm:w-auto px-8 py-4 rounded-full bg-[#161624] hover:bg-[#1f1f33] border border-white/10 text-white font-bold text-base transition-all flex items-center justify-center gap-2">
+              <i data-lucide="zap" class="w-5 h-5 text-cyan-400"></i>
+              <span>عروض اليوم (-30%)</span>
+            </a>
+          </div>
+
+          <!-- إحصائيات سريعة للثقة -->
+          <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 mt-12 pt-8 border-t border-white/10">
+            <div>
+              <div class="font-brand text-2xl font-black text-white">+5,000</div>
+              <div class="text-xs text-gray-400 mt-1">زبون سعيد</div>
+            </div>
+            <div>
+              <div class="font-brand text-2xl font-black text-cyan-400">24/48h</div>
+              <div class="text-xs text-gray-400 mt-1">توصيل سريع</div>
+            </div>
+            <div>
+              <div class="font-brand text-2xl font-black text-white">100%</div>
+              <div class="text-xs text-gray-400 mt-1">دفع عند الاستلام</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- البطاقة البصرية العائمة في الواجهة -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md animate-float">
+            <!-- إطار متوهج -->
+            <div class="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-3xl blur opacity-30"></div>
+            <div class="relative bg-[#13131d] border border-white/10 rounded-3xl p-6 shadow-2xl">
+              <div class="flex justify-between items-center mb-4">
+                <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-400 text-xs font-extrabold border border-pink-500/30">الأكثر طلباً 🔥</span>
+                <span class="font-brand text-xs text-gray-400">EDITION 2026</span>
+              </div>
+              
+              <div class="relative h-64 rounded-2xl overflow-hidden bg-[#0c0c14] flex items-center justify-center mb-5">
+                <img 
+                  src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=80" 
+                  onerror="this.src='https://placehold.co/600x500/13131d/00f2fe?text=AISSAM+ULTRA+WATCH'"
+                  alt="ساعة ذكية احترافية" 
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute bottom-3 left-3 bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-cyan-400/30">
+                  <span class="font-brand text-cyan-400 font-black text-lg">349 DH</span>
+                  <span class="text-xs text-gray-400 line-through mr-1.5">499 DH</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-bold text-lg text-white">ساعة Aissam Ultra Pro</h3>
+                  <p class="text-xs text-gray-400">مقاومة للماء • شاشة AMOLED</p>
+                </div>
+                <button onclick="addToCart(1)" class="p-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-black font-bold transition-transform active:scale-95 cursor-pointer" title="أضف للسلة">
+                  <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       3. شريط البحث والتصنيفات + شبكة المنتجات
+  ========================================= -->
+  <section id="products" class="py-16 lg:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- عنوان القسم -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-cyan-400 font-bold text-sm tracking-wider uppercase">تشكيلة مختارة بعناية</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-2 mb-4">اكتشف منتجات <span class="font-brand text-cyan-400">AISSAM SHOP</span></h2>
+        <p class="text-gray-400 text-sm sm:text-base">اختر الفئة المناسبة لك أو ابحث مباشرة عن منتجك المفضل</p>
+      </div>
+
+      <!-- شريط البحث والتصفية -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-[#13131d] p-4 rounded-2xl border border-white/10">
+        <!-- أزرار التصنيف -->
+        <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto" id="category-filters">
+          <button onclick="filterCategory('all', this)" class="filter-btn active px-5 py-2.5 rounded-xl border border-white/10 text-sm font-bold text-gray-300 hover:border-cyan-400/50 transition-all cursor-pointer">الكل</button>
+          <button onclick="filterCategory('electronics', this)" class="filter-btn px-5 py-2.5 rounded-xl border border-white/10 text-sm font-bold text-gray-300 hover:border-cyan-400/50 transition-all cursor-pointer">إلكترونيات</button>
+          <button onclick="filterCategory('accessories', this)" class="filter-btn px-5 py-2.5 rounded-xl border border-white/10 text-sm font-bold text-gray-300 hover:border-cyan-400/50 transition-all cursor-pointer">إكسسوارات</button>
+          <button onclick="filterCategory('fashion', this)" class="filter-btn px-5 py-2.5 rounded-xl border border-white/10 text-sm font-bold text-gray-300 hover:border-cyan-400/50 transition-all cursor-pointer">أزياء</button>
+        </div>
+
+        <!-- حقل البحث -->
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="handleSearch(this.value)"
+            placeholder="ابحث عن منتج..." 
+            class="w-full bg-[#0a0a0f] border border-white/10 focus:border-cyan-400 rounded-xl py-2.5 pr-10 pl-4 text-sm text-white placeholder-gray-500 outline-none transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- شبكة عرض المنتجات -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- يتم توليد بطاقات المنتجات تلقائياً عبر JavaScript -->
+      </div>
+
+      <!-- رسالة في حال عدم وجود نتائج -->
+      <div id="empty-search" class="hidden text-center py-16">
+        <i data-lucide="package-search" class="w-14 h-14 text-gray-600 mx-auto mb-3"></i>
+        <h3 class="text-xl font-bold text-gray-300">عذراً، لم نجد منتجات مطابقة لبحثك</h3>
+        <button onclick="resetFilters()" class="mt-4 px-6 py-2 rounded-xl bg-cyan-400/15 text-cyan-400 font-bold text-sm hover:bg-cyan-400 hover:text-black transition-all cursor-pointer">عرض جميع المنتجات</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================
+       4. بانر العروض الحصرية (Promo Banner)
+  ========================================= -->
+  <section id="offers" class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#131322] via-[#171c2e] to-[#0f172a] border border-cyan-400/30 p-8 sm:p-12 shadow-2xl">
+      <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-lg bg-pink-500 text-white text-xs font-black mb-3">عرض لفترة محدودة</span>
+          <h3 class="text-2xl sm:text-4xl font-black text-white mb-3">احصل على توصيل مجاني عند طلب منتجين أو أكثر!</h3>
+          <p class="text-gray-300 text-sm sm:text-base max-w-xl">استفد من التخفيضات الكبرى في متجر AISSAM SHOP مع إمكانية فحص المنتج قبل الدفع.</p>
+        </div>
+        <a href="#products" class="btn-shine px-8 py-4 rounded-2xl text-base whitespace-nowrap">
+          اغتنم العرض الآن
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       5. قسم الثقة والمميزات (Trust Badges)
+  ========================================= -->
+  <section id="features" class="py-16 border-t border-white/10 bg-[#0d0d14]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="bg-[#13131d] p-7 rounded-2xl border border-white/5 flex items-start gap-4 hover:border-cyan-400/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-cyan-400/10 text-cyan-400 flex items-center justify-center shrink-0">
+            <i data-lucide="truck" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg text-white mb-1">توصيل سريع لجميع المدن</h4>
+            <p class="text-sm text-gray-400 leading-relaxed">شحن سريع وموثوق إلى باب منزلك في جميع المدن المغربية خلال 24 إلى 48 ساعة.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#13131d] p-7 rounded-2xl border border-white/5 flex items-start gap-4 hover:border-cyan-400/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-cyan-400/10 text-cyan-400 flex items-center justify-center shrink-0">
+            <i data-lucide="banknote" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg text-white mb-1">الدفع نقداً عند الاستلام</h4>
+            <p class="text-sm text-gray-400 leading-relaxed">لا حاجة لبطاقة بنكية! اطلب منتجك الآن ولا تدفع أي درهم حتى تتسلمه وتعاينه بنفسك.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#13131d] p-7 rounded-2xl border border-white/5 flex items-start gap-4 hover:border-cyan-400/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-cyan-400/10 text-cyan-400 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg text-white mb-1">ضمان الجودة والاستبدال</h4>
+            <p class="text-sm text-gray-400 leading-relaxed">جميع منتجات AISSAM SHOP تخضع لفحص الجودة مع إمكانية الاستبدال المجاني خلال 7 أيام.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       6. التذييل (Footer)
+  ========================================= -->
+  <footer class="bg-[#08080c] border-t border-white/10 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <div class="font-brand text-2xl font-black tracking-wider text-white mb-4">
+            AISSAM <span class="neon-text">SHOP</span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+            متجرك الإلكتروني الموثوق للتسوق العصري. نجمع بين الأناقة، التكنولوجيا، والخدمة السريعة لتجربة شراء استثنائية.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="font-bold text-white mb-4">روابط سريعة</h5>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><a href="#home" class="hover:text-cyan-400 transition-colors">الرئيسية</a></li>
+            <li><a href="#products" class="hover:text-cyan-400 transition-colors">جميع المنتجات</a></li>
+            <li><a href="#offers" class="hover:text-cyan-400 transition-colors">العروض الخاصة</a></li>
+            <li><a href="#features" class="hover:text-cyan-400 transition-colors">سياسة الاستبدال والشحن</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="font-bold text-white mb-4">تواصل معنا</h5>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i> <span dir="ltr">+212 600 000 000</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i> <span>contact@aissamshop.ma</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i> <span>الدار البيضاء، المغرب</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+        <p>© 2026 AISSAM SHOP. جميع الحقوق محفوظة.</p>
+        <p>مصمم بكل شغف لتجربة تجارة إلكترونية احترافية</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       7. نافذة المعاينة السريعة للمنتج (Quick View Modal)
+  ========================================= -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#13131d] border border-white/15 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative animate-fadeIn">
+      <button onclick="closeQuickView()" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-cyan-400 hover:text-black flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="quick-view-content" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- يتم تعبئته ديناميكياً -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       8. القائمة الجانبية للسلة ونموذج الطلب (Cart & COD Drawer)
+  ========================================= -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  
+  <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-[#11111a] border-r border-white/10 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    
+    <!-- رأس السلة -->
+    <div class="p-5 border-b border-white/10 flex items-center justify-between bg-[#151522]">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-cyan-400"></i>
+        <h3 class="font-bold text-lg text-white">سلة المشتريات</h3>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-red-500/20 hover:text-red-400 flex items-center justify-center text-gray-400 transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- محتوى السلة القابل للتمرير -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+      
+      <!-- قائمة المنتجات المضافة -->
+      <div id="cart-items-container" class="space-y-3">
+        <!-- يتم تعبئته ديناميكياً -->
+      </div>
+
+      <!-- نموذج الدفع عند الاستلام (يظهر عند وجود منتجات في السلة) -->
+      <div id="checkout-form-section" class="hidden pt-5 border-t border-white/10">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+          <h4 class="font-bold text-base text-white">معلومات التوصيل (الدفع عند الاستلام)</h4>
+        </div>
+
+        <form id="cod-form" onsubmit="submitOrder(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">الاسم الكامل *</label>
+            <input type="text" id="cust-name" required placeholder="مثال: عصام العلمي" class="w-full bg-[#0a0a0f] border border-white/10 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">رقم الهاتف (واتساب) *</label>
+            <input type="tel" id="cust-phone" required placeholder="06XXXXXXXX" dir="ltr" class="w-full bg-[#0a0a0f] border border-white/10 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white text-right outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">المدينة *</label>
+            <select id="cust-city" required class="w-full bg-[#0a0a0f] border border-white/10 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+              <option value="">اختر مدينتك...</option>
+              <option value="الدار البيضاء">الدار البيضاء</option>
+              <option value="الرباط">الرباط</option>
+              <option value="مراكش">مراكش</option>
+              <option value="طنجة">طنجة</option>
+              <option value="فاس">فاس</option>
+              <option value="أكادير">أكادير</option>
+              <option value="مكناس">مكناس</option>
+              <option value="وجدة">وجدة</option>
+              <option value="مدينة أخرى">مدينة أخرى</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">العنوان بالتفصيل *</label>
+            <input type="text" id="cust-address" required placeholder="الحي، الشارع، رقم المنزل..." class="w-full bg-[#0a0a0f] border border-white/10 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <button type="submit" class="btn-shine w-full py-3.5 rounded-xl text-base mt-2 flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            <span>تأكيد الطلب الآن</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- رسالة نجاح الطلب (تظهر بعد إرسال النموذج) -->
+      <div id="order-success-box" class="hidden bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-5 text-center space-y-3">
+        <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+          <i data-lucide="check" class="w-8 h-8"></i>
+        </div>
+        <h4 class="font-black text-lg text-emerald-400">تم استلام طلبك بنجاح!</h4>
+        <p id="order-summary-text" class="text-xs text-gray-300 leading-relaxed"></p>
+        <button onclick="resetAfterOrder()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-sm hover:bg-emerald-400 transition-colors cursor-pointer">
+          مواصلة التسوق
+        </button>
+      </div>
+
+    </div>
+
+    <!-- تذييل السلة والمجموع -->
+    <div id="cart-footer" class="p-5 border-t border-white/10 bg-[#151522] hidden">
+      <div class="flex justify-between items-center text-sm text-gray-400 mb-1.5">
+        <span>التوصيل:</span>
+        <span class="text-emerald-400 font-bold">مجاني (0 DH)</span>
+      </div>
+      <div class="flex justify-between items-center text-lg font-black text-white">
+        <span>المجموع الإجمالي:</span>
+        <span id="cart-total-price" class="font-brand text-cyan-400 text-xl">0 DH</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- حاوية الإشعارات المنبثقة (Toast Container) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================
+       المنطق البرمجي التفاعلي (JavaScript)
+  ========================================= -->
+  <script>
+    // 1. قاعدة بيانات المنتجات الافتراضية لمتجر AISSAM SHOP
+    const products = [
+      {
+        id: 1,
+        name: "ساعة Aissam Ultra Pro الذكية",
+        category: "electronics",
+        categoryLabel: "إلكترونيات",
+        price: 349,
+        oldPrice: 499,
+        discount: "-30%",
+        image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=80",
+        description: "ساعة ذكية بشاشة AMOLED عالية الوضوح، تدعم المكالمات، تتبع نبضات القلب والرياضة، مع بطارية تدوم حتى 10 أيام."
+      },
+      {
+        id: 2,
+        name: "سماعات لاسلكية عازلة للضوضاء ANC",
+        category: "electronics",
+        categoryLabel: "إلكترونيات",
+        price: 279,
+        oldPrice: 390,
+        discount: "-28%",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80",
+        description: "صوت نقي بتقنية Bass العميقة وعزل الضوضاء المحيطة، مثالية للألعاب، الرياضة، والمكالمات اليومية."
+      },
+      {
+        id: 3,
+        name: "حقيبة ظهر عصرية ضد الماء",
+        category: "accessories",
+        categoryLabel: "إكسسوارات",
+        price: 229,
+        oldPrice: 320,
+        discount: "-25%",
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+        description: "تصميم أنيق مقاوم للماء والخدوش مع منفذ شحن USB مدمج ومساحة مخصصة للحاسوب المحمول."
+      },
+      {
+        id: 4,
+        name: "نظارات شمسية كلاسيك Polarized",
+        category: "accessories",
+        categoryLabel: "إكسسوارات",
+        price: 169,
+        oldPrice: 250,
+        discount: "-32%",
+        image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=80",
+        description: "عدسات مستقطبة لحماية العين من الأشعة فوق البنفسجية بإطار معدني خفيف الوزن وعصري."
+      },
+      {
+        id: 5,
+        name: "حذاء رياضي Urban Runner الأسود",
+        category: "fashion",
+        categoryLabel: "أزياء",
+        price: 389,
+        oldPrice: 520,
+        discount: "-25%",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+        description: "نعل طبي مرن لراحة قصوى طوال اليوم مع تصميم رياضي يناسب جميع الإطلالات الكاجوال."
+      },
+      {
+        id: 6,
+        name: "جاكيت Bomber مقاوم للرياح",
+        category: "fashion",
+        categoryLabel: "أزياء",
+        price: 329,
+        oldPrice: 450,
+        discount: "-27%",
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80",
+        description: "خامة ممتازة تجمع بين الدفء والخفة مع قصة عصرية تناسب فصلي الخريف والشتاء."
+      }
+    ];
+
+    // حالة التطبيق
+    let cart = [];
+    let currentCategory = "all";
+    let searchQuery = "";
+
+    // تهيئة الصفحة عند التحميل
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProducts();
+      updateCartUI();
+      lucide.createIcons();
+    });
+
+    // 2. عرض المنتجات في الشبكة
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const emptyState = document.getElementById("empty-search");
+
+      const filtered = products.filter(p => {
+        const matchesCat = currentCategory === "all" || p.category === currentCategory;
+        const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              p.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map(product => `
+        <div class="product-card flex flex-col justify-between overflow-hidden group">
+          <div>
+            <!-- حاوية الصورة -->
+            <div class="relative h-64 bg-[#0c0c14] overflow-hidden">
+              <span class="absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-[#ff2a6d] text-white text-xs font-black shadow-lg">
+                ${product.discount}
+              </span>
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-gray-300 text-xs font-semibold border border-white/10">
+                ${product.categoryLabel}
+              </span>
+              
+              <img 
+                src="${product.image}" 
+                onerror="this.src='https://placehold.co/600x500/13131d/00f2fe?text=AISSAM+SHOP'"
+                alt="${product.name}" 
+                class="product-img w-full h-full object-cover"
+              />
+
+              <!-- زر المعاينة السريعة عند التمرير -->
+              <button onclick="openQuickView(${product.id})" class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 px-4 py-2 rounded-xl bg-black/80 hover:bg-cyan-400 text-white hover:text-black text-xs font-bold backdrop-blur-md border border-white/15 flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+                <span>معاينة سريعة</span>
+              </button>
+            </div>
+
+            <!-- تفاصيل المنتج -->
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-white mb-1.5 group-hover:text-cyan-400 transition-colors">${product.name}</h3>
+              <p class="text-xs text-gray-400 line-clamp-2 mb-4 leading-relaxed">${product.description}</p>
+            </div>
+          </div>
+
+          <!-- السعر والأزرار -->
+          <div class="px-5 pb-5 pt-2 border-t border-white/5">
+            <div class="flex items-baseline justify-between mb-4">
+              <div>
+                <span class="font-brand text-xl font-black text-cyan-400">${product.price} DH</span>
+                <span class="text-xs text-gray-500 line-through mr-2">${product.oldPrice} DH</span>
+              </div>
+              <span class="text-[11px] text-emerald-400 font-semibold">متوفر في المخزون</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="addToCart(${product.id})" class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                <i data-lucide="shopping-cart" class="w-4 h-4 text-cyan-400"></i>
+                <span>أضف للسلة</span>
+              </button>
+              <button onclick="buyNow(${product.id})" class="btn-shine py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>اطلب الآن</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    // 3. التصفية والبحث
+    function filterCategory(category, btnElement) {
+      currentCategory = category;
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      btnElement.classList.add("active");
+      renderProducts();
+    }
+
+    function handleSearch(value) {
+      searchQuery = value.trim();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      currentCategory = "all";
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      const firstBtn = document.querySelector(".filter-btn");
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      if (firstBtn) firstBtn.classList.add("active");
+      renderProducts();
+    }
+
+    // 4. إدارة سلة المشتريات
+    function addToCart(productId, openDrawer = false) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      // إخفاء رسالة النجاح السابقة إن وجدت
+      document.getElementById("order-success-box").classList.add("hidden");
+      
+      updateCartUI();
+      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+
+      if (openDrawer) {
+        toggleCart(true);
+      }
+    }
+
+    function buyNow(productId) {
+      addToCart(productId, true);
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cart-badge");
+      const container = document.getElementById("cart-items-container");
+      const formSection = document.getElementById("checkout-form-section");
+      const footer = document.getElementById("cart-footer");
+      const totalEl = document.getElementById("cart-total-price");
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalItems;
+      totalEl.textContent = `${totalPrice} DH`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-3 text-gray-500">
+              <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+            </div>
+            <p class="text-gray-400 font-bold text-sm">سلة المشتريات فارغة حالياً</p>
+            <p class="text-xs text-gray-500 mt-1">أضف منتجاتك المفضلة للبدء في الطلب</p>
+          </div>
+        `;
+        formSection.classList.add("hidden");
+        footer.classList.add("hidden");
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="flex items-center gap-3.5 bg-[#181826] p-3 rounded-2xl border border-white/5">
+            <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/13131d/00f2fe?text=Item'" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h5 class="text-sm font-bold text-white truncate">${item.name}</h5>
+              <div class="font-brand text-xs text-cyan-400 font-bold mt-0.5">${item.price} DH</div>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-cyan-400 hover:text-black flex items-center justify-center text-xs font-bold transition-colors cursor-pointer">-</button>
+                <span class="font-brand text-xs font-bold w-5 text-center">${item.qty}</span>
+                <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-cyan-400 hover:text-black flex items-center justify-center text-xs font-bold transition-colors cursor-pointer">+</button>
+              </div>
+            </div>
+            <button onclick="removeFromCart(${item.id})" class="text-gray-500 hover:text-red-400 p-1.5 transition-colors cursor-pointer" title="حذف">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `).join("");
+
+        formSection.classList.remove("hidden");
+        footer.classList.remove("hidden");
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      const overlay = document.getElementById("cart-overlay");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("-translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("-translate-x-full");
+      }
+    }
+
+    // 5. إرسال طلب الدفع عند الاستلام (COD)
+    function submitOrder(event) {
+      event.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const city = document.getElementById("cust-city").value;
+      const address = document.getElementById("cust-address").value.trim();
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      const itemsSummary = cart.map(i => `${i.name} (×${i.qty})`).join("، ");
+
+      document.getElementById("order-summary-text").innerHTML = `
+        شكراً لك <strong>${name}</strong>! <br/>
+        تم تسجيل طلبك: <span class="text-white">${itemsSummary}</span><br/>
+        المبلغ الإجمالي عند الاستلام: <strong class="text-cyan-400 font-brand">${totalPrice} DH</strong><br/>
+        العنوان: ${city} - ${address}<br/>
+        سيتصل بك فريق <strong>AISSAM SHOP</strong> على الرقم <span dir="ltr">${phone}</span> لتأكيد الشحن.
+      `;
+
+      // تفريغ السلة وإظهار رسالة التأكيد
+      cart = [];
+      updateCartUI();
+      document.getElementById("cod-form").reset();
+      document.getElementById("order-success-box").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function resetAfterOrder() {
+      document.getElementById("order-success-box").classList.add("hidden");
+      toggleCart(false);
+    }
+
+    // 6. نافذة المعاينة السريعة (Quick View)
+    function openQuickView(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const modal = document.getElementById("quick-view-modal");
+      const content = document.getElementById("quick-view-content");
+
+      content.innerHTML = `
+        <div class="h-72 md:h-full bg-[#0c0c14]">
+          <img src="${product.image}" onerror="this.src='https://placehold.co/600x500/13131d/00f2fe?text=AISSAM+SHOP'" alt="${product.name}" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-xs font-bold mb-3">${product.categoryLabel}</span>
+            <h3 class="text-2xl font-black text-white mb-3">${product.name}</h3>
+            <p class="text-sm text-gray-400 leading-relaxed mb-6">${product.description}</p>
+            <div class="flex items-baseline gap-3 mb-6">
+              <span class="font-brand text-3xl font-black text-cyan-400">${product.price} DH</span>
+              <span class="text-sm text-gray-500 line-through">${product.oldPrice} DH</span>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <button onclick="addToCart(${product.id}, true); closeQuickView();" class="btn-shine w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>اطلب الآن - الدفع عند الاستلام</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById("quick-view-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // 7. إشعار منبثق (Toast)
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "toast-enter bg-[#161624] border border-cyan-400/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-bold";
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s ease";
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
