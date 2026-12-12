@@ -1,972 +1,754 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-lang="ar">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AISSAM CHOP | متجر النيون العصري</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>AISSAM CHOP ✦ SS | متجر النيون الفاخر — الدفع عند الاستلام</title>
+  <meta name="description" content="متجر AISSAM CHOP (SS) — تجربة تسوق نيونية فاخرة في المغرب بالدرهم المغربي (MAD / DH) مع الدفع عند الاستلام وطلب فوري عبر واتساب وجيمايل." />
+  <meta name="keywords" content="AISSAM CHOP, SS, متجر إلكتروني المغرب, الدفع عند الاستلام, ساعات ذكية, سماعات, بالدرهم المغربي" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#08090D" />
+  <link rel="canonical" href="https://aissamshop.vercel.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_MA" />
+  <meta property="og:locale:alternate" content="fr_MA" />
+  <meta property="og:site_name" content="AISSAM CHOP ✦ SS" />
+  <meta property="og:title" content="AISSAM CHOP ✦ SS | Neon Luxury E-Commerce" />
+  <meta property="og:description" content="تسوق بذكاء وأناقة في المغرب مع الدفع عند الاستلام وطلب فوري عبر واتساب وجيمايل." />
+  <meta property="og:url" content="https://aissamshop.vercel.app/" />
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "AISSAM CHOP",
+    "alternateName": "AISSAM CHOP SS",
+    "url": "https://aissamshop.vercel.app/",
+    "email": "essamgani19@gmail.com",
+    "telephone": "+212659822077",
+    "priceRange": "MAD",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "MA",
+      "addressLocality": "Casablanca"
+    },
+    "paymentAccepted": "Cash on Delivery"
+  }
+  </script>
+
   <style>
     :root {
-      --bg-void: #05050a;
-      --bg-panel: #0c0d16;
-      --bg-card: #10121f;
-      --cyan: #00f5ff;
-      --magenta: #ff2a85;
-      --violet: #9d4edd;
-      --lime: #39ff14;
-      --text-main: #f5f7ff;
-      --text-dim: #9aa2c2;
-      --border-subtle: rgba(0, 245, 255, 0.22);
+      --bg-black: #08090D;
+      --bg-charcoal: #12141C;
+      --bg-surface: #171A25;
+      --electric-blue: #00D9FF;
+      --neon-purple: #8B5CFF;
+      --magenta: #FF36B8;
+      --lime-accent: #39FF14;
+      --pure-white: #FFFFFF;
+      --soft-gray: #A6AEC4;
+      --muted-gray: #717991;
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --transition-fast: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+    }
+
+    html {
       scroll-behavior: smooth;
+      font-size: 16px;
     }
 
     body {
-      background-color: var(--bg-void);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-black);
+      color: var(--pure-white);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 245, 255, 0.09), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(255, 42, 133, 0.09), transparent 42%),
-        linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(157, 78, 221, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(circle at 12% 8%, rgba(0, 217, 255, 0.09), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(255, 54, 184, 0.09), transparent 40%),
+        radial-gradient(circle at 50% 65%, rgba(139, 92, 255, 0.06), transparent 45%),
+        linear-gradient(rgba(0, 217, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--electric-blue);
+      outline-offset: 2px;
     }
 
     @keyframes neonPulse {
       0%, 100% {
-        box-shadow: 0 0 10px rgba(0, 245, 255, 0.45), 0 0 24px rgba(255, 42, 133, 0.25);
+        box-shadow: 0 0 12px rgba(0, 217, 255, 0.35), 0 0 24px rgba(255, 54, 184, 0.2);
       }
       50% {
-        box-shadow: 0 0 18px rgba(0, 245, 255, 0.8), 0 0 36px rgba(255, 42, 133, 0.48);
+        box-shadow: 0 0 20px rgba(0, 217, 255, 0.72), 0 0 36px rgba(255, 54, 184, 0.42);
       }
     }
 
-    @keyframes borderSweep {
+    @keyframes gradientShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
 
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+    @keyframes floatEmblem {
+      0%, 100% { transform: skewX(-9deg) translateY(0px); }
+      50% { transform: skewX(-9deg) translateY(-3px); }
     }
 
-    /* الشريط العلوي */
-    header.topbar {
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Promo Bar */
+    .promo-strip {
+      background: linear-gradient(90deg, rgba(0, 217, 255, 0.14), rgba(139, 92, 255, 0.18), rgba(255, 54, 184, 0.14));
+      border-bottom: 1px solid rgba(0, 217, 255, 0.22);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--pure-white);
+    }
+
+    /* Header & Navigation */
+    header.site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 120;
+      background: rgba(8, 9, 13, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.22);
+      box-shadow: 0 6px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-inner {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
       gap: 14px;
-      padding: 14px 6%;
-      background: rgba(5, 5, 10, 0.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(0, 245, 255, 0.28);
-      box-shadow: 0 4px 25px rgba(0, 245, 255, 0.12);
+      min-height: 76px;
     }
 
-    .brand {
-      display: flex;
+    .brand-logo {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
+      gap: 11px;
+      flex-shrink: 0;
     }
 
-    .brand-name {
+    .brand-wordmark {
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      font-size: 1.35rem;
-      letter-spacing: 1.5px;
-      color: var(--text-main);
-      text-shadow: 0 0 12px rgba(0, 245, 255, 0.55);
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      color: var(--pure-white);
+      text-shadow: 0 0 14px rgba(0, 217, 255, 0.4);
     }
 
-    .brand-name span {
-      color: var(--cyan);
+    .brand-wordmark em {
+      font-style: normal;
+      color: var(--electric-blue);
     }
 
-    /* علامة SS النيونية المزخرفة */
-    .ss-emblem {
-      position: relative;
+    /* Ornate SS Neon Emblem */
+    .ss-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 3px;
       padding: 4px 11px;
-      border-radius: 10px;
+      border-radius: 9px;
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: 2px;
-      color: #ffffff;
-      background: linear-gradient(135deg, rgba(255, 42, 133, 0.22), rgba(0, 245, 255, 0.22));
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      color: var(--pure-white);
+      background: linear-gradient(135deg, rgba(0, 217, 255, 0.22), rgba(255, 54, 184, 0.24));
       border: 1.5px solid var(--magenta);
-      box-shadow: 0 0 12px rgba(255, 42, 133, 0.65), inset 0 0 10px rgba(0, 245, 255, 0.35);
-      text-shadow: 0 0 8px var(--cyan), 0 0 14px var(--magenta);
-      transform: skewX(-10deg);
-      animation: floatSoft 3.2s ease-in-out infinite;
+      box-shadow: 0 0 14px rgba(255, 54, 184, 0.55), inset 0 0 10px rgba(0, 217, 255, 0.35);
+      text-shadow: 0 0 8px var(--electric-blue), 0 0 12px var(--magenta);
+      animation: floatEmblem 3s ease-in-out infinite;
     }
 
-    .ss-emblem::before {
+    .ss-badge::before {
       content: "✦";
-      font-size: 0.65rem;
-      color: var(--cyan);
-      margin-left: 4px;
+      font-size: 0.62rem;
+      color: var(--electric-blue);
     }
 
-    .ss-emblem::after {
+    .ss-badge::after {
       content: "✦";
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       color: var(--magenta);
-      margin-right: 4px;
     }
 
-    .nav-links {
+    .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
     }
 
-    .nav-links a {
-      color: var(--text-dim);
-      text-decoration: none;
+    .desktop-nav a {
+      font-size: 0.92rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      transition: 0.25s ease;
+      color: var(--soft-gray);
+      transition: color var(--transition-fast), text-shadow var(--transition-fast);
     }
 
-    .nav-links a:hover {
-      color: var(--cyan);
-      text-shadow: 0 0 10px rgba(0, 245, 255, 0.7);
+    .desktop-nav a:hover {
+      color: var(--electric-blue);
+      text-shadow: 0 0 10px rgba(0, 217, 255, 0.55);
     }
 
-    /* أزرار نيون متحركة */
-    .neon-btn {
-      position: relative;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle,
+    .cart-trigger,
+    .mobile-menu-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 12px;
-      font-family: 'Cairo', sans-serif;
+      gap: 7px;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-charcoal);
+      color: var(--pure-white);
+      border: 1px solid rgba(0, 217, 255, 0.28);
+      font-size: 0.85rem;
       font-weight: 800;
-      font-size: 0.95rem;
-      color: #05050a;
-      background: linear-gradient(270deg, var(--cyan), var(--violet), var(--magenta), var(--cyan));
-      background-size: 300% 300%;
-      border: none;
       cursor: pointer;
-      text-decoration: none;
-      animation: borderSweep 4.5s ease infinite, neonPulse 2.8s ease-in-out infinite;
-      transition: transform 0.22s ease, filter 0.22s ease;
+      transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
     }
 
-    .neon-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      filter: brightness(1.1);
+    .lang-toggle:hover,
+    .cart-trigger:hover,
+    .mobile-menu-btn:hover {
+      border-color: var(--magenta);
+      box-shadow: 0 0 16px rgba(255, 54, 184, 0.32);
     }
 
-    .neon-outline-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--cyan);
-      background: rgba(0, 245, 255, 0.06);
-      border: 1.5px solid var(--cyan);
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 0 12px rgba(0, 245, 255, 0.25);
-      transition: 0.25s ease;
-    }
-
-    .neon-outline-btn:hover {
-      background: var(--cyan);
-      color: #05050a;
-      box-shadow: 0 0 22px rgba(0, 245, 255, 0.75);
-    }
-
-    /* الواجهة الرئيسية */
-    .hero {
-      padding: 68px 6% 48px;
+    .cart-count-pill {
+      background: linear-gradient(135deg, var(--electric-blue), var(--magenta));
+      color: var(--bg-black);
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 22px;
       text-align: center;
     }
 
-    .hero-frame {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 42px 28px;
-      border-radius: 24px;
-      background: var(--bg-panel);
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      padding: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 20px 20px;
+      background: var(--bg-charcoal);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.25);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--pure-white);
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(0, 217, 255, 0.08);
+      border-color: rgba(0, 217, 255, 0.3);
+    }
+
+    /* Animated Neon Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--bg-black);
+      background: linear-gradient(270deg, var(--electric-blue), var(--neon-purple), var(--magenta), var(--electric-blue));
+      background-size: 300% 300%;
+      animation: gradientShift 5s ease infinite, neonPulse 3s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.01);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(0, 217, 255, 0.55);
+      background: rgba(0, 217, 255, 0.07);
+      color: var(--pure-white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 217, 255, 0.16);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 217, 255, 0.18);
+      border-color: var(--electric-blue);
+      box-shadow: 0 0 18px rgba(0, 217, 255, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--lime-accent);
+      background: rgba(57, 255, 20, 0.1);
+      color: var(--pure-white);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(57, 255, 20, 0.22);
+      transition: all var(--transition-fast);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--lime-accent);
+      color: var(--bg-black);
+      box-shadow: 0 0 24px rgba(57, 255, 20, 0.55);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 40px 0 26px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      background: var(--bg-charcoal);
       border: 2px solid transparent;
       background-image:
-        linear-gradient(var(--bg-panel), var(--bg-panel)),
-        linear-gradient(120deg, var(--cyan), var(--magenta), var(--violet), var(--cyan));
+        linear-gradient(145deg, var(--bg-charcoal), var(--bg-surface)),
+        linear-gradient(120deg, var(--electric-blue), var(--neon-purple), var(--magenta), var(--electric-blue));
       background-origin: border-box;
       background-clip: padding-box, border-box;
-      box-shadow: 0 0 35px rgba(0, 245, 255, 0.16), 0 0 50px rgba(255, 42, 133, 0.12);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), 0 0 32px rgba(0, 217, 255, 0.14);
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
     }
 
-    .hero-tag {
-      display: inline-block;
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--magenta);
-      border: 1px solid rgba(255, 42, 133, 0.55);
-      background: rgba(255, 42, 133, 0.08);
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-size: 0.8rem;
       font-weight: 800;
-      line-height: 1.3;
+      color: var(--electric-blue);
+      background: rgba(0, 217, 255, 0.1);
+      border: 1px solid rgba(0, 217, 255, 0.38);
       margin-bottom: 14px;
     }
 
-    .hero h1 .hl-cyan {
-      color: var(--cyan);
-      text-shadow: 0 0 16px rgba(0, 245, 255, 0.65);
+    .hero-title {
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 14px;
     }
 
-    .hero h1 .hl-pink {
-      color: var(--magenta);
-      text-shadow: 0 0 16px rgba(255, 42, 133, 0.65);
+    .grad-text {
+      background: linear-gradient(90deg, var(--electric-blue), var(--neon-purple), var(--magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .hero p {
-      max-width: 660px;
-      margin: 0 auto 26px;
-      color: var(--text-dim);
-      font-size: 1.02rem;
-      line-height: 1.75;
+    .hero-sub {
+      color: var(--soft-gray);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+      max-width: 590px;
     }
 
-    .hero-actions {
+    .hero-cta-group {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    /* قسم المنتجات */
-    .section {
-      padding: 46px 6%;
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .metric-box strong {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      color: var(--pure-white);
+    }
+
+    .metric-box span {
+      font-size: 0.8rem;
+      color: var(--soft-gray);
+    }
+
+    .hero-spotlight {
+      background: var(--bg-black);
+      border: 1.5px solid rgba(255, 54, 184, 0.45);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 54, 184, 0.16);
+    }
+
+    .hero-spotlight img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .spotlight-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .spotlight-price {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      color: var(--electric-blue);
+      font-size: 1.05rem;
+    }
+
+    /* Sections */
+    section.catalog-section,
+    section.info-section,
+    section.checkout-section {
+      padding: 36px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
     .section-title {
-      font-size: 1.65rem;
-      font-weight: 800;
-      border-right: 4px solid var(--cyan);
-      padding-right: 12px;
-      text-shadow: 0 0 12px rgba(0, 245, 255, 0.3);
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      font-weight: 900;
+      border-inline-start: 4px solid var(--electric-blue);
+      padding-inline-start: 12px;
     }
 
+    .section-subtitle {
+      color: var(--soft-gray);
+      font-size: 0.9rem;
+    }
+
+    /* Categories & Controls */
+    .categories-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .cat-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-charcoal);
+      color: var(--soft-gray);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .cat-pill:hover {
+      color: var(--pure-white);
+      border-color: rgba(0, 217, 255, 0.5);
+    }
+
+    .cat-pill.active {
+      color: var(--bg-black);
+      background: linear-gradient(135deg, var(--electric-blue), var(--magenta));
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .toolbar-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-charcoal);
+      border: 1px solid rgba(0, 217, 255, 0.22);
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-black);
+      color: var(--pure-white);
+      border: 1.5px solid rgba(0, 217, 255, 0.32);
+      font-size: 0.92rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .input-control:focus,
+    .select-control:focus,
+    .textarea-control:focus {
+      border-color: var(--magenta);
+      box-shadow: 0 0 14px rgba(255, 54, 184, 0.35), 0 0 0 2px rgba(0, 217, 255, 0.18);
+    }
+
+    /* Products Grid & Cards */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
 
     .product-card {
-      background: var(--bg-card);
-      border-radius: 20px;
+      background: var(--bg-charcoal);
+      border: 1.5px solid rgba(0, 217, 255, 0.2);
+      border-radius: var(--radius-md);
       padding: 16px;
-      border: 1.5px solid rgba(0, 245, 255, 0.25);
-      box-shadow: 0 0 16px rgba(0, 245, 255, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      gap: 14px;
+      transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
     }
 
     .product-card:hover {
-      transform: translateY(-7px);
+      transform: translateY(-6px);
       border-color: var(--magenta);
-      box-shadow: 0 0 24px rgba(255, 42, 133, 0.35), 0 0 14px rgba(0, 245, 255, 0.25);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 24px rgba(255, 54, 184, 0.24), 0 0 14px rgba(0, 217, 255, 0.18);
     }
 
-    .product-card.selected-product {
-      border-color: var(--lime);
-      box-shadow: 0 0 24px rgba(57, 255, 20, 0.35);
-    }
-
-    .product-img-wrap {
+    .product-media {
       position: relative;
-      height: 210px;
-      border-radius: 14px;
+      border-radius: var(--radius-sm);
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 14px;
-      background: #070811;
+      background: var(--bg-black);
+      aspect-ratio: 4 / 3;
     }
 
-    .product-img-wrap img {
+    .product-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.45s ease;
+      transition: transform var(--transition-smooth);
     }
 
-    .product-card:hover .product-img-wrap img {
-      transform: scale(1.07);
+    .product-card:hover .product-media img {
+      transform: scale(1.05);
     }
 
-    .badge-pill {
+    .product-badge {
       position: absolute;
       top: 10px;
-      right: 10px;
-      padding: 3px 10px;
+      inset-inline-start: 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      background: rgba(5, 5, 10, 0.82);
-      color: var(--cyan);
-      border: 1px solid var(--cyan);
+      background: rgba(8, 9, 13, 0.86);
+      color: var(--electric-blue);
+      border: 1px solid rgba(0, 217, 255, 0.45);
     }
 
-    .product-title {
-      font-size: 1.12rem;
+    .product-badge.offer {
+      color: var(--magenta);
+      border-color: rgba(255, 54, 184, 0.5);
+    }
+
+    .product-category-tag {
+      font-size: 0.78rem;
+      color: var(--neon-purple);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 1.05rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
 
-    .product-desc {
-      font-size: 0.88rem;
-      color: var(--text-dim);
-      margin-bottom: 14px;
+    .product-summary {
+      font-size: 0.86rem;
+      color: var(--soft-gray);
       line-height: 1.55;
     }
 
-    .price-row {
+    .product-pricing {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .price-now {
+    .price-current {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--cyan);
+      font-size: 1.08rem;
+      color: var(--electric-blue);
     }
 
-    .price-old {
-      font-size: 0.85rem;
-      color: var(--text-dim);
+    .price-compare {
+      font-size: 0.84rem;
+      color: var(--muted-gray);
       text-decoration: line-through;
     }
 
-    /* استمارة الطلب وجدول الملخص بهوامش خطوط نيونية */
-    .order-wrapper {
-      background: var(--bg-panel);
-      border-radius: 24px;
-      padding: 28px;
-      border: 2px solid var(--cyan);
-      box-shadow: 0 0 28px rgba(0, 245, 255, 0.22), inset 0 0 18px rgba(157, 78, 221, 0.12);
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
     }
 
-    .order-layout {
+    /* Trust & Delivery Strip */
+    .features-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 26px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--bg-charcoal);
+      border: 1px solid rgba(139, 92, 255, 0.28);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--pure-white);
+    }
+
+    .feature-card p {
+      font-size: 0.86rem;
+      color: var(--soft-gray);
+    }
+
+    /* Checkout & Neon Frame Table */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
-      .order-layout {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-    }
-
-    .neon-form-box {
-      border: 1.5px solid rgba(255, 42, 133, 0.65);
-      border-radius: 18px;
-      padding: 22px;
-      background: rgba(16, 18, 31, 0.85);
-      box-shadow: 0 0 18px rgba(255, 42, 133, 0.18);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .field-group label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
-    .neon-input,
-    .neon-select,
-    .neon-textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 11px;
-      background: #06070d;
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.94rem;
-      border: 1.5px solid rgba(0, 245, 255, 0.45);
-      outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .neon-input:focus,
-    .neon-select:focus,
-    .neon-textarea:focus {
-      border-color: var(--magenta);
-      box-shadow: 0 0 14px rgba(255, 42, 133, 0.55), 0 0 8px rgba(0, 245, 255, 0.35);
-    }
-
-    /* جدول بيانات الطلب بهوامش خطوط نيونية */
-    .neon-table-frame {
-      border: 1.5px solid var(--cyan);
-      border-radius: 18px;
-      padding: 18px;
-      background: rgba(10, 12, 24, 0.9);
-      box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
-    }
-
-    .neon-table-frame h3 {
-      font-size: 1.1rem;
-      margin-bottom: 14px;
-      color: var(--magenta);
-      text-shadow: 0 0 10px rgba(255, 42, 133, 0.5);
-    }
-
-    .selected-preview-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      background: #06070d;
-      border: 1.5px dashed var(--cyan);
-    }
-
-    .selected-preview-box img {
-      width: 72px;
-      height: 72px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1.5px solid var(--magenta);
-      box-shadow: 0 0 12px rgba(255, 42, 133, 0.4);
-    }
-
-    table.neon-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1.5px solid rgba(0, 245, 255, 0.55);
-      font-size: 0.9rem;
-    }
-
-    table.neon-table th,
-    table.neon-table td {
-      border: 1px solid rgba(0, 245, 255, 0.4);
-      padding: 10px 12px;
-      text-align: right;
-    }
-
-    table.neon-table th {
-      background: rgba(0, 245, 255, 0.12);
-      color: var(--cyan);
-      font-weight: 800;
-      width: 36%;
-    }
-
-    table.neon-table td {
-      color: var(--text-main);
-      word-break: break-word;
-    }
-
-    .submit-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .status-banner {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: none;
-    }
-
-    .status-banner.show {
-      display: block;
-      border: 1.5px solid var(--lime);
-      background: rgba(57, 255, 20, 0.08);
-      color: var(--lime);
-    }
-
-    /* التذييل */
-    footer.neon-footer {
-      margin-top: 64px;
-      padding: 32px 6%;
-      background: #06070e;
-      border-top: 2px solid transparent;
-      border-image: linear-gradient(90deg, var(--cyan), var(--magenta), var(--violet)) 1;
-    }
-
-    .footer-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .footer-contacts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.92rem;
-    }
-
-    .footer-contacts a {
-      color: var(--cyan);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .footer-contacts a:hover {
-      color: var(--magenta);
-    }
-  </style>
-</head>
-<body>
-
-  <header class="topbar">
-    <a href="#" class="brand">
-      <span class="brand-name">AISSAM <span>CHOP</span></span>
-      <span class="ss-emblem">SS</span>
-    </a>
-
-    <nav class="nav-links">
-      <a href="#products">المنتجات</a>
-      <a href="#order-section">استمارة الطلب</a>
-      <a href="#footer">تواصل معنا</a>
-    </nav>
-
-    <a href="#order-section" class="neon-btn">اطلب الآن ⚡</a>
-  </header>
-
-  <section class="hero">
-    <div class="hero-frame">
-      <div class="hero-tag">✦ إصدار النيون ✦ توصيل سريع والدفع عند الاستلام</div>
-      <h1>
-        مرحباً بك في <span class="hl-cyan">AISSAM CHOP</span> <span class="ss-emblem">SS</span><br />
-        تجربة تسوق <span class="hl-pink">نيونية</span> سريعة ومباشرة
-      </h1>
-      <p>
-        اختر منتجك المفضل، املأ استمارة الطلب ذات الهوامش النيونية، وسيتم إرسال بياناتك وصورة المنتج مباشرة إلى واتساب وجيمايل لتأكيد طلبك بسرعة.
-      </p>
-      <div class="hero-actions">
-        <a href="#products" class="neon-btn">تصفح المنتجات</a>
-        <a href="#order-section" class="neon-outline-btn">الانتقال إلى الاستمارة</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="products" class="section">
-    <div class="section-head">
-      <h2 class="section-title">المنتجات المتاحة</h2>
-      <span class="neon-outline-btn" id="selectedIndicator">المنتج المحدد: ساعة Aissam Ultra Pro</span>
-    </div>
-
-    <div class="products-grid" id="productsGrid"></div>
-  </section>
-
-  <section id="order-section" class="section">
-    <div class="section-head">
-      <h2 class="section-title">استمارة تأكيد الطلب (واتساب + جيمايل)</h2>
-    </div>
-
-    <div class="order-wrapper">
-      <div class="order-layout">
-
-        <!-- نموذج الطلب بهوامش نيونية -->
-        <form id="orderForm" class="neon-form-box">
-          <div class="form-grid">
-            <div class="field-group">
-              <label for="fullName">الاسم الكامل *</label>
-              <input type="text" id="fullName" class="neon-input" placeholder="مثال: ياسين العلوي" required />
-            </div>
-
-            <div class="field-group">
-              <label for="phone">رقم الهاتف *</label>
-              <input type="tel" id="phone" class="neon-input" placeholder="06XXXXXXXX" required />
-            </div>
-
-            <div class="field-group">
-              <label for="city">المدينة *</label>
-              <input type="text" id="city" class="neon-input" placeholder="مثال: الدار البيضاء" required />
-            </div>
-
-            <div class="field-group">
-              <label for="quantity">الكمية *</label>
-              <input type="number" id="quantity" class="neon-input" min="1" value="1" required />
-            </div>
-
-            <div class="field-group full">
-              <label for="address">العنوان بالتفصيل *</label>
-              <input type="text" id="address" class="neon-input" placeholder="الحي، الشارع، رقم المنزل..." required />
-            </div>
-
-            <div class="field-group full">
-              <label for="productSelect">المنتج المختار *</label>
-              <select id="productSelect" class="neon-select"></select>
-            </div>
-
-            <div class="field-group full">
-              <label for="notes">ملاحظات إضافية (اختياري)</label>
-              <textarea id="notes" rows="2" class="neon-textarea" placeholder="أي تفاصيل أو لون أو توقيت مناسب للتواصل..."></textarea>
-            </div>
-          </div>
-
-          <div class="submit-row">
-            <button type="submit" class="neon-btn" style="flex: 1; min-width: 220px;">
-              تأكيد الطلب وإرساله لواتساب وجيمايل
-            </button>
-            <button type="button" id="whatsappOnlyBtn" class="neon-outline-btn">
-              إرسال لواتساب فقط
-            </button>
-          </div>
-
-          <div id="statusBanner" class="status-banner"></div>
-        </form>
-
-        <!-- جدول معاينة بيانات الطلب وصورة المنتج بهوامش نيونية -->
-        <div class="neon-table-frame">
-          <h3>جدول بيانات الطلب والمنتج</h3>
-
-          <div class="selected-preview-box">
-            <img id="previewImg" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80" alt="صورة المنتج المختار" />
-            <div>
-              <div id="previewName" style="font-weight: 800; color: var(--cyan);">ساعة Aissam Ultra Pro</div>
-              <div id="previewPrice" style="font-size: 0.9rem; color: var(--text-dim);">349 DH</div>
-            </div>
-          </div>
-
-          <table class="neon-table">
-            <tbody>
-              <tr>
-                <th>الزبون</th>
-                <td id="tblName">—</td>
-              </tr>
-              <tr>
-                <th>الهاتف</th>
-                <td id="tblPhone">—</td>
-              </tr>
-              <tr>
-                <th>المدينة والعنوان</th>
-                <td id="tblLocation">—</td>
-              </tr>
-              <tr>
-                <th>المنتج</th>
-                <td id="tblProduct">—</td>
-              </tr>
-              <tr>
-                <th>الكمية والمجموع</th>
-                <td id="tblTotal">—</td>
-              </tr>
-              <tr>
-                <th>رابط صورة المنتج</th>
-                <td id="tblImgUrl" style="font-size: 0.78rem; color: var(--cyan);">—</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <footer id="footer" class="neon-footer">
-    <div class="footer-inner">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <span class="brand-name" style="font-size: 1.1rem;">AISSAM <span>CHOP</span></span>
-        <span class="ss-emblem">SS</span>
-      </div>
-
-      <div class="footer-contacts">
-        <span>البريد الإلكتروني: <a href="mailto:essamgani19@gmail.com">essamgani19@gmail.com</a></span>
-        <span>واتساب الطلبات: <a href="https://wa.me/212659822077" target="_blank" rel="noopener">0659822077</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const WHATSAPP_NUMBER = "212659822077";
-    const OWNER_EMAIL = "essamgani19@gmail.com";
-
-    // قائمة المنتجات — يمكنك تعديل الأسماء والأسعار وروابط الصور بسهولة
-    const PRODUCTS = [
-      {
-        id: "ultra-watch",
-        name: "ساعة Aissam Ultra Pro",
-        badge: "الأكثر طلباً",
-        desc: "تصميم عصري بشاشة واضحة وأداء يومي عملي مع سوار مريح.",
-        price: 349,
-        oldPrice: 499,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"
-      },
-      {
-        id: "neon-headphones",
-        name: "سماعات لاسلكية Neon Bass",
-        badge: "جديد",
-        desc: "صوت نقي وعزل جيد للضوضاء مع بطارية تدوم لساعات طويلة.",
-        price: 249,
-        oldPrice: 320,
-        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80"
-      },
-      {
-        id: "street-bag",
-        name: "حقيبة ظهر عصرية SS Edition",
-        badge: "عرض خاص",
-        desc: "عملية ومتينة للتنقل اليومي والدراسة والرحلات بمظهر أنيق.",
-        price: 199,
-        oldPrice: 270,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80"
-      }
-    ];
-
-    const productsGrid = document.getElementById("productsGrid");
-    const productSelect = document.getElementById("productSelect");
-    const orderForm = document.getElementById("orderForm");
-    const whatsappOnlyBtn = document.getElementById("whatsappOnlyBtn");
-    const statusBanner = document.getElementById("statusBanner");
-
-    function getSelectedProduct() {
-      return PRODUCTS.find(p => p.id === productSelect.value) || PRODUCTS[0];
-    }
-
-    function renderProducts() {
-      productsGrid.innerHTML = "";
-      productSelect.innerHTML = "";
-
-      PRODUCTS.forEach((item, index) => {
-        const option = document.createElement("option");
-        option.value = item.id;
-        option.textContent = `${item.name} — ${item.price} DH`;
-        productSelect.appendChild(option);
-
-        const card = document.createElement("article");
-        card.className = `product-card ${index === 0 ? "selected-product" : ""}`;
-        card.dataset.id = item.id;
-        card.innerHTML = `
-          <div>
-            <div class="product-img-wrap">
-              <span class="badge-pill">${item.badge}</span>
-              <img src="${item.image}" alt="${item.name}" />
-            </div>
-            <h3 class="product-title">${item.name}</h3>
-            <p class="product-desc">${item.desc}</p>
-          </div>
-          <div>
-            <div class="price-row">
-              <span class="price-now">${item.price} DH</span>
-              <span class="price-old">${item.oldPrice} DH</span>
-            </div>
-            <button type="button" class="neon-btn" style="width: 100%;" onclick="selectProductAndOrder('${item.id}')">
-              اختيار وملء الاستمارة
-            </button>
-          </div>
-        `;
-        productsGrid.appendChild(card);
-      });
-    }
-
-    function selectProductAndOrder(productId) {
-      productSelect.value = productId;
-      updateOrderPreview();
-      document.getElementById("order-section").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function updateOrderPreview() {
-      const product = getSelectedProduct();
-      const qty = Math.max(1, parseInt(document.getElementById("quantity").value || "1", 10));
-      const total = product.price * qty;
-
-      document.querySelectorAll(".product-card").forEach(card => {
-        card.classList.toggle("selected-product", card.dataset.id === product.id);
-      });
-
-      document.getElementById("selectedIndicator").textContent = `المنتج المحدد: ${product.name}`;
-      document.getElementById("previewImg").src = product.image;
-      document.getElementById("previewName").textContent = product.name;
-      document.getElementById("previewPrice").textContent = `${product.price} DH للوحدة`;
-
-      const nameVal = document.getElementById("fullName").value.trim() || "—";
-      const phoneVal = document.getElementById("phone").value.trim() || "—";
-      const cityVal = document.getElementById("city").value.trim() || "—";
-      const addressVal = document.getElementById("address").value.trim() || "—";
-
-      document.getElementById("tblName").textContent = nameVal;
-      document.getElementById("tblPhone").textContent = phoneVal;
-      document.getElementById("tblLocation").textContent = `${cityVal} — ${addressVal}`;
-      document.getElementById("tblProduct").textContent = `${product.name} (${product.price} DH)`;
-      document.getElementById("tblTotal").textContent = `${qty} × ${product.price} DH = ${total} DH`;
-      document.getElementById("tblImgUrl").textContent = product.image;
-    }
-
-    function buildOrderPayload() {
-      const product = getSelectedProduct();
-      const qty = Math.max(1, parseInt(document.getElementById("quantity").value || "1", 10));
-      const total = product.price * qty;
-
-      return {
-        customerName: document.getElementById("fullName").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        city: document.getElementById("city").value.trim(),
-        address: document.getElementById("address").value.trim(),
-        notes: document.getElementById("notes").value.trim() || "لا توجد ملاحظات",
-        productName: product.name,
-        unitPrice: `${product.price} DH`,
-        quantity: qty,
-        totalPrice: `${total} DH`,
-        productImage: product.image
-      };
-    }
-
-    function formatWhatsAppText(data) {
-      return [
-        "✦ *طلب جديد من متجر AISSAM CHOP (SS)* ✦",
-        `👤 *الاسم:* ${data.customerName}`,
-        `📞 *الهاتف:* ${data.phone}`,
-        `🏙️ *المدينة:* ${data.city}`,
-        `📍 *العنوان:* ${data.address}`,
-        `🛍️ *المنتج:* ${data.productName}`,
-        `🔢 *الكمية:* ${data.quantity}`,
-        `💰 *المجموع:* ${data.totalPrice}`,
-        `🖼️ *رابط صورة المنتج:* ${data.productImage}`,
-        `📝 *ملاحظات:* ${data.notes}`
-      ].join("\n");
-    }
-
-    function openWhatsApp(data) {
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formatWhatsAppText(data))}`;
-      window.open(url, "_blank", "noopener");
-    }
-
-    async function sendToGmail(data) {
-      const response = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          _subject: `طلب جديد في AISSAM CHOP: ${data.productName} (${data.customerName})`,
-          الاسم_الكامل: data.customerName,
-          رقم_الهاتف: data.phone,
-          المدينة: data.city,
-          العنوان: data.address,
-          المنتج: data.productName,
-          الكمية: data.quantity,
-          المجموع: data.totalPrice,
-          رابط_صورة_المنتج: data.productImage,
-          ملاحظات: data.notes,
-          _template: "table"
-        })
-      });
-      if (!response.ok) {
-        throw new Error("تعذر الإرسال إلى البريد الإلكتروني");
-      }
-      return response.json();
-    }
-
-    ["fullName", "phone", "city", "address", "quantity", "productSelect", "notes"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateOrderPreview);
-      document.getElementById(id).addEventListener("change", updateOrderPreview);
-    });
-
-    whatsappOnlyBtn.addEventListener("click", () => {
-      if (!orderForm.reportValidity()) return;
-      const data = buildOrderPayload();
-      openWhatsApp(data);
-      statusBanner.textContent = "تم فتح واتساب مع تفاصيل الطلب وصورة المنتج جاهزة للإرسال.";
-      statusBanner.classList.add("show");
-    });
-
-    orderForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!orderForm.reportValidity()) return;
-
-      const data = buildOrderPayload();
-      openWhatsApp(data);
-
-      try {
-        await sendToGmail(data);
-        statusBanner.textContent = `تم فتح واتساب وإرسال تفاصيل الطلب وصورة المنتج إلى ${OWNER_EMAIL} بنجاح.`;
-      } catch (err) {
-        statusBanner.textContent = `تم فتح واتساب للطلب، وإذا لم يصل البريد ففعل رابط FormSubmit المرسل إلى ${OWNER_EMAIL} عند أول تجربة.`;
-      }
-      statusBanner.classList.add("show");
-    });
-
-    renderProducts();
-    updateOrderPreview();
-  </script>
-</body>
-</html>
+    .checkout-panel,
+    .summary-panel {
+      background: var(--bg-charcoal);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 2px solid transparent;
+      background-image:
+        linear-gradient(var(-
