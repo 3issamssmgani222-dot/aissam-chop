@@ -141,7 +141,6 @@
       padding: 0 20px;
     }
 
-    /* Promo Bar */
     .promo-strip {
       background: linear-gradient(90deg, rgba(0, 217, 255, 0.14), rgba(139, 92, 255, 0.18), rgba(255, 54, 184, 0.14));
       border-bottom: 1px solid rgba(0, 217, 255, 0.22);
@@ -152,7 +151,6 @@
       color: var(--pure-white);
     }
 
-    /* Header & Navigation */
     header.site-header {
       position: sticky;
       top: 0;
@@ -193,7 +191,6 @@
       color: var(--electric-blue);
     }
 
-    /* Ornate SS Neon Emblem */
     .ss-badge {
       display: inline-flex;
       align-items: center;
@@ -318,7 +315,6 @@
       border-color: rgba(0, 217, 255, 0.3);
     }
 
-    /* Animated Neon Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -394,7 +390,6 @@
       box-shadow: 0 0 24px rgba(57, 255, 20, 0.55);
     }
 
-    /* Hero Section */
     .hero-section {
       padding: 40px 0 26px;
     }
@@ -511,7 +506,6 @@
       font-size: 1.05rem;
     }
 
-    /* Sections */
     section.catalog-section,
     section.info-section,
     section.checkout-section {
@@ -539,7 +533,6 @@
       font-size: 0.9rem;
     }
 
-    /* Categories & Controls */
     .categories-row {
       display: flex;
       flex-wrap: wrap;
@@ -602,7 +595,6 @@
       box-shadow: 0 0 14px rgba(255, 54, 184, 0.35), 0 0 0 2px rgba(0, 217, 255, 0.18);
     }
 
-    /* Products Grid & Cards */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -709,7 +701,6 @@
       gap: 8px;
     }
 
-    /* Trust & Delivery Strip */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -736,7 +727,6 @@
       color: var(--soft-gray);
     }
 
-    /* Checkout & Neon Frame Table */
     .checkout-grid {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
@@ -751,4 +741,415 @@
       padding: 24px;
       border: 2px solid transparent;
       background-image:
-        linear-gradient(var(-
+        linear-gradient(var(--bg-charcoal), var(--bg-charcoal)),
+        linear-gradient(135deg, var(--electric-blue), var(--magenta), var(--neon-purple), var(--electric-blue));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 0 28px rgba(0, 217, 255, 0.14), 0 0 2
+      <body>
+  <div class="promo-strip" id="promoStrip">
+    ✦ AISSAM CHOP (SS) — الدفع عند الاستلام بالدرهم المغربي (MAD / DH) • إرسال فوري للطلب على واتساب وجيمايل
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo" aria-label="AISSAM CHOP Home">
+        <span class="brand-wordmark">AISSAM <em>CHOP</em></span>
+        <span class="ss-badge">SS</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#catalog" data-i18n="navProducts">المنتجات</a>
+        <a href="#offers" data-i18n="navOffers">العروض</a>
+        <a href="#trust" data-i18n="navDelivery">التوصيل والثقة</a>
+        <a href="#checkout" data-i18n="navCheckout">استمارة الطلب</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">
+          <span id="langLabel">FR</span>
+        </button>
+        <a href="#checkout" class="cart-trigger" id="cartJumpBtn" aria-label="Shopping Cart">
+          <span data-i18n="cartLabel">السلة</span>
+          <span class="cart-count-pill" id="cartCount">1</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#catalog" data-i18n="navProducts">المنتجات</a>
+      <a href="#offers" data-i18n="navOffers">العروض</a>
+      <a href="#trust" data-i18n="navDelivery">التوصيل والثقة</a>
+      <a href="#checkout" data-i18n="navCheckout">استمارة الطلب</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <div class="hero-kicker" data-i18n="heroKicker">NEON LUXURY 2.0 • الدفع عند الاستلام</div>
+            <h1 class="hero-title">
+              <span data-i18n="heroTitlePrefix">تسوق بذكاء وأناقة مع</span>
+              <span class="grad-text">AISSAM CHOP</span>
+              <span class="ss-badge">SS</span>
+            </h1>
+            <p class="hero-sub" data-i18n="heroSubtitle">
+              تشكيلة مختارة من الساعات الذكية والإكسسوارات العصرية بالدرهم المغربي، مع تأكيد فوري للطلب وإرسال بياناتك وصور المنتجات المختارة إلى واتساب وجيمايل.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#catalog" class="btn-primary" data-i18n="ctaShop">تصفح المنتجات ⚡</a>
+              <a href="#checkout" class="btn-secondary" data-i18n="ctaOrderNow">الانتقال إلى استمارة الطلب</a>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-box">
+                <strong>COD / MAD</strong>
+                <span data-i18n="metricPayment">الدفع عند الاستلام</span>
+              </div>
+              <div class="metric-box">
+                <strong>24h - 72h</strong>
+                <span data-i18n="metricDelivery">توصيل للمدن المغربية</span>
+              </div>
+              <div class="metric-box">
+                <strong>WA + Gmail</strong>
+                <span data-i18n="metricQuality">تأكيد مزدوج وفوري</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-spotlight" aria-label="Featured Product Spotlight">
+            <img
+              id="heroSpotlightImg"
+              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80"
+              alt="ساعة Aissam Ultra Pro"
+              loading="eager"
+            />
+            <div class="spotlight-meta">
+              <div>
+                <div style="font-size: 0.78rem; color: var(--electric-blue); font-weight: 700;" data-i18n="featuredTag">الأكثر طلباً</div>
+                <div style="font-weight: 800; font-size: 1rem;">Aissam Ultra Pro Watch</div>
+              </div>
+              <div class="spotlight-price">349 MAD</div>
+            </div>
+            <button type="button" class="btn-primary" style="width: 100%;" id="heroAddFeaturedBtn" data-i18n="addToCart">
+              أضف إلى السلة
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog, Search, Filter & Sort -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="catalogTitle">المنتجات والتصنيفات</h2>
+            <p class="section-subtitle" data-i18n="catalogSubtitle">ابحث، صفّ حسب الفئة أو السعر، وأضف منتجاتك إلى السلة مباشرة</p>
+          </div>
+          <span style="font-size: 0.85rem; color: var(--soft-gray);" id="resultsCount"></span>
+        </div>
+
+        <div class="categories-row" id="categoryPills" role="tablist" aria-label="Product Categories"></div>
+
+        <div class="toolbar-grid">
+          <input
+            type="search"
+            id="searchInput"
+            class="input-control"
+            placeholder="ابحث عن منتج (مثال: ساعة، سماعات، حقيبة)..."
+            aria-label="Search products"
+          />
+          <select id="filterSelect" class="select-control" aria-label="Filter by collection">
+            <option value="all" data-i18n="filterAll">كل المجموعات</option>
+            <option value="featured" data-i18n="filterFeatured">المنتجات المميزة</option>
+            <option value="new" data-i18n="filterNew">وصل حديثاً</option>
+            <option value="offer" data-i18n="filterOffers">عروض وتخفيضات</option>
+          </select>
+          <select id="sortSelect" class="select-control" aria-label="Sort products">
+            <option value="default" data-i18n="sortDefault">الترتيب الافتراضي</option>
+            <option value="price-asc" data-i18n="sortPriceAsc">السعر: من الأقل إلى الأعلى</option>
+            <option value="price-desc" data-i18n="sortPriceDesc">السعر: من الأعلى إلى الأقل</option>
+          </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Special Offers Highlight -->
+    <section id="offers" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="offersTitle">عروض وتخفيضات مختارة</h2>
+            <p class="section-subtitle" data-i18n="offersSubtitle">أسعار ترويجية محدودة متوفرة بالدرهم المغربي (MAD)</p>
+          </div>
+        </div>
+        <div class="products-grid" id="offersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Trust & Delivery Section -->
+    <section id="trust" class="info-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="trustTitle">الثقة وشروط التوصيل في المغرب</h2>
+            <p class="section-subtitle" data-i18n="trustSubtitle">تجربة شراء واضحة وموثوقة مع الدفع عند الاستلام</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3 data-i18n="trust1Title">الدفع عند الاستلام</h3>
+            <p data-i18n="trust1Desc">لا حاجة لبطاقة بنكية مسبقة؛ ادفع نقداً بالدرهم المغربي عند استلام طلبك وتفحصه.</p>
+          </article>
+          <article class="feature-card">
+            <h3 data-i18n="trust2Title">تغطية المدن المغربية</h3>
+            <p data-i18n="trust2Desc">نوصل إلى الدار البيضاء، الرباط، مراكش، طنجة، فاس، أكادير، مكناس، وجدة وغيرها.</p>
+          </article>
+          <article class="feature-card">
+            <h3 data-i18n="trust3Title">إرسال مزدوج واتساب + جيمايل</h3>
+            <p data-i18n="trust3Desc">بمجرد تأكيد الاستمارة، تصل بياناتك وصور المنتجات المختارة إلى واتساب والبريد المعتمد.</p>
+          </article>
+          <article class="feature-card">
+            <h3 data-i18n="trust4Title">هوية AISSAM CHOP (SS)</h3>
+            <p data-i18n="trust4Desc">اختيارات عملية وعصرية تجمع بين الأناقة النيونية وسهولة الاستخدام اليومي.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart & Checkout Section -->
+    <section id="checkout" class="checkout-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="checkoutTitle">استمارة تأكيد الطلب (واتساب + جيمايل)</h2>
+            <p class="section-subtitle" data-i18n="checkoutSubtitle">راجع منتجاتك وأدخل بياناتك لإرسال الطلب وصور المنتجات إلى واتساب و essamgani19@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="checkout-grid">
+          <!-- Order Form -->
+          <form id="orderForm" class="checkout-panel" novalidate>
+            <div class="form-fields">
+              <div class="field-item">
+                <label for="customerName" data-i18n="labelName">الاسم الكامل *</label>
+                <input type="text" id="customerName" name="customer_name" class="input-control" required />
+                <span class="field-error" id="errName"></span>
+              </div>
+
+              <div class="field-item">
+                <label for="customerPhone" data-i18n="labelPhone">رقم الهاتف المغربي *</label>
+                <input type="tel" id="customerPhone" name="customer_phone" class="input-control" placeholder="06XXXXXXXX / 07XXXXXXXX" required />
+                <span class="field-error" id="errPhone"></span>
+              </div>
+
+              <div class="field-item">
+                <label for="customerCity" data-i18n="labelCity">المدينة المغربية *</label>
+                <select id="customerCity" name="customer_city" class="select-control" required>
+                  <option value="" data-i18n="selectCityPlaceholder">اختر المدينة...</option>
+                  <option value="الدار البيضاء (Casablanca)">الدار البيضاء — Casablanca</option>
+                  <option value="الرباط (Rabat)">الرباط — Rabat</option>
+                  <option value="مراكش (Marrakech)">مراكش — Marrakech</option>
+                  <option value="طنجة (Tangier)">طنجة — Tanger</option>
+                  <option value="فاس (Fes)">فاس — Fès</option>
+                  <option value="أكادير (Agadir)">أكادير — Agadir</option>
+                  <option value="مكناس (Meknes)">مكناس — Meknès</option>
+                  <option value="وجدة (Oujda)">وجدة — Oujda</option>
+                  <option value="القنيطرة (Kenitra)">القنيطرة — Kénitra</option>
+                  <option value="تطوان (Tetouan)">تطوان — Tétouan</option>
+                  <option value="الجديدة (El Jadida)">الجديدة — El Jadida</option>
+                  <option value="آسفي (Safi)">آسفي — Safi</option>
+                  <option value="بني ملال (Beni Mellal)">بني ملال — Béni Mellal</option>
+                  <option value="الناظور (Nador)">الناظور — Nador</option>
+                </select>
+                <span class="field-error" id="errCity"></span>
+              </div>
+
+              <div class="field-item">
+                <label for="paymentMethod" data-i18n="labelPayment">طريقة الدفع</label>
+                <input type="text" id="paymentMethod" name="payment_method" class="input-control" value="الدفع عند الاستلام (Cash on Delivery - MAD)" readonly />
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field-item span-2">
+                <label for="customerAddress" data-i18n="labelAddress">العنوان الكامل للتوصيل *</label>
+                <input type="text" id="customerAddress" name="customer_address" class="input-control" required />
+                <span class="field-error" id="errAddress"></span>
+              </div>
+
+              <div class="field-item span-2">
+                <label for="customerNotes" data-i18n="labelNotes">ملاحظات إضافية (اختياري)</label>
+                <textarea id="customerNotes" name="customer_notes" rows="2" class="textarea-control"></textarea>
+                <span class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="checkout-actions-row">
+              <button type="submit" id="submitOrderBtn" class="btn-primary" style="flex: 1; min-width: 220px;" data-i18n="submitOrderBtn">
+                تأكيد الطلب وإرساله لواتساب وجيمايل
+              </button>
+              <button type="button" id="whatsappOnlyBtn" class="btn-whatsapp" data-i18n="whatsappOnlyBtn">
+                واتساب فقط
+              </button>
+            </div>
+
+            <div id="orderFeedback" class="feedback-box" role="status" aria-live="polite"></div>
+          </form>
+
+          <!-- Cart & Neon-Bordered Order Table with Product Images -->
+          <aside class="summary-panel">
+            <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;" data-i18n="cartHeading">سلة المشتريات وجدول المعاينة</h3>
+            <div class="cart-items-list" id="cartItemsList"></div>
+
+            <div class="neon-border-table-wrap">
+              <div class="selected-thumbs-bar" id="selectedThumbsBar"></div>
+              <table class="neon-order-table" aria-label="Order Summary Table">
+                <tbody id="orderSummaryRows"></tbody>
+              </table>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 8px;">
+            <span class="brand-wordmark" style="font-size: 1.05rem;">AISSAM <em>CHOP</em></span>
+            <span class="ss-badge">SS</span>
+          </div>
+          <p style="color: var(--soft-gray); font-size: 0.86rem; max-width: 390px;" data-i18n="footerTagline">
+            متجر عصري بنظام Neon Luxury موجه للسوق المغربي مع الدفع عند الاستلام وتأكيد الطلبات عبر واتساب وجيمايل.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#catalog" data-i18n="navProducts">المنتجات</a>
+          <a href="#offers" data-i18n="navOffers">العروض</a>
+          <a href="#trust" data-i18n="navDelivery">التوصيل والثقة</a>
+          <a class="contact-pill" href="mailto:essamgani19@gmail.com">essamgani19@gmail.com</a>
+          <a class="contact-pill" href="https://wa.me/212659822077" target="_blank" rel="noopener">0659822077</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> AISSAM CHOP (SS). All rights reserved.</span>
+        <span data-i18n="footerCodNote">الأسعار بالدرهم المغربي (MAD) • الدفع عند الاستلام</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <dialog class="product-modal" id="productModal">
+    <div class="modal-top">
+      <h3 id="modalTitle" style="font-size: 1.15rem; font-weight: 800;"></h3>
+      <button type="button" class="close-modal-btn" id="closeModalBtn">✕</button>
+    </div>
+    <img id="modalImg" src="" alt="" style="width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 14px;" />
+    <p id="modalDesc" style="color: var(--soft-gray); font-size: 0.92rem; margin-bottom: 14px;"></p>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+      <span id="modalPrice" style="font-family: 'Orbitron', sans-serif; font-weight: 800; color: var(--electric-blue); font-size: 1.1rem;"></span>
+      <button type="button" class="btn-primary" id="modalAddBtn" data-i18n="addToCart">أضف إلى السلة</button>
+    </div>
+  </dialog>
+
+  <script>
+    const WHATSAPP_NUMBER = "212659822077";
+    const ORDER_EMAIL = "essamgani19@gmail.com";
+    const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ORDER_EMAIL}`;
+
+    const TRANSLATIONS = {
+      ar: {
+        dir: "rtl",
+        lang: "ar",
+        toggleLabel: "FR",
+        promoText: "✦ AISSAM CHOP (SS) — الدفع عند الاستلام بالدرهم المغربي (MAD / DH) • إرسال فوري للطلب على واتساب وجيمايل",
+        navProducts: "المنتجات",
+        navOffers: "العروض",
+        navDelivery: "التوصيل والثقة",
+        navCheckout: "استمارة الطلب",
+        cartLabel: "السلة",
+        heroKicker: "NEON LUXURY 2.0 • الدفع عند الاستلام",
+        heroTitlePrefix: "تسوق بذكاء وأناقة مع",
+        heroSubtitle: "تشكيلة مختارة من الساعات الذكية والإكسسوارات العصرية بالدرهم المغربي، مع تأكيد فوري للطلب وإرسال بياناتك وصور المنتجات المختارة إلى واتساب وجيمايل.",
+        ctaShop: "تصفح المنتجات ⚡",
+        ctaOrderNow: "الانتقال إلى استمارة الطلب",
+        metricPayment: "الدفع عند الاستلام",
+        metricDelivery: "توصيل للمدن المغربية",
+        metricQuality: "تأكيد مزدوج وفوري",
+        featuredTag: "الأكثر طلباً",
+        addToCart: "أضف إلى السلة",
+        detailsBtn: "التفاصيل",
+        catalogTitle: "المنتجات والتصنيفات",
+        catalogSubtitle: "ابحث، صفّ حسب الفئة أو السعر، وأضف منتجاتك إلى السلة مباشرة",
+        searchPlaceholder: "ابحث عن منتج (مثال: ساعة، سماعات، حقيبة)...",
+        filterAll: "كل المجموعات",
+        filterFeatured: "المنتجات المميزة",
+        filterNew: "وصل حديثاً",
+        filterOffers: "عروض وتخفيضات",
+        sortDefault: "الترتيب الافتراضي",
+        sortPriceAsc: "السعر: من الأقل إلى الأعلى",
+        sortPriceDesc: "السعر: من الأعلى إلى الأقل",
+        offersTitle: "عروض وتخفيضات مختارة",
+        offersSubtitle: "أسعار ترويجية محدودة متوفرة بالدرهم المغربي (MAD)",
+        trustTitle: "الثقة وشروط التوصيل في المغرب",
+        trustSubtitle: "تجربة شراء واضحة وموثوقة مع الدفع عند الاستلام",
+        trust1Title: "الدفع عند الاستلام",
+        trust1Desc: "لا حاجة لبطاقة بنكية مسبقة؛ ادفع نقداً بالدرهم المغربي عند استلام طلبك وتفحصه.",
+        trust2Title: "تغطية المدن المغربية",
+        trust2Desc: "نوصل إلى الدار البيضاء، الرباط، مراكش، طنجة، فاس، أكادير، مكناس، وجدة وغيرها.",
+        trust3Title: "إرسال مزدوج واتساب + جيمايل",
+        trust3Desc: "بمجرد تأكيد الاستمارة، تصل بياناتك وصور المنتجات المختارة إلى واتساب والبريد المعتمد.",
+        trust4Title: "هوية AISSAM CHOP (SS)",
+        trust4Desc: "اختيارات عملية وعصرية تجمع بين الأناقة النيونية وسهولة الاستخدام اليومي.",
+        checkoutTitle: "استمارة تأكيد الطلب (واتساب + جيمايل)",
+        checkoutSubtitle: "راجع منتجاتك وأدخل بياناتك لإرسال الطلب وصور المنتجات إلى واتساب و essamgani19@gmail.com",
+        labelName: "الاسم الكامل *",
+        labelPhone: "رقم الهاتف المغربي *",
+        labelCity: "المدينة المغربية *",
+        selectCityPlaceholder: "اختر المدينة...",
+        labelPayment: "طريقة الدفع",
+        labelAddress: "العنوان الكامل للتوصيل *",
+        labelNotes: "ملاحظات إضافية (اختياري)",
+        submitOrderBtn: "تأكيد الطلب وإرساله لواتساب وجيمايل",
+        whatsappOnlyBtn: "واتساب فقط",
+        cartHeading: "سلة المشتريات وجدول المعاينة",
+        footerTagline: "متجر عصري بنظام Neon Luxury موجه للسوق المغربي مع الدفع عند الاستلام وتأكيد الطلبات عبر واتساب وجيمايل.",
+        footerCodNote: "الأسعار بالدرهم المغربي (MAD) • الدفع عند الاستلام",
+        emptyCart: "السلة فارغة حالياً. أضف منتجاً للبدء.",
+        tblCustomer: "الزبون",
+        tblPhone: "الهاتف",
+        tblCity: "المدينة",
+        tblAddress: "العنوان",
+        tblItems: "المنتجات والكميات",
+        tblImages: "روابط صور المنتجات",
+        tblTotal: "المجموع الإجمالي",
+        tblNotes: "ملاحظات",
+        errRequired: "هذا الحقل مطلوب.",
+        errPhone: "أدخل رقم هاتف مغربي صحيح (مثال: 0659822077 أو +212659822077).",
+        errEmptyCart: "يرجى إضافة منتج واحد على الأقل إلى السلة قبل تأكيد الطلب.",
+        orderSentSuccess: "تم فتح واتساب وإرسال تفاصيل طلبك وصور المنتجات بنجاح إلى essamgani19@gmail.com.",
+        orderSentWarning: "تم فتح واتساب بالطلب، وإذا لم يصل البريد ففعّل رابط FormSubmit المرسل إلى essamgani19@gmail.com عند أول تجربة.",
+        waOpenedOnly: "تم فتح واتساب مع تفاصيل الطلب وصور المنتجات المختارة جاهزة للإرسال."
+      },
+      fr: {
+        dir: "ltr",
+        lang: "fr",
+        toggleLabel: "AR",
+        promoText: "✦ AISSAM CHOP (SS) — Paiement à la livraison en Dirham Marocain (MAD / DH) • Envoi WhatsApp & Gmail",
+        navProducts: "Produits",
+        navOffers: "Offres",
+        navDelivery: "Livraison & Confiance",
+        navCh
