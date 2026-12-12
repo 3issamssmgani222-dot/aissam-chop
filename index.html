@@ -141,6 +141,7 @@
       padding: 0 20px;
     }
 
+    /* Promo Bar */
     .promo-strip {
       background: linear-gradient(90deg, rgba(0, 217, 255, 0.14), rgba(139, 92, 255, 0.18), rgba(255, 54, 184, 0.14));
       border-bottom: 1px solid rgba(0, 217, 255, 0.22);
@@ -151,6 +152,7 @@
       color: var(--pure-white);
     }
 
+    /* Header & Navigation */
     header.site-header {
       position: sticky;
       top: 0;
@@ -191,6 +193,7 @@
       color: var(--electric-blue);
     }
 
+    /* Ornate SS Neon Emblem */
     .ss-badge {
       display: inline-flex;
       align-items: center;
@@ -315,6 +318,7 @@
       border-color: rgba(0, 217, 255, 0.3);
     }
 
+    /* Animated Neon Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -390,6 +394,7 @@
       box-shadow: 0 0 24px rgba(57, 255, 20, 0.55);
     }
 
+    /* Hero Section */
     .hero-section {
       padding: 40px 0 26px;
     }
@@ -506,6 +511,7 @@
       font-size: 1.05rem;
     }
 
+    /* Sections */
     section.catalog-section,
     section.info-section,
     section.checkout-section {
@@ -533,6 +539,7 @@
       font-size: 0.9rem;
     }
 
+    /* Categories & Controls */
     .categories-row {
       display: flex;
       flex-wrap: wrap;
@@ -595,6 +602,7 @@
       box-shadow: 0 0 14px rgba(255, 54, 184, 0.35), 0 0 0 2px rgba(0, 217, 255, 0.18);
     }
 
+    /* Products Grid & Cards */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -701,6 +709,7 @@
       gap: 8px;
     }
 
+    /* Trust & Delivery Strip */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -727,6 +736,7 @@
       color: var(--soft-gray);
     }
 
+    /* Checkout & Neon Frame Table */
     .checkout-grid {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
@@ -745,10 +755,307 @@
         linear-gradient(135deg, var(--electric-blue), var(--magenta), var(--neon-purple), var(--electric-blue));
       background-origin: border-box;
       background-clip: padding-box, border-box;
-      box-shadow: 0 0 28px rgba(0, 217, 255, 0.14), 0 0 2
-      <body>
+      box-shadow: 0 0 28px rgba(0, 217, 255, 0.14), 0 0 26px rgba(255, 54, 184, 0.1);
+    }
+
+    .form-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-item.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field-item label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--electric-blue);
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: var(--magenta);
+      min-height: 18px;
+    }
+
+    .checkout-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Neon-Bordered Table & Image Preview Strip */
+    .neon-border-table-wrap {
+      margin-top: 16px;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--bg-black);
+      border: 1.5px solid var(--electric-blue);
+      box-shadow: 0 0 20px rgba(0, 217, 255, 0.24), inset 0 0 14px rgba(255, 54, 184, 0.12);
+      overflow-x: auto;
+    }
+
+    .selected-thumbs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(0, 217, 255, 0.35);
+    }
+
+    .thumb-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 54, 184, 0.45);
+      font-size: 0.8rem;
+    }
+
+    .thumb-chip img {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid var(--electric-blue);
+    }
+
+    table.neon-order-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid rgba(0, 217, 255, 0.55);
+      font-size: 0.86rem;
+    }
+
+    table.neon-order-table th,
+    table.neon-order-table td {
+      border: 1px solid rgba(0, 217, 255, 0.38);
+      padding: 9px 11px;
+      text-align: start;
+      word-break: break-word;
+    }
+
+    table.neon-order-table th {
+      color: var(--electric-blue);
+      background: rgba(0, 217, 255, 0.1);
+      width: 34%;
+      font-weight: 800;
+    }
+
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-black);
+      border: 1px solid rgba(0, 217, 255, 0.22);
+    }
+
+    .cart-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-row-left img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 54, 184, 0.45);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 217, 255, 0.35);
+      background: var(--bg-surface);
+      color: var(--pure-white);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--magenta);
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.success {
+      display: block;
+      color: var(--lime-accent);
+      background: rgba(57, 255, 20, 0.08);
+      border: 1px solid rgba(57, 255, 20, 0.45);
+    }
+
+    .feedback-box.error {
+      display: block;
+      color: var(--magenta);
+      background: rgba(255, 54, 184, 0.1);
+      border: 1px solid rgba(255, 54, 184, 0.45);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      margin-top: 44px;
+      background: var(--bg-charcoal);
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--electric-blue), var(--magenta), var(--neon-purple)) 1;
+      padding: 34px 0 24px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--soft-gray);
+    }
+
+    .footer-links a.contact-pill {
+      color: var(--electric-blue);
+      font-weight: 800;
+    }
+
+    .footer-links a:hover {
+      color: var(--magenta);
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted-gray);
+    }
+
+    /* Product Detail Modal */
+    dialog.product-modal {
+      margin: auto;
+      max-width: 620px;
+      width: calc(100% - 28px);
+      background: var(--bg-charcoal);
+      color: var(--pure-white);
+      border: 1.5px solid rgba(0, 217, 255, 0.5);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 217, 255, 0.2);
+    }
+
+    dialog.product-modal::backdrop {
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-modal-btn {
+      background: var(--bg-surface);
+      color: var(--pure-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-card,
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .toolbar-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-fields {
+        grid-template-columns: 1fr;
+      }
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .products-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
   <div class="promo-strip" id="promoStrip">
-    ✦ AISSAM CHOP (SS) — الدفع عند الاستلام بالدرهم المغربي (MAD / DH) • إرسال فوري للطلب على واتساب وجيمايل
+    ✦ AISSAM CHOP (SS) — الدفع عند الاستلام بالدرهم المغربي (MAD / DH) • توصيل سريع وإرسال فوري للطلب على واتساب وجيمايل
   </div>
 
   <header class="site-header">
@@ -1152,4 +1459,755 @@
         navProducts: "Produits",
         navOffers: "Offres",
         navDelivery: "Livraison & Confiance",
-        navCh
+        navCheckout: "Commander",
+        cartLabel: "Panier",
+        heroKicker: "NEON LUXURY 2.0 • PAIEMENT À LA LIVRAISON",
+        heroTitlePrefix: "Achetez avec style sur",
+        heroSubtitle: "Sélection de montres connectées, audio et accessoires modernes en MAD avec paiement à la livraison et confirmation instantanée via WhatsApp et Gmail.",
+        ctaShop: "Voir le catalogue ⚡",
+        ctaOrderNow: "Aller au formulaire",
+        metricPayment: "Paiement à la livraison",
+        metricDelivery: "Livraison villes du Maroc",
+        metricQuality: "Double confirmation",
+        featuredTag: "Plus demandé",
+        addToCart: "Ajouter au panier",
+        detailsBtn: "Détails",
+        catalogTitle: "Produits & Catégories",
+        catalogSubtitle: "Recherchez, filtrez par catégorie ou triez par prix en MAD",
+        searchPlaceholder: "Rechercher un produit (montre, audio, sac)...",
+        filterAll: "Toutes les sélections",
+        filterFeatured: "Produits phares",
+        filterNew: "Nouveautés",
+        filterOffers: "Promotions",
+        sortDefault: "Tri par défaut",
+        sortPriceAsc: "Prix : croissant",
+        sortPriceDesc: "Prix : décroissant",
+        offersTitle: "Offres & Remises Spéciales",
+        offersSubtitle: "Tarifs promotionnels disponibles en Dirham Marocain (MAD)",
+        trustTitle: "Confiance & Livraison au Maroc",
+        trustSubtitle: "Achat simple et transparent avec paiement à la livraison",
+        trust1Title: "Paiement à la livraison",
+        trust1Desc: "Payez en espèces en MAD à la réception de votre colis dans les villes couvertes.",
+        trust2Title: "Villes marocaines",
+        trust2Desc: "Livraison assurée vers Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir, Meknès, Oujda et plus.",
+        trust3Title: "Envoi WhatsApp + Gmail",
+        trust3Desc: "Chaque commande transmet vos coordonnées et les photos des articles vers WhatsApp et Gmail.",
+        trust4Title: "Identité AISSAM CHOP (SS)",
+        trust4Desc: "Design moderne inspiré de l'esthétique néon avec une navigation claire et rapide.",
+        checkoutTitle: "Formulaire de Commande (WhatsApp + Gmail)",
+        checkoutSubtitle: "Vérifiez vos articles et envoyez la commande avec photos vers WhatsApp et essamgani19@gmail.com",
+        labelName: "Nom complet *",
+        labelPhone: "Téléphone marocain *",
+        labelCity: "Ville du Maroc *",
+        selectCityPlaceholder: "Choisir une ville...",
+        labelPayment: "Mode de paiement",
+        labelAddress: "Adresse complète de livraison *",
+        labelNotes: "Notes supplémentaires (optionnel)",
+        submitOrderBtn: "Confirmer via WhatsApp et Gmail",
+        whatsappOnlyBtn: "WhatsApp uniquement",
+        cartHeading: "Votre panier & aperçu",
+        footerTagline: "Boutique e-commerce Neon Luxury orientée marché marocain avec paiement à la livraison et confirmation WhatsApp & Gmail.",
+        footerCodNote: "Prix en MAD • Paiement à la livraison",
+        emptyCart: "Votre panier est vide. Ajoutez un article pour commander.",
+        tblCustomer: "Client",
+        tblPhone: "Téléphone",
+        tblCity: "Ville",
+        tblAddress: "Adresse",
+        tblItems: "Articles & Quantités",
+        tblImages: "Photos des produits",
+        tblTotal: "Montant total",
+        tblNotes: "Notes",
+        errRequired: "Ce champ est obligatoire.",
+        errPhone: "Entrez un numéro marocain valide (ex. 0659822077 ou +212659822077).",
+        errEmptyCart: "Ajoutez au moins un produit au panier avant de confirmer.",
+        orderSentSuccess: "WhatsApp ouvert et commande envoyée avec succès vers essamgani19@gmail.com.",
+        orderSentWarning: "WhatsApp ouvert ; vérifiez l'activation FormSubmit sur essamgani19@gmail.com lors du premier envoi.",
+        waOpenedOnly: "WhatsApp ouvert avec le récapitulatif complet et les liens photos."
+      }
+    };
+
+    const PRODUCTS = [
+      {
+        id: "aissam-ultra-pro",
+        nameAr: "ساعة Aissam Ultra Pro",
+        nameFr: "Montre Aissam Ultra Pro",
+        category: "wearables",
+        categoryAr: "ساعات وإكسسوارات ذكية",
+        categoryFr: "Montres & Wearables",
+        collection: "featured",
+        badgeAr: "الأكثر طلباً",
+        badgeFr: "Populaire",
+        isOffer: false,
+        priceMad: 349,
+        compareMad: 499,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
+        descAr: "تصميم عصري بشاشة واضحة وسوار مريح للاستخدام اليومي مع متابعة الإشعارات والنشاط.",
+        descFr: "Boîtier moderne, écran lisible et bracelet confortable pour un usage quotidien fluide."
+      },
+      {
+        id: "neon-bass-pro",
+        nameAr: "سماعات لاسلكية Neon Bass",
+        nameFr: "Casque Sans Fil Neon Bass",
+        category: "audio",
+        categoryAr: "صوتيات لاسلكية",
+        categoryFr: "Audio Sans Fil",
+        collection: "new",
+        badgeAr: "وصل حديثاً",
+        badgeFr: "Nouveau",
+        isOffer: true,
+        priceMad: 249,
+        compareMad: 329,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
+        descAr: "صوت واضح وتوازن عميق مع وسائد مريحة وبطارية مناسبة للاستماع الطويل والعمل.",
+        descFr: "Restitution audio équilibrée, coussinets confortables et autonomie adaptée au quotidien."
+      },
+      {
+        id: "ss-urban-pack",
+        nameAr: "حقيبة SS Urban Cyber",
+        nameFr: "Sac Urbain SS Cyber",
+        category: "accessories",
+        categoryAr: "حقائب وإكسسوارات",
+        categoryFr: "Sacs & Accessoires",
+        collection: "offer",
+        badgeAr: "عرض خاص",
+        badgeFr: "Offre Spéciale",
+        isOffer: true,
+        priceMad: 199,
+        compareMad: 279,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
+        descAr: "حقيبة عملية ومنظمة للتنقل اليومي والدراسة والعمل مع أقسام مرتبة وحماية جيدة.",
+        descFr: "Format pratique avec compartiments organisés pour les déplacements quotidiens et études."
+      },
+      {
+        id: "pulse-sport-band",
+        nameAr: "سوار Pulse Fitness Band",
+        nameFr: "Bracelet Connecté Pulse Fit",
+        category: "wearables",
+        categoryAr: "ساعات وإكسسوارات ذكية",
+        categoryFr: "Montres & Wearables",
+        collection: "new",
+        badgeAr: "جديد",
+        badgeFr: "Nouveau",
+        isOffer: false,
+        priceMad: 219,
+        compareMad: 289,
+        image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&q=80",
+        descAr: "خفيف الوزن ومناسب للتمارين اليومية والحركة المستمرة مع شاشة سهلة القراءة.",
+        descFr: "Léger et adapté aux séances sportives et activités quotidiennes avec affichage clair."
+      },
+      {
+        id: "arc-desk-lamp",
+        nameAr: "مصباح مكتب Arc Glow",
+        nameFr: "Lampe Bureau Arc Glow",
+        category: "accessories",
+        categoryAr: "حقائب وإكسسوارات",
+        categoryFr: "Sacs & Accessoires",
+        collection: "offer",
+        badgeAr: "تخفيض",
+        badgeFr: "Promo",
+        isOffer: true,
+        priceMad: 179,
+        compareMad: 249,
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80",
+        descAr: "إضاءة مكتبية أنيقة ومريحة للعين أثناء القراءة أو العمل والدراسة المسائية.",
+        descFr: "Éclairage de bureau soigné conçu pour le travail, la lecture et les sessions nocturnes."
+      },
+      {
+        id: "vibe-pods-x",
+        nameAr: "سماعات أذن Vibe Pods X",
+        nameFr: "Écouteurs Vibe Pods X",
+        category: "audio",
+        categoryAr: "صوتيات لاسلكية",
+        categoryFr: "Audio Sans Fil",
+        collection: "featured",
+        badgeAr: "مميز",
+        badgeFr: "Sélection",
+        isOffer: false,
+        priceMad: 189,
+        compareMad: 239,
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80",
+        descAr: "سماعات صغيرة الحجم وسهلة الحمل مع علبة شحن مدمجة واتصال سريع للهواتف.",
+        descFr: "Format compact avec boîtier de charge pratique et connexion rapide au smartphone."
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: "all", ar: "الكل", fr: "Tout" },
+      { id: "wearables", ar: "ساعات وإكسسوارات ذكية", fr: "Montres & Wearables" },
+      { id: "audio", ar: "صوتيات لاسلكية", fr: "Audio Sans Fil" },
+      { id: "accessories", ar: "حقائب وإكسسوارات", fr: "Sacs & Accessoires" }
+    ];
+
+    let currentLang = "ar";
+    let activeCategory = "all";
+    let cart = [{ id: "aissam-ultra-pro", qty: 1 }];
+    let activeModalProductId = null;
+
+    function t(key) {
+      return TRANSLATIONS[currentLang][key] || TRANSLATIONS.ar[key] || key;
+    }
+
+    function productName(p) {
+      return currentLang === "ar" ? p.nameAr : p.nameFr;
+    }
+
+    function productCategory(p) {
+      return currentLang === "ar" ? p.categoryAr : p.categoryFr;
+    }
+
+    function productDesc(p) {
+      return currentLang === "ar" ? p.descAr : p.descFr;
+    }
+
+    function productBadge(p) {
+      return currentLang === "ar" ? p.badgeAr : p.badgeFr;
+    }
+
+    function formatMad(amount) {
+      return `${amount} MAD`;
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = t("lang");
+      document.documentElement.dir = t("dir");
+      document.getElementById("langLabel").textContent = t("toggleLabel");
+      document.getElementById("promoStrip").textContent = t("promoText");
+      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (TRANSLATIONS[currentLang][key]) {
+          el.textContent = TRANSLATIONS[currentLang][key];
+        }
+      });
+
+      renderCategories();
+      renderCatalog();
+      renderOffers();
+      renderCartAndSummary();
+    }
+
+    function renderCategories() {
+      const wrap = document.getElementById("categoryPills");
+      wrap.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-pill ${activeCategory === cat.id ? "active" : ""}`;
+        btn.textContent = currentLang === "ar" ? cat.ar : cat.fr;
+        btn.addEventListener("click", () => {
+          activeCategory = cat.id;
+          renderCategories();
+          renderCatalog();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function getFilteredProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const collectionFilter = document.getElementById("filterSelect").value;
+      const sortMode = document.getElementById("sortSelect").value;
+
+      let list = PRODUCTS.filter((p) => {
+        const matchesCat = activeCategory === "all" || p.category === activeCategory;
+        const matchesCollection =
+          collectionFilter === "all" ||
+          (collectionFilter === "offer" ? p.isOffer : p.collection === collectionFilter);
+        const matchesQuery =
+          !q ||
+          p.nameAr.toLowerCase().includes(q) ||
+          p.nameFr.toLowerCase().includes(q) ||
+          p.descAr.toLowerCase().includes(q) ||
+          p.descFr.toLowerCase().includes(q);
+        return matchesCat && matchesCollection && matchesQuery;
+      });
+
+      if (sortMode === "price-asc") {
+        list = [...list].sort((a, b) => a.priceMad - b.priceMad);
+      } else if (sortMode === "price-desc") {
+        list = [...list].sort((a, b) => b.priceMad - a.priceMad);
+      }
+      return list;
+    }
+
+    function createProductCard(product) {
+      const card = document.createElement("article");
+      card.className = "product-card";
+
+      const media = document.createElement("div");
+      media.className = "product-media";
+
+      const img = document.createElement("img");
+      img.src = product.image;
+      img.alt = productName(product);
+      img.loading = "lazy";
+
+      const badge = document.createElement("span");
+      badge.className = `product-badge ${product.isOffer ? "offer" : ""}`;
+      badge.textContent = productBadge(product);
+
+      media.append(img, badge);
+
+      const body = document.createElement("div");
+      const catTag = document.createElement("div");
+      catTag.className = "product-category-tag";
+      catTag.textContent = productCategory(product);
+
+      const title = document.createElement("h3");
+      title.className = "product-name";
+      title.textContent = productName(product);
+
+      const desc = document.createElement("p");
+      desc.className = "product-summary";
+      desc.textContent = productDesc(product);
+
+      body.append(catTag, title, desc);
+
+      const bottom = document.createElement("div");
+      const pricing = document.createElement("div");
+      pricing.className = "product-pricing";
+
+      const currentPrice = document.createElement("span");
+      currentPrice.className = "price-current";
+      currentPrice.textContent = formatMad(product.priceMad);
+
+      const comparePrice = document.createElement("span");
+      comparePrice.className = "price-compare";
+      comparePrice.textContent = formatMad(product.compareMad);
+
+      pricing.append(currentPrice, comparePrice);
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "btn-primary";
+      addBtn.textContent = t("addToCart");
+      addBtn.addEventListener("click", () => addToCart(product.id));
+
+      const detailBtn = document.createElement("button");
+      detailBtn.type = "button";
+      detailBtn.className = "btn-secondary";
+      detailBtn.textContent = t("detailsBtn");
+      detailBtn.addEventListener("click", () => openProductModal(product.id));
+
+      actions.append(addBtn, detailBtn);
+      bottom.append(pricing, actions);
+      card.append(media, body, bottom);
+      return card;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = getFilteredProducts();
+      grid.innerHTML = "";
+      filtered.forEach((p) => grid.appendChild(createProductCard(p)));
+
+      const countEl = document.getElementById("resultsCount");
+      countEl.textContent =
+        currentLang === "ar"
+          ? `عدد المنتجات المعروضة: ${filtered.length}`
+          : `Produits affichés : ${filtered.length}`;
+    }
+
+    function renderOffers() {
+      const offersGrid = document.getElementById("offersGrid");
+      offersGrid.innerHTML = "";
+      PRODUCTS.filter((p) => p.isOffer).forEach((p) => {
+        offersGrid.appendChild(createProductCard(p));
+      });
+    }
+
+    function addToCart(productId) {
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      renderCartAndSummary();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find((entry) => entry.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((entry) => entry.id !== productId);
+      }
+      renderCartAndSummary();
+    }
+
+    function computeOrderTotal() {
+      return cart.reduce((sum, entry) => {
+        const prod = PRODUCTS.find((p) => p.id === entry.id);
+        return sum + (prod ? prod.priceMad * entry.qty : 0);
+      }, 0);
+    }
+
+    function renderCartAndSummary() {
+      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById("cartCount").textContent = String(totalQty);
+
+      const listEl = document.getElementById("cartItemsList");
+      const thumbsBar = document.getElementById("selectedThumbsBar");
+      listEl.innerHTML = "";
+      thumbsBar.innerHTML = "";
+
+      if (cart.length === 0) {
+        const emptyMsg = document.createElement("p");
+        emptyMsg.style.color = "var(--soft-gray)";
+        emptyMsg.style.fontSize = "0.9rem";
+        emptyMsg.textContent = t("emptyCart");
+        listEl.appendChild(emptyMsg);
+      } else {
+        cart.forEach((entry) => {
+          const prod = PRODUCTS.find((p) => p.id === entry.id);
+          if (!prod) return;
+
+          // Thumbnail chip inside neon preview frame
+          const chip = document.createElement("div");
+          chip.className = "thumb-chip";
+          const chipImg = document.createElement("img");
+          chipImg.src = prod.image;
+          chipImg.alt = productName(prod);
+          const chipLabel = document.createElement("span");
+          chipLabel.textContent = `${productName(prod)} (×${entry.qty})`;
+          chip.append(chipImg, chipLabel);
+          thumbsBar.appendChild(chip);
+
+          // Cart row
+          const row = document.createElement("div");
+          row.className = "cart-row";
+
+          const left = document.createElement("div");
+          left.className = "cart-row-left";
+
+          const rImg = document.createElement("img");
+          rImg.src = prod.image;
+          rImg.alt = productName(prod);
+
+          const info = document.createElement("div");
+          const pTitle = document.createElement("div");
+          pTitle.style.fontWeight = "800";
+          pTitle.style.fontSize = "0.9rem";
+          pTitle.textContent = productName(prod);
+
+          const pSub = document.createElement("div");
+          pSub.style.fontSize = "0.8rem";
+          pSub.style.color = "var(--soft-gray)";
+          pSub.textContent = `${formatMad(prod.priceMad)} × ${entry.qty} = ${formatMad(prod.priceMad * entry.qty)}`;
+
+          info.append(pTitle, pSub);
+          left.append(rImg, info);
+
+          const controls = document.createElement("div");
+          controls.className = "qty-controls";
+
+          const minusBtn = document.createElement("button");
+          minusBtn.type = "button";
+          minusBtn.className = "qty-btn";
+          minusBtn.textContent = "-";
+          minusBtn.addEventListener("click", () => changeQty(prod.id, -1));
+
+          const qtyLabel = document.createElement("span");
+          qtyLabel.style.fontWeight = "800";
+          qtyLabel.style.minWidth = "20px";
+          qtyLabel.style.textAlign = "center";
+          qtyLabel.textContent = String(entry.qty);
+
+          const plusBtn = document.createElement("button");
+          plusBtn.type = "button";
+          plusBtn.className = "qty-btn";
+          plusBtn.textContent = "+";
+          plusBtn.addEventListener("click", () => changeQty(prod.id, 1));
+
+          controls.append(minusBtn, qtyLabel, plusBtn);
+          row.append(left, controls);
+          listEl.appendChild(row);
+        });
+      }
+
+      const nameVal = document.getElementById("customerName").value.trim() || "—";
+      const phoneVal = document.getElementById("customerPhone").value.trim() || "—";
+      const cityVal = document.getElementById("customerCity").value || "—";
+      const addrVal = document.getElementById("customerAddress").value.trim() || "—";
+      const notesVal = document.getElementById("customerNotes").value.trim() || "—";
+
+      const itemsSummaryText =
+        cart
+          .map((entry) => {
+            const p = PRODUCTS.find((item) => item.id === entry.id);
+            return p ? `${productName(p)} (${entry.qty} × ${formatMad(p.priceMad)})` : "";
+          })
+          .filter(Boolean)
+          .join(" | ") || "—";
+
+      const imageUrlsText =
+        cart
+          .map((entry) => {
+            const p = PRODUCTS.find((item) => item.id === entry.id);
+            return p ? p.image : "";
+          })
+          .filter(Boolean)
+          .join(" | ") || "—";
+
+      const rowsData = [
+        [t("tblCustomer"), nameVal],
+        [t("tblPhone"), phoneVal],
+        [t("tblCity"), cityVal],
+        [t("tblAddress"), addrVal],
+        [t("tblItems"), itemsSummaryText],
+        [t("tblTotal"), formatMad(computeOrderTotal())],
+        [t("tblImages"), imageUrlsText],
+        [t("tblNotes"), notesVal]
+      ];
+
+      const tbody = document.getElementById("orderSummaryRows");
+      tbody.innerHTML = "";
+      rowsData.forEach(([label, val]) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.textContent = label;
+        const td = document.createElement("td");
+        td.textContent = val;
+        tr.append(th, td);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openProductModal(productId) {
+      const prod = PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+      activeModalProductId = prod.id;
+      document.getElementById("modalTitle").textContent = productName(prod);
+      document.getElementById("modalImg").src = prod.image;
+      document.getElementById("modalImg").alt = productName(prod);
+      document.getElementById("modalDesc").textContent = productDesc(prod);
+      document.getElementById("modalPrice").textContent = formatMad(prod.priceMad);
+      const modal = document.getElementById("productModal");
+      if (typeof modal.showModal === "function") {
+        modal.showModal();
+      }
+    }
+
+    function isValidMoroccanPhone(phone) {
+      const cleaned = phone.replace(/[\s()-]/g, "");
+      return /^(?:\+212|00212|0)?[567]\d{8}$/.test(cleaned);
+    }
+
+    function validateOrderForm() {
+      let valid = true;
+      const nameEl = document.getElementById("customerName");
+      const phoneEl = document.getElementById("customerPhone");
+      const cityEl = document.getElementById("customerCity");
+      const addrEl = document.getElementById("customerAddress");
+
+      document.getElementById("errName").textContent = "";
+      document.getElementById("errPhone").textContent = "";
+      document.getElementById("errCity").textContent = "";
+      document.getElementById("errAddress").textContent = "";
+
+      if (!nameEl.value.trim()) {
+        document.getElementById("errName").textContent = t("errRequired");
+        valid = false;
+      }
+
+      if (!isValidMoroccanPhone(phoneEl.value.trim())) {
+        document.getElementById("errPhone").textContent = t("errPhone");
+        valid = false;
+      }
+
+      if (!cityEl.value) {
+        document.getElementById("errCity").textContent = t("errRequired");
+        valid = false;
+      }
+
+      if (!addrEl.value.trim()) {
+        document.getElementById("errAddress").textContent = t("errRequired");
+        valid = false;
+      }
+
+      if (cart.length === 0) {
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    function buildOrderData() {
+      const itemsList = cart.map((entry) => {
+        const prod = PRODUCTS.find((p) => p.id === entry.id);
+        return {
+          productName: prod ? `${prod.nameAr} / ${prod.nameFr}` : entry.id,
+          quantity: entry.qty,
+          unitPriceMad: prod ? prod.priceMad : 0,
+          subtotalMad: prod ? prod.priceMad * entry.qty : 0,
+          imageUrl: prod ? prod.image : ""
+        };
+      });
+
+      const formattedItems = itemsList
+        .map((i) => `• ${i.productName} | Qty: ${i.quantity} × ${i.unitPriceMad} MAD = ${i.subtotalMad} MAD\n  🖼️ ${i.imageUrl}`)
+        .join("\n");
+
+      const totalMad = computeOrderTotal();
+      const orderTimestamp = new Date().toLocaleString("en-GB", {
+        timeZone: "Africa/Casablanca"
+      });
+
+      return {
+        customerName: document.getElementById("customerName").value.trim(),
+        phoneNumber: document.getElementById("customerPhone").value.trim(),
+        moroccanCity: document.getElementById("customerCity").value,
+        deliveryAddress: document.getElementById("customerAddress").value.trim(),
+        notes: document.getElementById("customerNotes").value.trim() || "—",
+        itemsList,
+        formattedItems,
+        totalMad,
+        orderTimestamp
+      };
+    }
+
+    function openWhatsAppOrder(data) {
+      const msg = [
+        "✦ *طلب جديد من متجر AISSAM CHOP (SS)* ✦",
+        `👤 *الاسم:* ${data.customerName}`,
+        `📞 *الهاتف:* ${data.phoneNumber}`,
+        `🏙️ *المدينة:* ${data.moroccanCity}`,
+        `📍 *العنوان:* ${data.deliveryAddress}`,
+        `🛍️ *المنتجات وصورها:*\n${data.formattedItems}`,
+        `💰 *المجموع الإجمالي:* ${data.totalMad} MAD`,
+        `🕒 *التوقيت:* ${data.orderTimestamp}`,
+        `📝 *ملاحظات:* ${data.notes}`
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener");
+    }
+
+    async function submitOrderToGmail(data) {
+      const payload = {
+        _subject: `New Order — AISSAM CHOP (SS) | ${data.customerName} (${data.totalMad} MAD)`,
+        _template: "table",
+        customer_full_name: data.customerName,
+        phone_number: data.phoneNumber,
+        moroccan_city: data.moroccanCity,
+        delivery_address: data.deliveryAddress,
+        ordered_products_quantities_and_images: data.formattedItems,
+        total_order_amount: `${data.totalMad} MAD`,
+        payment_method: "Cash on Delivery (الدفع عند الاستلام)",
+        order_date_and_time: data.orderTimestamp,
+        customer_notes: data.notes
+      };
+
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) {
+        throw new Error("FormSubmit delivery failed");
+      }
+      return response.json();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "fr" : "ar";
+      applyLanguage();
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", (e) => {
+      const drawer = document.getElementById("mobileDrawer");
+      const expanded = drawer.classList.toggle("open");
+      e.currentTarget.setAttribute("aria-expanded", String(expanded));
+    });
+
+    document.getElementById("heroAddFeaturedBtn").addEventListener("click", () => {
+      addToCart("aissam-ultra-pro");
+    });
+
+    document.getElementById("modalAddBtn").addEventListener("click", () => {
+      if (activeModalProductId) {
+        addToCart(activeModalProductId);
+      }
+      document.getElementById("productModal").close();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("productModal").close();
+    });
+
+    ["searchInput", "filterSelect", "sortSelect"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderCatalog);
+      document.getElementById(id).addEventListener("change", renderCatalog);
+    });
+
+    ["customerName", "customerPhone", "customerCity", "customerAddress", "customerNotes"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderCartAndSummary);
+      document.getElementById(id).addEventListener("change", renderCartAndSummary);
+    });
+
+    document.getElementById("whatsappOnlyBtn").addEventListener("click", () => {
+      const feedback = document.getElementById("orderFeedback");
+      feedback.className = "feedback-box";
+
+      if (cart.length === 0) {
+        feedback.textContent = t("errEmptyCart");
+        feedback.classList.add("error");
+        return;
+      }
+
+      if (!validateOrderForm()) {
+        return;
+      }
+
+      const data = buildOrderData();
+      openWhatsAppOrder(data);
+      feedback.textContent = t("waOpenedOnly");
+      feedback.classList.add("success");
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById("orderFeedback");
+      feedback.className = "feedback-box";
+
+      if (cart.length === 0) {
+        feedback.textContent = t("errEmptyCart");
+        feedback.classList.add("error");
+        return;
+      }
+
+      if (!validateOrderForm()) {
+        return;
+      }
+
+      const data = buildOrderData();
+      openWhatsAppOrder(data);
+
+      const submitBtn = document.getElementById("submitOrderBtn");
+      submitBtn.disabled = true;
+
+      try {
+        await submitOrderToGmail(data);
+        feedback.textContent = t("orderSentSuccess");
+        feedback.classList.add("success");
+      } catch (err) {
+        feedback.textContent = t("orderSentWarning");
+        feedback.classList.add("error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("yearNow").textContent = String(new Date().getFullYear());
+    applyLanguage();
+  </script>
+</body>
+</html>
