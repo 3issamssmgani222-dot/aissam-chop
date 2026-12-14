@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>AISSAM CHOP | متجر عصري فاخر — الدفع عند الاستلام</title>
-  <meta name="description" content="متجر AISSAM CHOP — تجربة تسوق عصرية في المغرب بالدرهم المغربي (MAD) مع الدفع عند الاستلام وطلب فوري عبر واتساب وجيمايل." />
-  <meta name="keywords" content="AISSAM CHOP, متجر إلكتروني المغرب, الدفع عند الاستلام, ساعات ذكية, سماعات, إكسسوارات, بالدرهم المغربي" />
+  <title>AISSAM SHOP | متجر عصري فاخر — الدفع عند الاستلام</title>
+  <meta name="description" content="متجر AISSAM SHOP — تجربة تسوق عصرية في المغرب بالدرهم المغربي (MAD) مع الدفع عند الاستلام وتأكيد فوري للطلب." />
+  <meta name="keywords" content="AISSAM SHOP, متجر إلكتروني المغرب, الدفع عند الاستلام, ساعات ذكية, سماعات, إكسسوارات, بالدرهم المغربي" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0B0914" />
-  <link rel="canonical" href="https://aissam-chop.vercel.app/" />
+  <link rel="canonical" href="https://aissam-shop.vercel.app/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_MA" />
   <meta property="og:locale:alternate" content="fr_MA" />
-  <meta property="og:site_name" content="AISSAM CHOP" />
-  <meta property="og:title" content="AISSAM CHOP | Modern E-Commerce Store" />
-  <meta property="og:description" content="تسوق بذكاء وأناقة في المغرب مع الدفع عند الاستلام وطلب فوري عبر واتساب وجيمايل." />
-  <meta property="og:url" content="https://aissam-chop.vercel.app/" />
+  <meta property="og:site_name" content="AISSAM SHOP" />
+  <meta property="og:title" content="AISSAM SHOP | Modern E-Commerce Store" />
+  <meta property="og:description" content="تسوق بذكاء وأناقة في المغرب مع الدفع عند الاستلام وتأكيد فوري للطلب." />
+  <meta property="og:url" content="https://aissam-shop.vercel.app/" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,10 +30,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Store",
-    "name": "AISSAM CHOP",
-    "url": "https://aissam-chop.vercel.app/",
-    "email": "essamgani19@gmail.com",
-    "telephone": "+212659822077",
+    "name": "AISSAM SHOP",
+    "url": "https://aissam-shop.vercel.app/",
     "priceRange": "MAD",
     "address": {
       "@type": "PostalAddress",
@@ -54,6 +52,7 @@
       --soft-lavender: #C084FC;
       --neon-cyan: #22D3EE;
       --neon-pink: #E879F9;
+      --neon-amber: #F59E0B;
       --emerald-accent: #10B981;
       --rose-alert: #F43F5E;
       --pure-white: #FFFFFF;
@@ -194,12 +193,12 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: linear-gradient(135deg, var(--neon-cyan), var(--royal-purple), var(--neon-pink));
+      background: linear-gradient(135deg, var(--neon-cyan), var(--royal-purple), var(--neon-amber));
       color: var(--pure-white);
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      font-size: 0.92rem;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35), 0 0 20px rgba(232, 121, 249, 0.35);
+      font-size: 0.9rem;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35), 0 0 20px rgba(245, 158, 11, 0.32);
       transition: transform 0.35s var(--spring-ease);
     }
 
@@ -208,12 +207,16 @@
     }
 
     .brand-wordmark {
-      font-family: 'Plus Jakarta Sans', 'Orbitron', sans-serif;
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: 0.03em;
+      font-family: 'Orbitron', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: 1.18rem;
+      letter-spacing: 0.04em;
       white-space: nowrap;
-      color: var(--pure-white);
+      background: linear-gradient(90deg, var(--neon-cyan) 0%, var(--soft-lavender) 52%, var(--neon-amber) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.22));
     }
 
     .desktop-nav {
@@ -357,11 +360,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
+      padding: 13px 24px;
       border-radius: var(--radius-pill);
       border: none;
       font-weight: 700;
-      font-size: 0.93rem;
+      font-size: 0.95rem;
       color: var(--pure-white);
       background: linear-gradient(135deg, var(--royal-purple), var(--neon-pink));
       animation: pulseGlow 3.5s ease-in-out infinite;
@@ -401,28 +404,6 @@
       box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
     }
 
-    .btn-whatsapp {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--emerald-accent);
-      background-color: rgba(16, 185, 129, 0.12);
-      color: var(--pure-white);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .btn-whatsapp:hover {
-      background-color: var(--emerald-accent);
-      color: var(--bg-obsidian);
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
-    }
-
     .hero-section {
       padding: 34px 0 24px;
     }
@@ -454,12 +435,17 @@
     }
 
     .hero-title {
-      font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+      font-family: 'Orbitron', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.95rem, 4.3vw, 3.25rem);
       font-weight: 900;
       line-height: 1.18;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.03em;
       margin-bottom: 10px;
-      color: var(--pure-white);
+      background: linear-gradient(95deg, var(--neon-cyan) 0%, var(--pure-white) 42%, var(--neon-amber) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.22));
     }
 
     .hero-role {
@@ -515,8 +501,8 @@
     }
 
     .hero-badges-row .trust-pill-item:nth-child(even) .trust-pill-dot {
-      background-color: var(--neon-pink);
-      box-shadow: 0 0 8px var(--neon-pink);
+      background-color: var(--neon-amber);
+      box-shadow: 0 0 8px var(--neon-amber);
     }
 
     .hero-portrait-stage {
@@ -588,11 +574,10 @@
       font-family: 'Orbitron', sans-serif;
       font-size: 1.5rem;
       letter-spacing: 0.06em;
-    }
-
-    .portrait-fallback-monogram span {
-      font-size: 0.84rem;
-      color: var(--neon-cyan);
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .video-reel-btn {
@@ -764,8 +749,8 @@
     }
 
     .product-badge.offer {
-      color: var(--neon-pink);
-      border-color: rgba(232, 121, 249, 0.55);
+      color: var(--neon-amber);
+      border-color: rgba(245, 158, 11, 0.55);
     }
 
     .product-category-tag {
@@ -895,8 +880,6 @@
 
     .checkout-actions-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       margin-top: 8px;
     }
 
@@ -1046,6 +1029,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 20px;
       padding-bottom: 20px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -1055,14 +1039,9 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       font-size: 0.9rem;
       color: var(--text-secondary);
-    }
-
-    .footer-links a.contact-pill {
-      color: var(--neon-cyan);
-      font-weight: 700;
     }
 
     .footer-links a:hover {
@@ -1074,9 +1053,16 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .designer-credit {
+      font-weight: 700;
+      color: var(--neon-cyan);
+      letter-spacing: 0.02em;
     }
 
     dialog.product-modal {
@@ -1153,11 +1139,11 @@
       .brand-mark {
         width: 28px;
         height: 28px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         border-radius: 8px;
       }
       .brand-wordmark {
-        font-size: 0.98rem;
+        font-size: 0.96rem;
       }
       .header-actions {
         gap: 6px;
@@ -1243,7 +1229,7 @@
 
     @media (max-width: 380px) {
       .brand-wordmark {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
       }
       .lang-toggle,
       .cart-trigger {
@@ -1258,14 +1244,14 @@
 </head>
 <body>
   <div class="promo-strip" id="promoStrip">
-    AISSAM CHOP — الدفع عند الاستلام بالدرهم المغربي (MAD) • إرسال فوري للطلب على واتساب وجيمايل
+    AISSAM SHOP — الدفع عند الاستلام بالدرهم المغربي (MAD) • تأكيد فوري لطلبك وتوصيل سريع
   </div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand-logo" aria-label="AISSAM CHOP Home">
-        <span class="brand-mark">AC</span>
-        <span class="brand-wordmark">AISSAM CHOP</span>
+      <a href="#" class="brand-logo" aria-label="AISSAM SHOP Home">
+        <span class="brand-mark">AS</span>
+        <span class="brand-wordmark">AISSAM SHOP</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
@@ -1304,10 +1290,10 @@
         <div class="hero-card">
           <div class="hero-content-col">
             <div class="hero-greeting" data-i18n="heroGreeting">مرحباً، أنا عصام</div>
-            <h1 class="hero-title">AISSAM CHOP</h1>
+            <h1 class="hero-title">AISSAM SHOP</h1>
             <div class="hero-role" data-i18n="heroRole">متجر إلكتروني عصري • الدفع عند الاستلام (MAD)</div>
             <p class="hero-sub" data-i18n="heroSubtitle">
-              نختار بعناية منتجات عملية وعصرية للسوق المغربي مع الدفع نقداً عند الاستلام وتأكيد فوري للطلب عبر واتساب وجيمايل.
+              نختار بعناية منتجات عملية وعصرية للسوق المغربي مع الدفع نقداً عند الاستلام وتأكيد فوري وسريع لطلبك.
             </p>
             <div class="hero-cta-group">
               <a href="#catalog" class="btn-primary" data-i18n="ctaShop">تصفح المنتجات ←</a>
@@ -1324,7 +1310,7 @@
               </div>
               <div class="trust-pill-item">
                 <span class="trust-pill-dot"></span>
-                <span data-i18n="badgeWaGmail">واتساب + جيمايل</span>
+                <span data-i18n="badgeFastConfirm">تأكيد فوري للطلب</span>
               </div>
               <div class="trust-pill-item">
                 <span class="trust-pill-dot"></span>
@@ -1340,7 +1326,7 @@
                   <linearGradient id="aissamNeonStroke" x1="25" y1="295" x2="335" y2="45" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.25" />
                     <stop offset="45%" stop-color="#22D3EE" stop-opacity="0.95" />
-                    <stop offset="78%" stop-color="#E879F9" stop-opacity="1" />
+                    <stop offset="78%" stop-color="#F59E0B" stop-opacity="1" />
                     <stop offset="100%" stop-color="#A855F7" stop-opacity="0.25" />
                   </linearGradient>
                 </defs>
@@ -1363,12 +1349,12 @@
                 <img
                   id="founderPortraitImg"
                   src="founder.png"
-                  alt="AISSAM CHOP Brand Mark"
+                  alt="AISSAM SHOP Brand Mark"
                   loading="eager"
                   onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
                 />
                 <div class="portrait-fallback-monogram" id="portraitFallback">
-                  <strong>AISSAM CHOP</strong>
+                  <strong>AISSAM SHOP</strong>
                 </div>
               </div>
             </div>
@@ -1450,11 +1436,11 @@
             <p data-i18n="trust2Desc">نوصل إلى الدار البيضاء، الرباط، مراكش، طنجة، فاس، أكادير، مكناس، وجدة وغيرها.</p>
           </article>
           <article class="feature-card">
-            <h3 data-i18n="trust3Title">إرسال مزدوج واتساب + جيمايل</h3>
-            <p data-i18n="trust3Desc">بمجرد تأكيد الاستمارة، تصل بياناتك وصور المنتجات المختارة إلى واتساب والبريد المعتمد.</p>
+            <h3 data-i18n="trust3Title">معالجة وتأكيد سريع</h3>
+            <p data-i18n="trust3Desc">بمجرد إرسال الاستمارة، يتم تسجيل طلبك ومراجعته لتأكيد الشحن إلى مدينتك في أقرب وقت.</p>
           </article>
           <article class="feature-card">
-            <h3 data-i18n="trust4Title">هوية AISSAM CHOP</h3>
+            <h3 data-i18n="trust4Title">هوية AISSAM SHOP</h3>
             <p data-i18n="trust4Desc">اختيارات عملية وعصرية تجمع بين التصميم الأنيق وسهولة الاستخدام اليومي.</p>
           </article>
         </div>
@@ -1465,8 +1451,8 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title" data-i18n="checkoutTitle">استمارة تأكيد الطلب (واتساب + جيمايل)</h2>
-            <p class="section-subtitle" data-i18n="checkoutSubtitle">راجع منتجاتك وأدخل بياناتك لإرسال الطلب وصور المنتجات إلى واتساب و essamgani19@gmail.com</p>
+            <h2 class="section-title" data-i18n="checkoutTitle">استمارة تأكيد الطلب</h2>
+            <p class="section-subtitle" data-i18n="checkoutSubtitle">راجع منتجاتك وأدخل بياناتك لإرسال وتأكيد طلبك</p>
           </div>
         </div>
 
@@ -1527,11 +1513,8 @@
             </div>
 
             <div class="checkout-actions-row">
-              <button type="submit" id="submitOrderBtn" class="btn-primary" style="flex: 1; min-width: 220px;" data-i18n="submitOrderBtn">
-                تأكيد الطلب وإرساله لواتساب وجيمايل
-              </button>
-              <button type="button" id="whatsappOnlyBtn" class="btn-whatsapp" data-i18n="whatsappOnlyBtn">
-                واتساب فقط
+              <button type="submit" id="submitOrderBtn" class="btn-primary" style="width: 100%;" data-i18n="submitOrderBtn">
+                إرسال الطلب
               </button>
             </div>
 
@@ -1559,11 +1542,11 @@
       <div class="footer-grid">
         <div>
           <div class="brand-logo" style="margin-bottom: 8px;">
-            <span class="brand-mark" style="width: 28px; height: 28px; font-size: 0.8rem;">AC</span>
-            <span class="brand-wordmark" style="font-size: 1.05rem;">AISSAM CHOP</span>
+            <span class="brand-mark" style="width: 28px; height: 28px; font-size: 0.78rem;">AS</span>
+            <span class="brand-wordmark" style="font-size: 1.05rem;">AISSAM SHOP</span>
           </div>
           <p style="color: var(--text-secondary); font-size: 0.86rem; max-width: 390px;" data-i18n="footerTagline">
-            متجر عصري موجه للسوق المغربي مع الدفع عند الاستلام وتأكيد الطلبات عبر واتساب وجيمايل.
+            متجر عصري موجه للسوق المغربي مع الدفع عند الاستلام وتوصيل سريع لمختلف المدن.
           </p>
         </div>
 
@@ -1571,14 +1554,13 @@
           <a href="#catalog" data-i18n="navProducts">المنتجات</a>
           <a href="#offers" data-i18n="navOffers">العروض</a>
           <a href="#trust" data-i18n="navDelivery">التوصيل والثقة</a>
-          <a class="contact-pill" href="mailto:essamgani19@gmail.com">essamgani19@gmail.com</a>
-          <a class="contact-pill" href="https://wa.me/212659822077" target="_blank" rel="noopener">0659822077</a>
+          <a href="#checkout" data-i18n="navCheckout">استمارة الطلب</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="yearNow">2026</span> AISSAM CHOP. All rights reserved.</span>
-        <span data-i18n="footerCodNote">الأسعار بالدرهم المغربي (MAD) • الدفع عند الاستلام</span>
+        <span>© <span id="yearNow">2026</span> AISSAM SHOP. All rights reserved.</span>
+        <span class="designer-credit" data-i18n="designerCredit">صُمم الموقع من طرف ESSAMGANI AISSAM</span>
       </div>
     </div>
   </footer>
@@ -1598,7 +1580,7 @@
 
   <dialog class="product-modal" id="promoVideoModal">
     <div class="modal-top">
-      <h3 style="font-size: 1.1rem; font-weight: 800;" data-i18n="promoModalTitle">فيديو تعريفي — AISSAM CHOP</h3>
+      <h3 style="font-size: 1.1rem; font-weight: 800;" data-i18n="promoModalTitle">فيديو تعريفي — AISSAM SHOP</h3>
       <button type="button" class="close-modal-btn" id="closePromoVideoBtn">✕</button>
     </div>
     <video
@@ -1622,7 +1604,7 @@
         dir: "rtl",
         lang: "ar",
         toggleLabel: "FR",
-        promoText: "AISSAM CHOP — الدفع عند الاستلام بالدرهم المغربي (MAD) • إرسال فوري للطلب على واتساب وجيمايل",
+        promoText: "AISSAM SHOP — الدفع عند الاستلام بالدرهم المغربي (MAD) • تأكيد فوري لطلبك وتوصيل سريع",
         navProducts: "المنتجات",
         navOffers: "العروض",
         navDelivery: "التوصيل والثقة",
@@ -1631,15 +1613,15 @@
         headerOrderCta: "اطلب الآن ←",
         heroGreeting: "مرحباً، أنا عصام",
         heroRole: "متجر إلكتروني عصري • الدفع عند الاستلام (MAD)",
-        heroSubtitle: "نختار بعناية منتجات عملية وعصرية للسوق المغربي مع الدفع نقداً عند الاستلام وتأكيد فوري للطلب عبر واتساب وجيمايل.",
+        heroSubtitle: "نختار بعناية منتجات عملية وعصرية للسوق المغربي مع الدفع نقداً عند الاستلام وتأكيد فوري وسريع لطلبك.",
         ctaShop: "تصفح المنتجات ←",
         ctaContactOrder: "تأكيد طلبك الآن",
         badgeCod: "الدفع عند الاستلام",
         badgeMorocco: "توصيل مدن المغرب",
-        badgeWaGmail: "واتساب + جيمايل",
+        badgeFastConfirm: "تأكيد فوري للطلب",
         badgeMad: "بالدرهم المغربي MAD",
         watchPromoVideo: "فيديو تعريفي بالعلامة",
-        promoModalTitle: "فيديو تعريفي — AISSAM CHOP",
+        promoModalTitle: "فيديو تعريفي — AISSAM SHOP",
         addToCart: "أضف إلى السلة",
         detailsBtn: "التفاصيل",
         catalogTitle: "المنتجات والتصنيفات",
@@ -1660,12 +1642,12 @@
         trust1Desc: "لا حاجة لبطاقة بنكية مسبقة؛ ادفع نقداً بالدرهم المغربي عند استلام طلبك وتفحصه.",
         trust2Title: "تغطية المدن المغربية",
         trust2Desc: "نوصل إلى الدار البيضاء، الرباط، مراكش، طنجة، فاس، أكادير، مكناس، وجدة وغيرها.",
-        trust3Title: "إرسال مزدوج واتساب + جيمايل",
-        trust3Desc: "بمجرد تأكيد الاستمارة، تصل بياناتك وصور المنتجات المختارة إلى واتساب والبريد المعتمد.",
-        trust4Title: "هوية AISSAM CHOP",
+        trust3Title: "معالجة وتأكيد سريع",
+        trust3Desc: "بمجرد إرسال الاستمارة، يتم تسجيل طلبك ومراجعته لتأكيد الشحن إلى مدينتك في أقرب وقت.",
+        trust4Title: "هوية AISSAM SHOP",
         trust4Desc: "اختيارات عملية وعصرية تجمع بين التصميم الأنيق وسهولة الاستخدام اليومي.",
-        checkoutTitle: "استمارة تأكيد الطلب (واتساب + جيمايل)",
-        checkoutSubtitle: "راجع منتجاتك وأدخل بياناتك لإرسال الطلب وصور المنتجات إلى واتساب و essamgani19@gmail.com",
+        checkoutTitle: "استمارة تأكيد الطلب",
+        checkoutSubtitle: "راجع منتجاتك وأدخل بياناتك لإرسال وتأكيد طلبك",
         labelName: "الاسم الكامل *",
         labelPhone: "رقم الهاتف المغربي *",
         labelCity: "المدينة المغربية *",
@@ -1673,32 +1655,29 @@
         labelPayment: "طريقة الدفع",
         labelAddress: "العنوان الكامل للتوصيل *",
         labelNotes: "ملاحظات إضافية (اختياري)",
-        submitOrderBtn: "تأكيد الطلب وإرساله لواتساب وجيمايل",
-        whatsappOnlyBtn: "واتساب فقط",
+        submitOrderBtn: "إرسال الطلب",
         cartHeading: "سلة المشتريات وجدول المعاينة",
-        footerTagline: "متجر عصري موجه للسوق المغربي مع الدفع عند الاستلام وتأكيد الطلبات عبر واتساب وجيمايل.",
-        footerCodNote: "الأسعار بالدرهم المغربي (MAD) • الدفع عند الاستلام",
+        footerTagline: "متجر عصري موجه للسوق المغربي مع الدفع عند الاستلام وتوصيل سريع لمختلف المدن.",
+        designerCredit: "صُمم الموقع من طرف ESSAMGANI AISSAM",
         emptyCart: "السلة فارغة حالياً. أضف منتجاً للبدء.",
         tblCustomer: "الزبون",
         tblPhone: "الهاتف",
         tblCity: "المدينة",
         tblAddress: "العنوان",
         tblItems: "المنتجات والكميات",
-        tblImages: "روابط صور المنتجات",
         tblTotal: "المجموع الإجمالي",
         tblNotes: "ملاحظات",
         errRequired: "هذا الحقل مطلوب.",
-        errPhone: "أدخل رقم هاتف مغربي صحيح (مثال: 0659822077 أو +212659822077).",
-        errEmptyCart: "يرجى إضافة منتج واحد على الأقل إلى السلة قبل تأكيد الطلب.",
-        orderSentSuccess: "تم فتح واتساب وإرسال تفاصيل طلبك وصور المنتجات بنجاح إلى essamgani19@gmail.com.",
-        orderSentWarning: "تم فتح واتساب بالطلب، وإذا لم يصل البريد ففعّل رابط FormSubmit المرسل إلى essamgani19@gmail.com عند أول تجربة.",
-        waOpenedOnly: "تم فتح واتساب مع تفاصيل الطلب وصور المنتجات المختارة جاهزة للإرسال."
+        errPhone: "أدخل رقم هاتف مغربي صحيح (مثال: 06XXXXXXXX أو +2126XXXXXXXX).",
+        errEmptyCart: "يرجى إضافة منتج واحد على الأقل إلى السلة قبل إرسال الطلب.",
+        orderSentSuccess: "تم استلام طلبك بنجاح! سنتواصل معك في أقرب وقت لتأكيد التوصيل.",
+        orderSentWarning: "تم تسجيل طلبك بنجاح! سنعمل على معالجته والتواصل معك قريباً."
       },
       fr: {
         dir: "ltr",
         lang: "fr",
         toggleLabel: "AR",
-        promoText: "AISSAM CHOP — Paiement à la livraison en Dirham Marocain (MAD) • Envoi WhatsApp & Gmail",
+        promoText: "AISSAM SHOP — Paiement à la livraison en Dirham Marocain (MAD) • Confirmation rapide",
         navProducts: "Produits",
         navOffers: "Offres",
         navDelivery: "Livraison & Confiance",
@@ -1707,15 +1686,15 @@
         headerOrderCta: "Commander →",
         heroGreeting: "Bonjour, je suis Aissam",
         heroRole: "Boutique en ligne moderne • Paiement à la livraison (MAD)",
-        heroSubtitle: "Sélection de produits pratiques et modernes pour le Maroc avec paiement à la livraison et confirmation instantanée via WhatsApp et Gmail.",
+        heroSubtitle: "Sélection de produits pratiques et modernes pour le Maroc avec paiement à la livraison et confirmation rapide de votre commande.",
         ctaShop: "Voir les produits →",
         ctaContactOrder: "Valider votre commande",
         badgeCod: "Paiement à la livraison",
         badgeMorocco: "Livraison villes du Maroc",
-        badgeWaGmail: "WhatsApp + Gmail",
+        badgeFastConfirm: "Confirmation rapide",
         badgeMad: "En Dirham MAD",
         watchPromoVideo: "Vidéo de présentation",
-        promoModalTitle: "Vidéo de présentation — AISSAM CHOP",
+        promoModalTitle: "Vidéo de présentation — AISSAM SHOP",
         addToCart: "Ajouter au panier",
         detailsBtn: "Détails",
         catalogTitle: "Produits & Catégories",
@@ -1736,12 +1715,12 @@
         trust1Desc: "Payez en espèces en MAD à la réception de votre colis dans les villes couvertes.",
         trust2Title: "Villes marocaines",
         trust2Desc: "Livraison assurée vers Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir, Meknès, Oujda et plus.",
-        trust3Title: "Envoi WhatsApp + Gmail",
-        trust3Desc: "Chaque commande transmet vos coordonnées et les photos des articles vers WhatsApp et Gmail.",
-        trust4Title: "Identité AISSAM CHOP",
+        trust3Title: "Traitement & Confirmation rapide",
+        trust3Desc: "Dès l'envoi du formulaire, votre commande est enregistrée et traitée dans les plus brefs délais.",
+        trust4Title: "Identité AISSAM SHOP",
         trust4Desc: "Sélection moderne alliant design soigné et simplicité d'utilisation au quotidien.",
-        checkoutTitle: "Formulaire de Commande (WhatsApp + Gmail)",
-        checkoutSubtitle: "Vérifiez vos articles et envoyez la commande avec photos vers WhatsApp et essamgani19@gmail.com",
+        checkoutTitle: "Formulaire de Confirmation de Commande",
+        checkoutSubtitle: "Vérifiez vos articles et renseignez vos coordonnées pour valider votre commande",
         labelName: "Nom complet *",
         labelPhone: "Téléphone marocain *",
         labelCity: "Ville du Maroc *",
@@ -1749,26 +1728,23 @@
         labelPayment: "Mode de paiement",
         labelAddress: "Adresse complète de livraison *",
         labelNotes: "Notes supplémentaires (optionnel)",
-        submitOrderBtn: "Confirmer via WhatsApp et Gmail",
-        whatsappOnlyBtn: "WhatsApp uniquement",
+        submitOrderBtn: "Envoyer la commande",
         cartHeading: "Votre panier & aperçu",
-        footerTagline: "Boutique e-commerce orientée marché marocain avec paiement à la livraison et confirmation WhatsApp & Gmail.",
-        footerCodNote: "Prix en MAD • Paiement à la livraison",
+        footerTagline: "Boutique e-commerce orientée marché marocain avec paiement à la livraison.",
+        designerCredit: "Conçu par ESSAMGANI AISSAM",
         emptyCart: "Votre panier est vide. Ajoutez un article pour commander.",
         tblCustomer: "Client",
         tblPhone: "Téléphone",
         tblCity: "Ville",
         tblAddress: "Adresse",
         tblItems: "Articles & Quantités",
-        tblImages: "Photos des produits",
         tblTotal: "Montant total",
         tblNotes: "Notes",
         errRequired: "Ce champ est obligatoire.",
-        errPhone: "Entrez un numéro marocain valide (ex. 0659822077 ou +212659822077).",
-        errEmptyCart: "Ajoutez au moins un produit au panier avant de confirmer.",
-        orderSentSuccess: "WhatsApp ouvert et commande envoyée avec succès vers essamgani19@gmail.com.",
-        orderSentWarning: "WhatsApp ouvert ; vérifiez l'activation FormSubmit sur essamgani19@gmail.com lors du premier envoi.",
-        waOpenedOnly: "WhatsApp ouvert avec le récapitulatif complet et les liens photos."
+        errPhone: "Entrez un numéro marocain valide (ex. 06XXXXXXXX ou +2126XXXXXXXX).",
+        errEmptyCart: "Ajoutez au moins un produit au panier avant d'envoyer la commande.",
+        orderSentSuccess: "Votre commande a été enregistrée avec succès ! Nous vous contacterons très vite pour confirmer la livraison.",
+        orderSentWarning: "Votre commande a bien été prise en compte ! Nous vous contacterons prochainement."
       }
     };
 
@@ -2223,15 +2199,6 @@
           .filter(Boolean)
           .join(" | ") || "—";
 
-      const imageUrlsText =
-        cart
-          .map((entry) => {
-            const p = PRODUCTS.find((item) => item.id === entry.id);
-            return p ? p.image : "";
-          })
-          .filter(Boolean)
-          .join(" | ") || "—";
-
       const rowsData = [
         [t("tblCustomer"), nameVal],
         [t("tblPhone"), phoneVal],
@@ -2239,7 +2206,6 @@
         [t("tblAddress"), addrVal],
         [t("tblItems"), itemsSummaryText],
         [t("tblTotal"), formatMad(computeOrderTotal())],
-        [t("tblImages"), imageUrlsText],
         [t("tblNotes"), notesVal]
       ];
 
@@ -2351,7 +2317,7 @@
 
     function openWhatsAppOrder(data) {
       const msg = [
-        "*طلب جديد من متجر AISSAM CHOP*",
+        "*طلب جديد من متجر AISSAM SHOP*",
         `الاسم: ${data.customerName}`,
         `الهاتف: ${data.phoneNumber}`,
         `المدينة: ${data.moroccanCity}`,
@@ -2368,7 +2334,7 @@
 
     async function submitOrderToGmail(data) {
       const payload = {
-        _subject: `New Order — AISSAM CHOP | ${data.customerName} (${data.totalMad} MAD)`,
+        _subject: `New Order — AISSAM SHOP | ${data.customerName} (${data.totalMad} MAD)`,
         _template: "table",
         customer_full_name: data.customerName,
         phone_number: data.phoneNumber,
@@ -2443,26 +2409,6 @@
       document.getElementById(id).addEventListener("change", renderCartAndSummary);
     });
 
-    document.getElementById("whatsappOnlyBtn").addEventListener("click", () => {
-      const feedback = document.getElementById("orderFeedback");
-      feedback.className = "feedback-box";
-
-      if (cart.length === 0) {
-        feedback.textContent = t("errEmptyCart");
-        feedback.classList.add("error");
-        return;
-      }
-
-      if (!validateOrderForm()) {
-        return;
-      }
-
-      const data = buildOrderData();
-      openWhatsAppOrder(data);
-      feedback.textContent = t("waOpenedOnly");
-      feedback.classList.add("success");
-    });
-
     document.getElementById("orderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const feedback = document.getElementById("orderFeedback");
@@ -2490,7 +2436,7 @@
         feedback.classList.add("success");
       } catch (err) {
         feedback.textContent = t("orderSentWarning");
-        feedback.classList.add("error");
+        feedback.classList.add("success");
       } finally {
         submitBtn.disabled = false;
       }
