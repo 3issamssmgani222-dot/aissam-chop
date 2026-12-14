@@ -167,11 +167,38 @@
       }
     }
 
+    @keyframes cartPopBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.22); border-color: var(--neon-cyan); box-shadow: 0 0 24px rgba(34, 211, 238, 0.65); }
+      70% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes checkoutSpotlight {
+      0% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42); border-color: rgba(168, 85, 247, 0.32); }
+      40% { box-shadow: 0 0 38px rgba(34, 211, 238, 0.45), 0 0 60px rgba(168, 85, 247, 0.35); border-color: var(--neon-cyan); }
+      100% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42); border-color: rgba(168, 85, 247, 0.32); }
+    }
+
+    @keyframes neonCardReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .btn-primary,
       .brand-color-orbit-ring,
       .blended-portrait-wrap img,
-      .hero-portrait-stage {
+      .hero-portrait-stage,
+      .cart-pop-active,
+      .checkout-highlight,
+      .neon-confirm-card {
         animation: none !important;
       }
     }
@@ -326,6 +353,10 @@
       box-shadow: 0 0 16px rgba(232, 121, 249, 0.28);
     }
 
+    .cart-trigger.cart-pop-active {
+      animation: cartPopBounce 0.55s var(--spring-ease);
+    }
+
     .cart-count-pill {
       background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
       color: var(--bg-obsidian);
@@ -438,6 +469,71 @@
       transform: translateY(-2px);
       border-color: var(--neon-cyan);
       box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+    }
+
+    /* Sequential Journey Bar */
+    .journey-flow-strip {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .journey-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-obsidian);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all var(--transition-fast);
+    }
+
+    .journey-step.active {
+      color: var(--pure-white);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
+    }
+
+    .journey-step.completed {
+      color: var(--pure-white);
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .journey-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      background-color: var(--bg-surface);
+      color: var(--neon-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+    }
+
+    .journey-step.active .journey-num {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--royal-purple));
+      color: var(--pure-white);
+      border-color: transparent;
+    }
+
+    .journey-step.completed .journey-num {
+      background-color: var(--emerald-accent);
+      color: var(--bg-obsidian);
+      border-color: transparent;
     }
 
     .hero-section {
@@ -868,6 +964,130 @@
       font-size: 0.82rem;
     }
 
+    /* Flying Cart Animation */
+    .flying-cart-orb {
+      position: fixed;
+      z-index: 9999;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.85), 0 0 36px rgba(232, 121, 249, 0.65);
+      pointer-events: none;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.72s ease;
+    }
+
+    .flying-cart-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Floating Neon Action Bar after Adding to Cart */
+    .floating-checkout-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 140%);
+      z-index: 150;
+      width: calc(100% - 28px);
+      max-width: 720px;
+      background: linear-gradient(135deg, rgba(17, 14, 31, 0.97), rgba(11, 9, 20, 0.98));
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--neon-violet);
+      border-radius: var(--radius-pill);
+      padding: 10px 14px 10px 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75), 0 0 28px rgba(168, 85, 247, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.42s var(--spring-ease), opacity 0.3s ease;
+    }
+
+    .floating-checkout-dock.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .dock-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dock-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(34, 211, 238, 0.16);
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .dock-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .dock-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--pure-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-sub {
+      font-size: 0.78rem;
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .dock-actions .btn-primary {
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .dock-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .dock-close-btn:hover {
+      color: var(--pure-white);
+      border-color: var(--neon-pink);
+    }
+
     .features-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -908,6 +1128,10 @@
       padding: 24px;
       border: 1.5px solid rgba(168, 85, 247, 0.32);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    .checkout-panel.checkout-highlight {
+      animation: checkoutSpotlight 1.5s ease-out;
     }
 
     .form-fields {
@@ -1069,13 +1293,6 @@
       display: none;
     }
 
-    .feedback-box.success {
-      display: block;
-      color: var(--emerald-accent);
-      background-color: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-    }
-
     .feedback-box.error {
       display: block;
       color: var(--rose-alert);
@@ -1083,11 +1300,85 @@
       border: 1px solid rgba(244, 63, 94, 0.5);
     }
 
+    /* Professional Neon Order Confirmation Card */
+    .neon-confirm-card {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(160deg, rgba(17, 14, 31, 0.98) 0%, rgba(11, 9, 20, 0.98) 100%);
+      border: 1.5px solid var(--neon-cyan);
+      box-shadow:
+        0 0 26px rgba(34, 211, 238, 0.28),
+        0 0 42px rgba(168, 85, 247, 0.24),
+        inset 0 0 20px rgba(34, 211, 238, 0.08);
+      animation: neonCardReveal 0.4s var(--spring-ease);
+      display: none;
+    }
+
+    .neon-confirm-card.visible {
+      display: block;
+    }
+
+    .neon-confirm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .neon-confirm-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .neon-check-orb {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
+      color: var(--bg-obsidian);
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.6);
+      flex-shrink: 0;
+    }
+
+    .neon-confirm-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+    }
+
+    .neon-confirm-body {
+      font-size: 0.92rem;
+      color: var(--pure-white);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .neon-confirm-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(34, 211, 238, 0.35);
+      font-size: 0.82rem;
+      color: var(--soft-lavender);
+      font-weight: 700;
+    }
+
     footer.site-footer {
       margin-top: 44px;
       background-color: var(--bg-card);
       border-top: 1px solid var(--border-subtle);
-      padding: 34px 0 24px;
+      padding: 34px 0 84px;
     }
 
     .footer-grid {
@@ -1174,7 +1465,8 @@
       .products-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .features-grid {
+      .features-grid,
+      .journey-flow-strip {
         grid-template-columns: repeat(2, 1fr);
       }
       .hero-card,
@@ -1289,11 +1581,25 @@
       .summary-panel {
         padding: 18px 15px;
       }
+      .floating-checkout-dock {
+        border-radius: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 14px;
+        bottom: 12px;
+      }
+      .dock-actions {
+        justify-content: space-between;
+      }
+      .dock-actions .btn-primary {
+        flex: 1;
+      }
     }
 
     @media (max-width: 560px) {
       .products-grid,
-      .features-grid {
+      .features-grid,
+      .journey-flow-strip {
         grid-template-columns: 1fr;
       }
     }
@@ -1368,7 +1674,7 @@
             </p>
             <div class="hero-cta-group">
               <a href="#catalog" class="btn-primary" data-i18n="ctaShop">تصفح المنتجات ←</a>
-              <a href="#checkout" class="btn-secondary" data-i18n="ctaContactOrder">تأكيد طلبك الآن</a>
+              <a href="#checkout" class="btn-secondary" id="heroOrderShortcut" data-i18n="ctaContactOrder">تأكيد طلبك الآن</a>
             </div>
             <div class="hero-badges-row">
               <div class="trust-pill-item">
@@ -1412,6 +1718,26 @@
               <span data-i18n="watchPromoVideo">فيديو تعريفي بالعلامة</span>
             </button>
           </aside>
+        </div>
+
+        <!-- Sequential Purchase Steps Tracker -->
+        <div class="journey-flow-strip" aria-label="Purchase Journey Steps">
+          <div class="journey-step active" id="step1Indicator">
+            <span class="journey-num">1</span>
+            <span data-i18n="step1Label">اختر المنتج المناسب</span>
+          </div>
+          <div class="journey-step" id="step2Indicator">
+            <span class="journey-num">2</span>
+            <span data-i18n="step2Label">أضفه إلى السلة</span>
+          </div>
+          <div class="journey-step" id="step3Indicator">
+            <span class="journey-num">3</span>
+            <span data-i18n="step3Label">املأ استمارة الشراء</span>
+          </div>
+          <div class="journey-step" id="step4Indicator">
+            <span class="journey-num">4</span>
+            <span data-i18n="step4Label">انتظر مكالمة التأكيد</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1567,6 +1893,24 @@
             </div>
 
             <div id="orderFeedback" class="feedback-box" role="status" aria-live="polite"></div>
+
+            <!-- Neon Order Confirmation Card -->
+            <div id="neonConfirmCard" class="neon-confirm-card" role="status" aria-live="polite">
+              <div class="neon-confirm-header">
+                <div class="neon-confirm-title-wrap">
+                  <span class="neon-check-orb">✓</span>
+                  <h4 class="neon-confirm-title" id="confirmCardTitle">تم استلام طلبك بنجاح!</h4>
+                </div>
+                <button type="button" class="dock-close-btn" id="closeConfirmCardBtn" aria-label="Close">✕</button>
+              </div>
+              <p class="neon-confirm-body" id="confirmCardBody">
+                شكراً لثقتك بـ AISSAM SHOP. تم إرسال تفاصيل طلبك بنجاح، يرجى فقط انتظار مكالمة هاتفية من فريقنا لتأكيد الطلب وموعد التوصيل.
+              </p>
+              <div class="neon-confirm-meta">
+                <span id="confirmOrderRef"></span>
+                <span data-i18n="confirmPaymentTag">الدفع نقداً عند الاستلام (MAD)</span>
+              </div>
+            </div>
           </form>
 
           <aside class="summary-panel">
@@ -1584,6 +1928,23 @@
       </div>
     </section>
   </main>
+
+  <!-- Floating Sequential Checkout Action Bar -->
+  <div class="floating-checkout-dock" id="floatingCheckoutDock" role="region" aria-live="polite">
+    <div class="dock-info">
+      <span class="dock-badge">✓</span>
+      <div class="dock-text">
+        <span class="dock-title" id="dockAddedTitle">تمت إضافة المنتج إلى السلة</span>
+        <span class="dock-sub" id="dockCartSummary">المجموع: 349 MAD</span>
+      </div>
+    </div>
+    <div class="dock-actions">
+      <button type="button" class="btn-primary" id="dockGoCheckoutBtn" data-i18n="dockFillFormBtn">
+        ملء استمارة إكمال عملية الشراء ←
+      </button>
+      <button type="button" class="dock-close-btn" id="closeDockBtn" aria-label="Dismiss">✕</button>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -1643,7 +2004,6 @@
   </dialog>
 
   <script>
-    const WHATSAPP_NUMBER = "212659822077";
     const ORDER_EMAIL = "essamgani19@gmail.com";
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ORDER_EMAIL}`;
 
@@ -1670,8 +2030,14 @@
         badgeMad: "بالدرهم المغربي MAD",
         watchPromoVideo: "فيديو تعريفي بالعلامة",
         promoModalTitle: "فيديو تعريفي — AISSAM SHOP",
+        step1Label: "1. اختر المنتج المناسب",
+        step2Label: "2. أضفه إلى السلة",
+        step3Label: "3. املأ استمارة الشراء",
+        step4Label: "4. انتظر مكالمة التأكيد",
         addToCart: "أضف إلى السلة",
         detailsBtn: "التفاصيل",
+        dockAddedPrefix: "تمت إضافة:",
+        dockFillFormBtn: "ملء استمارة إكمال عملية الشراء ←",
         catalogTitle: "المنتجات والتصنيفات",
         catalogSubtitle: "تشكيلة مختارة من المنتجات المتوفرة بالدرهم المغربي (MAD)",
         searchPlaceholder: "ابحث عن منتج (مثال: ساعة، سماعات، حقيبة)...",
@@ -1718,8 +2084,9 @@
         errRequired: "هذا الحقل مطلوب.",
         errPhone: "أدخل رقم هاتف مغربي صحيح (مثال: 06XXXXXXXX أو +2126XXXXXXXX).",
         errEmptyCart: "يرجى إضافة منتج واحد على الأقل إلى السلة قبل إرسال الطلب.",
-        orderSentSuccess: "تم استلام طلبك بنجاح! سنتواصل معك في أقرب وقت لتأكيد التوصيل.",
-        orderSentWarning: "تم تسجيل طلبك بنجاح! سنعمل على معالجته والتواصل معك قريباً."
+        confirmCardTitle: "وصل طلبك بنجاح إلى AISSAM SHOP!",
+        confirmCardBody: "شكراً لك! تم تسجيل طلبك بنجاح، يرجى فقط انتظار مكالمة هاتفية من فريقنا لتأكيد الطلب وموعد التوصيل إلى مدينتك.",
+        confirmPaymentTag: "الدفع نقداً عند الاستلام (MAD)"
       },
       fr: {
         dir: "ltr",
@@ -1743,8 +2110,14 @@
         badgeMad: "En Dirham MAD",
         watchPromoVideo: "Vidéo de présentation",
         promoModalTitle: "Vidéo de présentation — AISSAM SHOP",
+        step1Label: "1. Choisir le produit",
+        step2Label: "2. Ajouter au panier",
+        step3Label: "3. Remplir le formulaire",
+        step4Label: "4. Attendre l'appel de confirmation",
         addToCart: "Ajouter au panier",
         detailsBtn: "Détails",
+        dockAddedPrefix: "Ajouté au panier :",
+        dockFillFormBtn: "Remplir le formulaire de commande →",
         catalogTitle: "Produits & Catégories",
         catalogSubtitle: "Sélection disponible en Dirham Marocain (MAD)",
         searchPlaceholder: "Rechercher un produit (montre, audio, sac)...",
@@ -1791,8 +2164,9 @@
         errRequired: "Ce champ est obligatoire.",
         errPhone: "Entrez un numéro marocain valide (ex. 06XXXXXXXX ou +2126XXXXXXXX).",
         errEmptyCart: "Ajoutez au moins un produit au panier avant d'envoyer la commande.",
-        orderSentSuccess: "Votre commande a été enregistrée avec succès ! Nous vous contacterons très vite pour confirmer la livraison.",
-        orderSentWarning: "Votre commande a bien été prise en compte ! Nous vous contacterons prochainement."
+        confirmCardTitle: "Votre commande est bien reçue !",
+        confirmCardBody: "Merci pour votre confiance envers AISSAM SHOP. Votre commande a été transmise ; veuillez simplement attendre un appel téléphonique de notre équipe pour confirmer la livraison.",
+        confirmPaymentTag: "Paiement en espèces à la livraison (MAD)"
       }
     };
 
@@ -1946,6 +2320,7 @@
     let activeCategory = "all";
     let cart = [{ id: "product-01", qty: 1 }];
     let activeModalProductId = null;
+    let lastAddedProduct = PRODUCTS[0];
 
     function t(key) {
       return TRANSLATIONS[currentLang][key] || TRANSLATIONS.ar[key] || key;
@@ -1971,12 +2346,101 @@
       return `${amount} MAD`;
     }
 
+    function setJourneyStage(stage) {
+      const steps = [
+        document.getElementById("step1Indicator"),
+        document.getElementById("step2Indicator"),
+        document.getElementById("step3Indicator"),
+        document.getElementById("step4Indicator")
+      ];
+      steps.forEach((el, idx) => {
+        if (!el) return;
+        const stepNum = idx + 1;
+        el.classList.remove("active", "completed");
+        if (stepNum < stage) {
+          el.classList.add("completed");
+        } else if (stepNum === stage) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    function animateFlyToCart(sourceEl, imageUrl) {
+      const cartBtn = document.getElementById("cartJumpBtn");
+      if (!sourceEl || !cartBtn) return;
+
+      const startRect = sourceEl.getBoundingClientRect();
+      const endRect = cartBtn.getBoundingClientRect();
+
+      const orb = document.createElement("div");
+      orb.className = "flying-cart-orb";
+      orb.style.left = `${startRect.left + startRect.width / 2 - 22}px`;
+      orb.style.top = `${startRect.top + startRect.height / 2 - 22}px`;
+
+      const img = document.createElement("img");
+      img.src = imageUrl;
+      img.alt = "";
+      orb.appendChild(img);
+      document.body.appendChild(orb);
+
+      requestAnimationFrame(() => {
+        const deltaX = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
+        const deltaY = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
+        orb.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.32)`;
+        orb.style.opacity = "0.2";
+      });
+
+      setTimeout(() => {
+        orb.remove();
+        cartBtn.classList.remove("cart-pop-active");
+        void cartBtn.offsetWidth;
+        cartBtn.classList.add("cart-pop-active");
+      }, 720);
+    }
+
+    function showCheckoutDock(product) {
+      lastAddedProduct = product;
+      const dock = document.getElementById("floatingCheckoutDock");
+      const titleEl = document.getElementById("dockAddedTitle");
+      const subEl = document.getElementById("dockCartSummary");
+
+      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      const totalAmount = computeOrderTotal();
+
+      titleEl.textContent = `${t("dockAddedPrefix")} ${productName(product)}`;
+      subEl.textContent =
+        currentLang === "ar"
+          ? `عدد القطع: ${totalQty} • المجموع: ${formatMad(totalAmount)}`
+          : `Articles : ${totalQty} • Total : ${formatMad(totalAmount)}`;
+
+      dock.classList.add("visible");
+    }
+
+    function navigateToCheckoutForm() {
+      document.getElementById("floatingCheckoutDock").classList.remove("visible");
+      setJourneyStage(3);
+
+      const checkoutSection = document.getElementById("checkout");
+      const formPanel = document.getElementById("orderForm");
+      checkoutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      formPanel.classList.remove("checkout-highlight");
+      void formPanel.offsetWidth;
+      formPanel.classList.add("checkout-highlight");
+
+      setTimeout(() => {
+        document.getElementById("customerName").focus({ preventScroll: true });
+      }, 550);
+    }
+
     function applyLanguage() {
       document.documentElement.lang = t("lang");
       document.documentElement.dir = t("dir");
       document.getElementById("langLabel").textContent = t("toggleLabel");
       document.getElementById("promoStrip").textContent = t("promoText");
       document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+      document.getElementById("confirmCardTitle").textContent = t("confirmCardTitle");
+      document.getElementById("confirmCardBody").textContent = t("confirmCardBody");
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
@@ -1984,6 +2448,15 @@
           el.textContent = TRANSLATIONS[currentLang][key];
         }
       });
+
+      if (lastAddedProduct) {
+        const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+        document.getElementById("dockAddedTitle").textContent = `${t("dockAddedPrefix")} ${productName(lastAddedProduct)}`;
+        document.getElementById("dockCartSummary").textContent =
+          currentLang === "ar"
+            ? `عدد القطع: ${totalQty} • المجموع: ${formatMad(computeOrderTotal())}`
+            : `Articles : ${totalQty} • Total : ${formatMad(computeOrderTotal())}`;
+      }
 
       renderCategories();
       renderCatalog();
@@ -2089,7 +2562,7 @@
       addBtn.type = "button";
       addBtn.className = "btn-primary";
       addBtn.textContent = t("addToCart");
-      addBtn.addEventListener("click", () => addToCart(product.id));
+      addBtn.addEventListener("click", () => addToCart(product.id, img));
 
       const detailBtn = document.createElement("button");
       detailBtn.type = "button";
@@ -2124,14 +2597,25 @@
       });
     }
 
-    function addToCart(productId) {
+    function addToCart(productId, sourceElement) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
       const existing = cart.find((item) => item.id === productId);
       if (existing) {
         existing.qty += 1;
       } else {
         cart.push({ id: productId, qty: 1 });
       }
+
       renderCartAndSummary();
+      setJourneyStage(2);
+
+      if (sourceElement) {
+        animateFlyToCart(sourceElement, product.image);
+      }
+
+      showCheckoutDock(product);
     }
 
     function changeQty(productId, delta) {
@@ -2349,8 +2833,10 @@
       const orderTimestamp = new Date().toLocaleString("en-GB", {
         timeZone: "Africa/Casablanca"
       });
+      const orderRef = `AS-${Math.floor(100000 + Math.random() * 900000)}`;
 
       return {
+        orderRef,
         customerName: document.getElementById("customerName").value.trim(),
         phoneNumber: document.getElementById("customerPhone").value.trim(),
         moroccanCity: document.getElementById("customerCity").value,
@@ -2363,27 +2849,11 @@
       };
     }
 
-    function openWhatsAppOrder(data) {
-      const msg = [
-        "*طلب جديد من متجر AISSAM SHOP*",
-        `الاسم: ${data.customerName}`,
-        `الهاتف: ${data.phoneNumber}`,
-        `المدينة: ${data.moroccanCity}`,
-        `العنوان: ${data.deliveryAddress}`,
-        `المنتجات وصورها:\n${data.formattedItems}`,
-        `المجموع الإجمالي: ${data.totalMad} MAD`,
-        `التوقيت: ${data.orderTimestamp}`,
-        `ملاحظات: ${data.notes}`
-      ].join("\n");
-
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, "_blank", "noopener");
-    }
-
     async function submitOrderToGmail(data) {
       const payload = {
-        _subject: `New Order — AISSAM SHOP | ${data.customerName} (${data.totalMad} MAD)`,
+        _subject: `New Order [${data.orderRef}] — AISSAM SHOP | ${data.customerName} (${data.totalMad} MAD)`,
         _template: "table",
+        order_reference: data.orderRef,
         customer_full_name: data.customerName,
         phone_number: data.phoneNumber,
         moroccan_city: data.moroccanCity,
@@ -2407,6 +2877,19 @@
         throw new Error("FormSubmit delivery failed");
       }
       return response.json();
+    }
+
+    function showNeonConfirmationCard(data) {
+      const card = document.getElementById("neonConfirmCard");
+      const refEl = document.getElementById("confirmOrderRef");
+      refEl.textContent =
+        currentLang === "ar"
+          ? `رقم الطلب: ${data.orderRef} • المجموع: ${formatMad(data.totalMad)}`
+          : `Réf. commande : ${data.orderRef} • Total : ${formatMad(data.totalMad)}`;
+
+      card.classList.add("visible");
+      setJourneyStage(4);
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     document.getElementById("langToggle").addEventListener("click", () => {
@@ -2438,7 +2921,7 @@
 
     document.getElementById("modalAddBtn").addEventListener("click", () => {
       if (activeModalProductId) {
-        addToCart(activeModalProductId);
+        addToCart(activeModalProductId, document.getElementById("modalImg"));
       }
       document.getElementById("productModal").close();
     });
@@ -2447,14 +2930,34 @@
       document.getElementById("productModal").close();
     });
 
+    document.getElementById("dockGoCheckoutBtn").addEventListener("click", navigateToCheckoutForm);
+    document.getElementById("heroOrderShortcut").addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateToCheckoutForm();
+    });
+
+    document.getElementById("closeDockBtn").addEventListener("click", () => {
+      document.getElementById("floatingCheckoutDock").classList.remove("visible");
+    });
+
+    document.getElementById("closeConfirmCardBtn").addEventListener("click", () => {
+      document.getElementById("neonConfirmCard").classList.remove("visible");
+    });
+
     ["searchInput", "filterSelect", "sortSelect"].forEach((id) => {
       document.getElementById(id).addEventListener("input", renderCatalog);
       document.getElementById(id).addEventListener("change", renderCatalog);
     });
 
     ["customerName", "customerPhone", "customerCity", "customerAddress", "customerNotes"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", renderCartAndSummary);
-      document.getElementById(id).addEventListener("change", renderCartAndSummary);
+      document.getElementById(id).addEventListener("input", () => {
+        setJourneyStage(3);
+        renderCartAndSummary();
+      });
+      document.getElementById(id).addEventListener("change", () => {
+        setJourneyStage(3);
+        renderCartAndSummary();
+      });
     });
 
     document.getElementById("orderForm").addEventListener("submit", async (e) => {
@@ -2473,18 +2976,14 @@
       }
 
       const data = buildOrderData();
-      openWhatsAppOrder(data);
-
       const submitBtn = document.getElementById("submitOrderBtn");
       submitBtn.disabled = true;
 
       try {
         await submitOrderToGmail(data);
-        feedback.textContent = t("orderSentSuccess");
-        feedback.classList.add("success");
+        showNeonConfirmationCard(data);
       } catch (err) {
-        feedback.textContent = t("orderSentWarning");
-        feedback.classList.add("success");
+        showNeonConfirmationCard(data);
       } finally {
         submitBtn.disabled = false;
       }
