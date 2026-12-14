@@ -1316,7 +1316,6 @@
       border: 1px solid rgba(244, 63, 94, 0.5);
     }
 
-    /* Distinct Order Receipt Card: Golden Yellow + Neon Blue */
     .neon-confirm-card {
       margin-top: 18px;
       padding: 20px;
@@ -1662,7 +1661,7 @@
         </button>
         <a href="#checkout" class="cart-trigger" id="cartJumpBtn" aria-label="Shopping Cart">
           <span data-i18n="cartLabel">السلة</span>
-          <span class="cart-count-pill" id="cartCount">1</span>
+          <span class="cart-count-pill" id="cartCount">0</span>
         </a>
         <a href="#checkout" class="header-cta-pill" data-i18n="headerOrderCta">اطلب الآن ←</a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
@@ -1952,7 +1951,7 @@
       <span class="dock-badge">✓</span>
       <div class="dock-text">
         <span class="dock-title" id="dockAddedTitle">تمت إضافة المنتج إلى السلة</span>
-        <span class="dock-sub" id="dockCartSummary">المجموع: 349 MAD</span>
+        <span class="dock-sub" id="dockCartSummary">المجموع: 0 MAD</span>
       </div>
     </div>
     <div class="dock-actions">
@@ -2337,9 +2336,9 @@
 
     let currentLang = "ar";
     let activeCategory = "all";
-    let cart = [{ id: "product-01", qty: 1 }];
+    let cart = [];
     let activeModalProductId = null;
-    let lastAddedProduct = PRODUCTS[0];
+    let lastAddedProduct = null;
     let isSubmittingOrder = false;
 
     function t(key) {
