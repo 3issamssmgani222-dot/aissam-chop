@@ -97,7 +97,7 @@
       font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
     }
 
-    img {
+    img, video {
       max-width: 100%;
       display: block;
     }
@@ -426,14 +426,14 @@
     .hero-card {
       position: relative;
       border-radius: var(--radius-lg);
-      padding: 40px 34px 0;
+      padding: 40px 34px 32px;
       background: linear-gradient(145deg, rgba(15, 12, 29, 0.96), rgba(11, 8, 22, 0.98));
       border: 1px solid rgba(168, 85, 247, 0.28);
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), 0 0 40px rgba(124, 58, 237, 0.16);
       display: grid;
       grid-template-columns: 1.18fr 0.82fr;
       gap: 28px;
-      align-items: end;
+      align-items: center;
       overflow: hidden;
     }
 
@@ -450,7 +450,6 @@
     }
 
     .hero-content-col {
-      padding-bottom: 40px;
       position: relative;
       z-index: 2;
     }
@@ -522,26 +521,37 @@
       box-shadow: 0 0 10px var(--neon-violet);
     }
 
-    /* Frameless Blended Portrait + Neon Accent Line */
+    /* Frameless Blended Brand Visual + Neon Accent Line + Video Trigger */
     .hero-portrait-stage {
       position: relative;
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      min-height: 365px;
+      gap: 14px;
+      min-height: 360px;
       width: 100%;
       z-index: 2;
+    }
+
+    .visual-blend-zone {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       pointer-events: none;
     }
 
     .ambient-bg-glow {
       position: absolute;
-      bottom: 8px;
-      width: 310px;
-      height: 310px;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.34) 0%, rgba(124, 58, 237, 0.14) 48%, transparent 74%);
-      filter: blur(10px);
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.34) 0%, rgba(124, 58, 237, 0.14) 50%, transparent 75%);
+      filter: blur(12px);
       z-index: 1;
     }
 
@@ -559,27 +569,20 @@
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 340px;
-      height: 360px;
+      height: 100%;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
     }
 
     .blended-portrait-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 16%;
-      filter: contrast(1.06) saturate(1.04);
-      -webkit-mask-image:
-        linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.45) 18%, rgba(0, 0, 0, 0.92) 42%, #000 68%),
-        radial-gradient(ellipse 74% 82% at 50% 45%, #000 54%, rgba(0, 0, 0, 0.65) 76%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.45) 18%, rgba(0, 0, 0, 0.92) 42%, #000 68%),
-        radial-gradient(ellipse 74% 82% at 50% 45%, #000 54%, rgba(0, 0, 0, 0.65) 76%, transparent 100%);
-      mask-composite: intersect;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      filter: contrast(1.12) saturate(1.18);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 44%, rgba(0, 0, 0, 0.52) 66%, transparent 88%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 44%, rgba(0, 0, 0, 0.52) 66%, transparent 88%);
     }
 
     .portrait-fallback-monogram {
@@ -591,7 +594,7 @@
       flex-direction: column;
       gap: 8px;
       text-align: center;
-      padding: 24px;
+      padding: 20px;
     }
 
     .portrait-fallback-monogram strong {
@@ -605,6 +608,29 @@
     .portrait-fallback-monogram span {
       font-size: 0.84rem;
       color: var(--soft-lavender);
+    }
+
+    .video-reel-btn {
+      position: relative;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      background: rgba(15, 12, 29, 0.88);
+      color: var(--pure-white);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .video-reel-btn:hover {
+      border-color: var(--neon-violet);
+      background: rgba(124, 58, 237, 0.25);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
     }
 
     section.catalog-section,
@@ -1114,9 +1140,6 @@
       .checkout-grid {
         grid-template-columns: 1fr;
       }
-      .hero-content-col {
-        padding-bottom: 10px;
-      }
       .hero-badges-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1178,12 +1201,9 @@
         padding: 20px 0 16px;
       }
       .hero-card {
-        padding: 22px 16px 0;
-        gap: 14px;
+        padding: 22px 16px 20px;
+        gap: 16px;
         border-radius: 20px;
-      }
-      .hero-content-col {
-        padding-bottom: 6px;
       }
       .hero-title {
         font-size: 1.85rem;
@@ -1212,15 +1232,15 @@
         font-size: 0.74rem;
       }
       .hero-portrait-stage {
-        min-height: 290px;
+        min-height: 280px;
+      }
+      .visual-blend-zone {
+        max-width: 270px;
+        height: 235px;
       }
       .ambient-bg-glow {
-        width: 240px;
-        height: 240px;
-      }
-      .blended-portrait-wrap {
-        max-width: 280px;
-        height: 286px;
+        width: 215px;
+        height: 215px;
       }
       .checkout-panel,
       .summary-panel {
@@ -1293,7 +1313,7 @@
   </header>
 
   <main>
-    <!-- Hero Section with Frameless Blended Portrait & Neon Accent Line -->
+    <!-- Hero Section with Frameless Blended Brand Mark + Neon Accent Line + Video Trigger -->
     <section class="hero-section">
       <div class="container">
         <div class="hero-card">
@@ -1328,46 +1348,53 @@
             </div>
           </div>
 
-          <aside class="hero-portrait-stage" aria-label="Founder Portrait">
-            <div class="ambient-bg-glow" aria-hidden="true"></div>
+          <aside class="hero-portrait-stage" aria-label="Brand Visual and Promo Video">
+            <div class="visual-blend-zone">
+              <div class="ambient-bg-glow" aria-hidden="true"></div>
 
-            <svg class="neon-accent-svg" viewBox="0 0 360 360" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="aissamNeonStroke" x1="25" y1="320" x2="335" y2="55" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.15" />
-                  <stop offset="38%" stop-color="#A855F7" stop-opacity="0.95" />
-                  <stop offset="72%" stop-color="#C084FC" stop-opacity="1" />
-                  <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.2" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 38 338 C 28 245, 58 145, 138 92 C 208 46, 292 66, 326 138 C 344 176, 336 226, 304 268"
-                stroke="url(#aissamNeonStroke)"
-                stroke-width="2.6"
-                stroke-linecap="round"
-              />
-              <path
-                d="M 64 348 C 122 326, 224 328, 316 346"
-                stroke="url(#aissamNeonStroke)"
-                stroke-width="2"
-                stroke-linecap="round"
-                opacity="0.85"
-              />
-            </svg>
+              <svg class="neon-accent-svg" viewBox="0 0 360 320" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="aissamNeonStroke" x1="25" y1="295" x2="335" y2="45" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.15" />
+                    <stop offset="38%" stop-color="#A855F7" stop-opacity="0.95" />
+                    <stop offset="72%" stop-color="#C084FC" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.2" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 42 292 C 26 210, 56 118, 136 72 C 206 32, 290 52, 324 120 C 340 156, 332 204, 302 242"
+                  stroke="url(#aissamNeonStroke)"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M 62 304 C 122 284, 224 286, 314 302"
+                  stroke="url(#aissamNeonStroke)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  opacity="0.85"
+                />
+              </svg>
 
-            <div class="blended-portrait-wrap">
-              <img
-                id="founderPortraitImg"
-                src="founder.png"
-                alt="Aissam — AISSAM CHOP"
-                loading="eager"
-                onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
-              />
-              <div class="portrait-fallback-monogram" id="portraitFallback">
-                <strong>AISSAM CHOP</strong>
-                <span data-i18n="portraitUploadHint">ارفع صورتك باسم founder.png في المستودع</span>
+              <div class="blended-portrait-wrap">
+                <img
+                  id="founderPortraitImg"
+                  src="founder.png"
+                  alt="AISSAM CHOP Brand Mark"
+                  loading="eager"
+                  onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
+                />
+                <div class="portrait-fallback-monogram" id="portraitFallback">
+                  <strong>AISSAM CHOP</strong>
+                  <span data-i18n="portraitUploadHint">ارفع الشعار باسم founder.png في المستودع</span>
+                </div>
               </div>
             </div>
+
+            <button type="button" class="video-reel-btn" id="openPromoVideoBtn">
+              <span>▶</span>
+              <span data-i18n="watchPromoVideo">فيديو تعريفي بالعلامة</span>
+            </button>
           </aside>
         </div>
       </div>
@@ -1592,6 +1619,26 @@
     </div>
   </dialog>
 
+  <!-- Promo Video Modal -->
+  <dialog class="product-modal" id="promoVideoModal">
+    <div class="modal-top">
+      <h3 style="font-size: 1.1rem; font-weight: 800;" data-i18n="promoModalTitle">فيديو تعريفي — AISSAM CHOP</h3>
+      <button type="button" class="close-modal-btn" id="closePromoVideoBtn">✕</button>
+    </div>
+    <video
+      id="promoVideoPlayer"
+      controls
+      playsinline
+      preload="metadata"
+      style="width: 100%; max-height: 360px; border-radius: 12px; background: #070510; margin-bottom: 12px;"
+    >
+      <source src="promo.mp4" type="video/mp4" />
+    </video>
+    <p style="color: var(--text-secondary); font-size: 0.84rem;" data-i18n="promoVideoHint">
+      ارفع ملف الفيديو باسم promo.mp4 في المستودع ليظهر هنا مباشرة عند الضغط على الزر.
+    </p>
+  </dialog>
+
   <script>
     const WHATSAPP_NUMBER = "212659822077";
     const ORDER_EMAIL = "essamgani19@gmail.com";
@@ -1618,7 +1665,10 @@
         badgeMorocco: "توصيل مدن المغرب",
         badgeWaGmail: "واتساب + جيمايل",
         badgeMad: "بالدرهم المغربي MAD",
-        portraitUploadHint: "ارفع صورتك باسم founder.png في المستودع",
+        portraitUploadHint: "ارفع الشعار باسم founder.png في المستودع",
+        watchPromoVideo: "فيديو تعريفي بالعلامة",
+        promoModalTitle: "فيديو تعريفي — AISSAM CHOP",
+        promoVideoHint: "ارفع ملف الفيديو باسم promo.mp4 في المستودع ليظهر هنا مباشرة عند الضغط على الزر.",
         addToCart: "أضف إلى السلة",
         detailsBtn: "التفاصيل",
         catalogTitle: "المنتجات والتصنيفات",
@@ -1693,7 +1743,10 @@
         badgeMorocco: "Livraison villes du Maroc",
         badgeWaGmail: "WhatsApp + Gmail",
         badgeMad: "En Dirham MAD",
-        portraitUploadHint: "Ajoutez founder.png dans le dépôt",
+        portraitUploadHint: "Ajoutez le logo founder.png dans le dépôt",
+        watchPromoVideo: "Vidéo de présentation",
+        promoModalTitle: "Vidéo de présentation — AISSAM CHOP",
+        promoVideoHint: "Ajoutez votre vidéo promo.mp4 dans le dépôt pour la lire ici au clic.",
         addToCart: "Ajouter au panier",
         detailsBtn: "Détails",
         catalogTitle: "Produits & Catégories",
@@ -2382,6 +2435,22 @@
       const drawer = document.getElementById("mobileDrawer");
       const expanded = drawer.classList.toggle("open");
       e.currentTarget.setAttribute("aria-expanded", String(expanded));
+    });
+
+    document.getElementById("openPromoVideoBtn").addEventListener("click", () => {
+      const modal = document.getElementById("promoVideoModal");
+      const player = document.getElementById("promoVideoPlayer");
+      if (typeof modal.showModal === "function") {
+        modal.showModal();
+        player.play().catch(() => {});
+      }
+    });
+
+    document.getElementById("closePromoVideoBtn").addEventListener("click", () => {
+      const modal = document.getElementById("promoVideoModal");
+      const player = document.getElementById("promoVideoPlayer");
+      player.pause();
+      modal.close();
     });
 
     document.getElementById("modalAddBtn").addEventListener("click", () => {
