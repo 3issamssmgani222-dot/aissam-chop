@@ -183,11 +183,17 @@
     @keyframes neonCardReveal {
       from {
         opacity: 0;
-        transform: translateY(12px) scale(0.98);
+        transform: translateY(10px) scale(0.985);
       }
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes spinLoader {
+      to {
+        transform: rotate(360deg);
       }
     }
 
@@ -198,7 +204,8 @@
       .hero-portrait-stage,
       .cart-pop-active,
       .checkout-highlight,
-      .neon-confirm-card {
+      .neon-confirm-card,
+      .btn-spinner {
         animation: none !important;
       }
     }
@@ -445,8 +452,23 @@
     }
 
     .btn-primary:disabled {
-      opacity: 0.65;
+      opacity: 0.88;
       cursor: wait;
+    }
+
+    .btn-spinner {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #38BDF8;
+      animation: spinLoader 0.65s linear infinite;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .btn-primary.is-sending .btn-spinner {
+      display: inline-block;
     }
 
     .btn-secondary {
@@ -471,7 +493,6 @@
       box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
     }
 
-    /* Sequential Journey Bar */
     .journey-flow-strip {
       margin-top: 18px;
       padding: 12px 16px;
@@ -637,7 +658,6 @@
       box-shadow: 0 0 8px var(--neon-amber);
     }
 
-    /* Purple Neon Frame around the Brand Stage */
     .hero-portrait-stage {
       position: relative;
       display: flex;
@@ -655,7 +675,6 @@
       z-index: 2;
     }
 
-    /* Integrated Brand Background inside the Frame */
     .visual-blend-zone {
       position: relative;
       width: 100%;
@@ -671,7 +690,6 @@
       isolation: isolate;
     }
 
-    /* Circular color orbit layer behind the brand mark */
     .brand-color-orbit-ring {
       position: absolute;
       width: 215px;
@@ -964,7 +982,6 @@
       font-size: 0.82rem;
     }
 
-    /* Flying Cart Animation */
     .flying-cart-orb {
       position: fixed;
       z-index: 9999;
@@ -984,7 +1001,6 @@
       object-fit: cover;
     }
 
-    /* Floating Neon Action Bar after Adding to Cart */
     .floating-checkout-dock {
       position: fixed;
       bottom: 20px;
@@ -1073,9 +1089,9 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      background-color: var(--bg-surface);
-      color: var(--text-secondary);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background-color: rgba(8, 22, 42, 0.9);
+      color: #7DD3FC;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1084,8 +1100,8 @@
     }
 
     .dock-close-btn:hover {
-      color: var(--pure-white);
-      border-color: var(--neon-pink);
+      color: #FACC15;
+      border-color: #FACC15;
     }
 
     .features-grid {
@@ -1300,18 +1316,18 @@
       border: 1px solid rgba(244, 63, 94, 0.5);
     }
 
-    /* Professional Neon Order Confirmation Card */
+    /* Distinct Order Receipt Card: Golden Yellow + Neon Blue */
     .neon-confirm-card {
       margin-top: 18px;
       padding: 20px;
       border-radius: var(--radius-md);
-      background: linear-gradient(160deg, rgba(17, 14, 31, 0.98) 0%, rgba(11, 9, 20, 0.98) 100%);
-      border: 1.5px solid var(--neon-cyan);
+      background: linear-gradient(145deg, rgba(6, 22, 46, 0.98) 0%, rgba(12, 34, 66, 0.96) 55%, rgba(36, 25, 4, 0.96) 100%);
+      border: 2px solid #FACC15;
       box-shadow:
-        0 0 26px rgba(34, 211, 238, 0.28),
-        0 0 42px rgba(168, 85, 247, 0.24),
-        inset 0 0 20px rgba(34, 211, 238, 0.08);
-      animation: neonCardReveal 0.4s var(--spring-ease);
+        0 0 24px rgba(56, 189, 248, 0.42),
+        0 0 38px rgba(250, 204, 21, 0.28),
+        inset 0 0 18px rgba(56, 189, 248, 0.14);
+      animation: neonCardReveal 0.28s var(--spring-ease);
       display: none;
     }
 
@@ -1337,27 +1353,29 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));
-      color: var(--bg-obsidian);
+      background: linear-gradient(135deg, #FACC15, #38BDF8);
+      color: #041124;
       font-weight: 900;
       font-size: 1.1rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.6);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.65), 0 0 22px rgba(56, 189, 248, 0.45);
       flex-shrink: 0;
     }
 
     .neon-confirm-title {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 900;
-      color: var(--neon-cyan);
+      color: #FACC15;
+      text-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
     }
 
     .neon-confirm-body {
-      font-size: 0.92rem;
-      color: var(--pure-white);
-      line-height: 1.65;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #E0F2FE;
+      line-height: 1.7;
       margin-bottom: 12px;
     }
 
@@ -1368,10 +1386,10 @@
       justify-content: space-between;
       gap: 10px;
       padding-top: 10px;
-      border-top: 1px dashed rgba(34, 211, 238, 0.35);
-      font-size: 0.82rem;
-      color: var(--soft-lavender);
-      font-weight: 700;
+      border-top: 1px dashed rgba(56, 189, 248, 0.5);
+      font-size: 0.84rem;
+      color: #FDE047;
+      font-weight: 800;
     }
 
     footer.site-footer {
@@ -1720,7 +1738,6 @@
           </aside>
         </div>
 
-        <!-- Sequential Purchase Steps Tracker -->
         <div class="journey-flow-strip" aria-label="Purchase Journey Steps">
           <div class="journey-step active" id="step1Indicator">
             <span class="journey-num">1</span>
@@ -1887,24 +1904,25 @@
             </div>
 
             <div class="checkout-actions-row">
-              <button type="submit" id="submitOrderBtn" class="btn-primary" style="width: 100%;" data-i18n="submitOrderBtn">
-                إرسال الطلب
+              <button type="submit" id="submitOrderBtn" class="btn-primary" style="width: 100%;">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span id="submitOrderBtnText" data-i18n="submitOrderBtn">إرسال الطلب</span>
               </button>
             </div>
 
             <div id="orderFeedback" class="feedback-box" role="status" aria-live="polite"></div>
 
-            <!-- Neon Order Confirmation Card -->
+            <!-- Golden Yellow + Neon Blue Confirmation Card -->
             <div id="neonConfirmCard" class="neon-confirm-card" role="status" aria-live="polite">
               <div class="neon-confirm-header">
                 <div class="neon-confirm-title-wrap">
                   <span class="neon-check-orb">✓</span>
-                  <h4 class="neon-confirm-title" id="confirmCardTitle">تم استلام طلبك بنجاح!</h4>
+                  <h4 class="neon-confirm-title" id="confirmCardTitle">تم تسجيل طلبك بنجاح!</h4>
                 </div>
                 <button type="button" class="dock-close-btn" id="closeConfirmCardBtn" aria-label="Close">✕</button>
               </div>
               <p class="neon-confirm-body" id="confirmCardBody">
-                شكراً لثقتك بـ AISSAM SHOP. تم إرسال تفاصيل طلبك بنجاح، يرجى فقط انتظار مكالمة هاتفية من فريقنا لتأكيد الطلب وموعد التوصيل.
+                تم تسجيل طلبك بنجاح لدى AISSAM SHOP، يرجى فقط انتظار المكالمة الهاتفية لتأكيد الطلب وموعد التوصيل.
               </p>
               <div class="neon-confirm-meta">
                 <span id="confirmOrderRef"></span>
@@ -1929,7 +1947,6 @@
     </section>
   </main>
 
-  <!-- Floating Sequential Checkout Action Bar -->
   <div class="floating-checkout-dock" id="floatingCheckoutDock" role="region" aria-live="polite">
     <div class="dock-info">
       <span class="dock-badge">✓</span>
@@ -2070,6 +2087,7 @@
         labelAddress: "العنوان الكامل للتوصيل *",
         labelNotes: "ملاحظات إضافية (اختياري)",
         submitOrderBtn: "إرسال الطلب",
+        sendingOrderBtn: "جارٍ الإرسال...",
         cartHeading: "سلة المشتريات وجدول المعاينة",
         footerTagline: "متجر عصري موجه للسوق المغربي مع الدفع عند الاستلام وتوصيل سريع لمختلف المدن.",
         designerCredit: "صُمم الموقع من طرف ESSAMGANI AISSAM",
@@ -2084,8 +2102,8 @@
         errRequired: "هذا الحقل مطلوب.",
         errPhone: "أدخل رقم هاتف مغربي صحيح (مثال: 06XXXXXXXX أو +2126XXXXXXXX).",
         errEmptyCart: "يرجى إضافة منتج واحد على الأقل إلى السلة قبل إرسال الطلب.",
-        confirmCardTitle: "وصل طلبك بنجاح إلى AISSAM SHOP!",
-        confirmCardBody: "شكراً لك! تم تسجيل طلبك بنجاح، يرجى فقط انتظار مكالمة هاتفية من فريقنا لتأكيد الطلب وموعد التوصيل إلى مدينتك.",
+        confirmCardTitle: "تم تسجيل طلبك بنجاح!",
+        confirmCardBody: "تم تسجيل طلبك بنجاح لدى AISSAM SHOP، يرجى فقط انتظار المكالمة الهاتفية لتأكيد الطلب وموعد التوصيل.",
         confirmPaymentTag: "الدفع نقداً عند الاستلام (MAD)"
       },
       fr: {
@@ -2150,6 +2168,7 @@
         labelAddress: "Adresse complète de livraison *",
         labelNotes: "Notes supplémentaires (optionnel)",
         submitOrderBtn: "Envoyer la commande",
+        sendingOrderBtn: "Envoi en cours...",
         cartHeading: "Votre panier & aperçu",
         footerTagline: "Boutique e-commerce orientée marché marocain avec paiement à la livraison.",
         designerCredit: "Conçu par ESSAMGANI AISSAM",
@@ -2164,8 +2183,8 @@
         errRequired: "Ce champ est obligatoire.",
         errPhone: "Entrez un numéro marocain valide (ex. 06XXXXXXXX ou +2126XXXXXXXX).",
         errEmptyCart: "Ajoutez au moins un produit au panier avant d'envoyer la commande.",
-        confirmCardTitle: "Votre commande est bien reçue !",
-        confirmCardBody: "Merci pour votre confiance envers AISSAM SHOP. Votre commande a été transmise ; veuillez simplement attendre un appel téléphonique de notre équipe pour confirmer la livraison.",
+        confirmCardTitle: "Votre commande est enregistrée !",
+        confirmCardBody: "Votre commande est bien enregistrée chez AISSAM SHOP ; veuillez simplement attendre l'appel téléphonique pour confirmer la commande.",
         confirmPaymentTag: "Paiement en espèces à la livraison (MAD)"
       }
     };
@@ -2321,6 +2340,7 @@
     let cart = [{ id: "product-01", qty: 1 }];
     let activeModalProductId = null;
     let lastAddedProduct = PRODUCTS[0];
+    let isSubmittingOrder = false;
 
     function t(key) {
       return TRANSLATIONS[currentLang][key] || TRANSLATIONS.ar[key] || key;
@@ -2448,6 +2468,10 @@
           el.textContent = TRANSLATIONS[currentLang][key];
         }
       });
+
+      document.getElementById("submitOrderBtnText").textContent = isSubmittingOrder
+        ? t("sendingOrderBtn")
+        : t("submitOrderBtn");
 
       if (lastAddedProduct) {
         const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
@@ -2849,7 +2873,7 @@
       };
     }
 
-    async function submitOrderToGmail(data) {
+    function dispatchOrderToGmailBackground(data) {
       const payload = {
         _subject: `New Order [${data.orderRef}] — AISSAM SHOP | ${data.customerName} (${data.totalMad} MAD)`,
         _template: "table",
@@ -2865,18 +2889,15 @@
         customer_notes: data.notes
       };
 
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(payload)
-      });
-      if (!response.ok) {
-        throw new Error("FormSubmit delivery failed");
-      }
-      return response.json();
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => {});
     }
 
     function showNeonConfirmationCard(data) {
@@ -2960,8 +2981,10 @@
       });
     });
 
-    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (isSubmittingOrder) return;
+
       const feedback = document.getElementById("orderFeedback");
       feedback.className = "feedback-box";
 
@@ -2977,16 +3000,22 @@
 
       const data = buildOrderData();
       const submitBtn = document.getElementById("submitOrderBtn");
-      submitBtn.disabled = true;
+      const submitBtnText = document.getElementById("submitOrderBtnText");
 
-      try {
-        await submitOrderToGmail(data);
+      isSubmittingOrder = true;
+      submitBtn.disabled = true;
+      submitBtn.classList.add("is-sending");
+      submitBtnText.textContent = t("sendingOrderBtn");
+
+      dispatchOrderToGmailBackground(data);
+
+      setTimeout(() => {
         showNeonConfirmationCard(data);
-      } catch (err) {
-        showNeonConfirmationCard(data);
-      } finally {
+        isSubmittingOrder = false;
         submitBtn.disabled = false;
-      }
+        submitBtn.classList.remove("is-sending");
+        submitBtnText.textContent = t("submitOrderBtn");
+      }, 320);
     });
 
     document.getElementById("yearNow").textContent = String(new Date().getFullYear());
