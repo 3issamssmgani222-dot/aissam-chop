@@ -1911,7 +1911,6 @@
 
             <div id="orderFeedback" class="feedback-box" role="status" aria-live="polite"></div>
 
-            <!-- Golden Yellow + Neon Blue Confirmation Card -->
             <div id="neonConfirmCard" class="neon-confirm-card" role="status" aria-live="polite">
               <div class="neon-confirm-header">
                 <div class="neon-confirm-title-wrap">
@@ -2188,7 +2187,7 @@
       }
     };
 
-    const PRODUCTS = [
+    const FALLBACK_PRODUCTS = [
       {
         id: "product-01",
         nameAr: "ساعة ذكية موديل 01",
@@ -2326,6 +2325,8 @@
         descFr: "Format idéal pour ranger essentiels, câbles et accessoires en voyage."
       }
     ];
+
+    let PRODUCTS = [...FALLBACK_PRODUCTS];
 
     const CATEGORIES = [
       { id: "all", ar: "الكل", fr: "Tout" },
@@ -2912,6 +2913,24 @@
       card.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
+    async function loadProductsFromJson() {
+      try {
+        const response = await fetch("./products.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        if (Array.isArray(data) && data.length > 0) {
+          PRODUCTS = data;
+          renderCatalog();
+          renderOffers();
+          renderCartAndSummary();
+        }
+      } catch (error) {
+        console.warn("Loaded fallback catalog:", error);
+      }
+    }
+
     document.getElementById("langToggle").addEventListener("click", () => {
       currentLang = currentLang === "ar" ? "fr" : "ar";
       applyLanguage();
@@ -3019,6 +3038,7 @@
 
     document.getElementById("yearNow").textContent = String(new Date().getFullYear());
     applyLanguage();
+    loadProductsFromJson();
   </script>
 </body>
 </html>
