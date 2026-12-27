@@ -1,3044 +1,748 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>AISSAM SHOP | متجر عصري فاخر — الدفع عند الاستلام</title>
-  <meta name="description" content="متجر AISSAM SHOP — تجربة تسوق عصرية في المغرب بالدرهم المغربي (MAD) مع الدفع عند الاستلام وتأكيد فوري للطلب." />
-  <meta name="keywords" content="AISSAM SHOP, متجر إلكتروني المغرب, الدفع عند الاستلام, ساعات ذكية, سماعات, إكسسوارات, بالدرهم المغربي" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0B0914" />
-  <link rel="canonical" href="https://aissam-shop.vercel.app/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ar_MA" />
-  <meta property="og:locale:alternate" content="fr_MA" />
-  <meta property="og:site_name" content="AISSAM SHOP" />
-  <meta property="og:title" content="AISSAM SHOP | Modern E-Commerce Store" />
-  <meta property="og:description" content="تسوق بذكاء وأناقة في المغرب مع الدفع عند الاستلام وتأكيد فوري للطلب." />
-  <meta property="og:url" content="https://aissam-shop.vercel.app/" />
-
-  <!-- Fonts -->
+  <title>متجر عصام نيوني | AISSAM SHOP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Store",
-    "name": "AISSAM SHOP",
-    "url": "https://aissam-shop.vercel.app/",
-    "priceRange": "MAD",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "MA",
-      "addressLocality": "Casablanca"
-    },
-    "paymentAccepted": "Cash on Delivery"
-  }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-obsidian: #0B0914;
-      --bg-card: #110E1F;
-      --bg-surface: #171329;
-      --bg-deep-black: #050409;
-      --royal-purple: #7C3AED;
-      --neon-violet: #A855F7;
-      --soft-lavender: #C084FC;
-      --neon-cyan: #22D3EE;
-      --neon-pink: #E879F9;
-      --neon-amber: #F59E0B;
-      --emerald-accent: #10B981;
-      --rose-alert: #F43F5E;
-      --pure-white: #FFFFFF;
-      --text-secondary: #C4C0D8;
-      --text-muted: #8E89A8;
-      --border-subtle: rgba(168, 85, 247, 0.28);
-      --radius-sm: 12px;
-      --radius-md: 18px;
-      --radius-lg: 26px;
-      --radius-pill: 999px;
-      --spring-ease: cubic-bezier(0.22, 1.35, 0.36, 1);
-      --transition-fast: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #070510;
+      --panel: #120d24;
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --pink: #e879f9;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --muted: #a5a0bf;
+      --ease-air: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-obsidian);
-      color: var(--pure-white);
-      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.65;
-      max-width: 100%;
+      background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.2), transparent 55%), var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
-    html[dir="ltr"] body {
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    /* شاشة الدخول */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: #05030b;
+      display: grid;
+      place-items: center;
+      gap: 14px;
+      align-content: center;
+      transition: opacity 0.55s var(--ease-air), transform 0.65s var(--ease-air);
     }
-
-    img, video {
-      max-width: 100%;
-      display: block;
+    .splash-screen.hide { opacity: 0; transform: scale(1.06); pointer-events: none; }
+    .splash-orb {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cyan), var(--violet), var(--pink), var(--cyan));
+      filter: blur(42px);
+      opacity: 0.45;
+      animation: spin 6s linear infinite;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .splash-logo {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 24px;
+      border: 1.5px solid rgba(34, 211, 238, 0.6);
+      animation: floatAir 1.6s var(--ease-air) both;
     }
-
-    button, input, select, textarea {
-      font-family: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--neon-cyan);
-      outline-offset: 2px;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% {
-        box-shadow: 0 0 18px rgba(34, 211, 238, 0.22), 0 0 30px rgba(232, 121, 249, 0.24);
-      }
-      50% {
-        box-shadow: 0 0 24px rgba(34, 211, 238, 0.38), 0 0 40px rgba(232, 121, 249, 0.42);
-      }
-    }
-
-    @keyframes circularColorOrbit {
-      0% {
-        transform: rotate(0deg) scale(1);
-        filter: hue-rotate(0deg) blur(14px);
-      }
-      50% {
-        transform: rotate(180deg) scale(1.06);
-        filter: hue-rotate(180deg) blur(16px);
-      }
-      100% {
-        transform: rotate(360deg) scale(1);
-        filter: hue-rotate(360deg) blur(14px);
-      }
-    }
-
-    @keyframes brandColorCycle {
-      0% {
-        filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(168, 85, 247, 0.45));
-      }
-      50% {
-        filter: hue-rotate(180deg) drop-shadow(0 0 14px rgba(34, 211, 238, 0.5));
-      }
-      100% {
-        filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(168, 85, 247, 0.45));
-      }
-    }
-
-    @keyframes purpleFrameGlow {
-      0%, 100% {
-        border-color: rgba(168, 85, 247, 0.85);
-        box-shadow:
-          0 0 0 1px rgba(192, 132, 252, 0.25),
-          0 0 22px rgba(168, 85, 247, 0.42),
-          inset 0 0 24px rgba(124, 58, 237, 0.18);
-      }
-      50% {
-        border-color: rgba(232, 121, 249, 0.95);
-        box-shadow:
-          0 0 0 1px rgba(232, 121, 249, 0.35),
-          0 0 30px rgba(168, 85, 247, 0.62),
-          inset 0 0 30px rgba(168, 85, 247, 0.25);
-      }
-    }
-
-    @keyframes cartPopBounce {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.22); border-color: var(--neon-cyan); box-shadow: 0 0 24px rgba(34, 211, 238, 0.65); }
-      70% { transform: scale(0.95); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes checkoutSpotlight {
-      0% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42); border-color: rgba(168, 85, 247, 0.32); }
-      40% { box-shadow: 0 0 38px rgba(34, 211, 238, 0.45), 0 0 60px rgba(168, 85, 247, 0.35); border-color: var(--neon-cyan); }
-      100% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42); border-color: rgba(168, 85, 247, 0.32); }
-    }
-
-    @keyframes neonCardReveal {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes spinLoader {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn-primary,
-      .brand-color-orbit-ring,
-      .blended-portrait-wrap img,
-      .hero-portrait-stage,
-      .cart-pop-active,
-      .checkout-highlight,
-      .neon-confirm-card,
-      .btn-spinner {
-        animation: none !important;
-      }
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .promo-strip {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 8px 16px;
-      text-align: center;
+    .splash-tag {
+      position: relative;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.18em;
+      color: var(--cyan);
       font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--pure-white);
     }
 
-    header.site-header {
+    /* الشريط العلوي */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 120;
-      width: 100%;
-      background-color: rgba(11, 9, 20, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .header-inner {
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      min-height: 76px;
-      min-width: 0;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(7, 5, 16, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
     }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, var(--neon-cyan), var(--royal-purple), var(--neon-amber));
-      color: var(--pure-white);
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 0.9rem;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35), 0 0 20px rgba(245, 158, 11, 0.32);
-      transition: transform 0.35s var(--spring-ease);
-    }
-
-    .brand-logo:hover .brand-mark {
-      transform: rotate(-6deg) scale(1.06);
-    }
-
-    .brand-wordmark {
-      font-family: 'Orbitron', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 900;
-      font-size: 1.18rem;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      background: linear-gradient(90deg, var(--neon-cyan) 0%, var(--soft-lavender) 52%, var(--neon-amber) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.22));
-    }
-
-    .desktop-nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .desktop-nav a {
-      position: relative;
-      font-size: 0.93rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      padding: 6px 0;
-      white-space: nowrap;
-      transition: color var(--transition-fast);
-    }
-
-    .desktop-nav a:hover {
-      color: var(--pure-white);
-    }
-
-    .desktop-nav a::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      inset-inline-start: 0;
-      width: 0;
-      height: 2px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
-      transition: width var(--transition-fast);
-    }
-
-    .desktop-nav a:hover::after {
-      width: 100%;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .lang-toggle,
-    .cart-trigger,
-    .mobile-menu-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 38px;
-      padding: 0 13px;
-      border-radius: var(--radius-pill);
-      background-color: var(--bg-card);
-      color: var(--pure-white);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.84rem;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-    }
-
-    .lang-toggle:hover,
-    .cart-trigger:hover,
-    .mobile-menu-btn:hover {
-      border-color: var(--neon-pink);
-      box-shadow: 0 0 16px rgba(232, 121, 249, 0.28);
-    }
-
-    .cart-trigger.cart-pop-active {
-      animation: cartPopBounce 0.55s var(--spring-ease);
-    }
-
-    .cart-count-pill {
-      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
-      color: var(--bg-obsidian);
-      font-weight: 900;
-      font-size: 0.75rem;
-      padding: 1px 7px;
-      border-radius: var(--radius-pill);
-      min-width: 20px;
-      text-align: center;
-    }
-
-    .header-cta-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 38px;
-      padding: 0 18px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, var(--royal-purple), var(--neon-pink));
-      color: var(--pure-white);
-      font-size: 0.86rem;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(232, 121, 249, 0.32);
-      transition: transform var(--spring-ease), filter var(--transition-fast);
-    }
-
-    .header-cta-pill:hover {
-      transform: translateY(-2px) scale(1.02);
-      filter: brightness(1.08);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      width: 38px;
-      padding: 0;
-      font-size: 1rem;
-    }
-
-    .mobile-drawer {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      padding: 12px 20px 18px;
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .mobile-drawer.open {
-      display: flex;
-    }
-
-    .mobile-drawer a {
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      color: var(--pure-white);
-      font-weight: 700;
-    }
-
-    .mobile-drawer a:hover {
-      background-color: var(--bg-surface);
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 24px;
-      border-radius: var(--radius-pill);
+    .brand-btn {
+      background: none;
       border: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--pure-white);
-      background: linear-gradient(135deg, var(--royal-purple), var(--neon-pink));
-      animation: pulseGlow 3.5s ease-in-out infinite;
-      cursor: pointer;
-      transition: transform var(--spring-ease), filter var(--transition-fast);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px) scale(1.02);
-      filter: brightness(1.1);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.88;
-      cursor: wait;
-    }
-
-    .btn-spinner {
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      border: 2.5px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #38BDF8;
-      animation: spinLoader 0.65s linear infinite;
-      display: none;
-      flex-shrink: 0;
-    }
-
-    .btn-primary.is-sending .btn-spinner {
-      display: inline-block;
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid rgba(34, 211, 238, 0.52);
-      background-color: var(--bg-surface);
-      color: var(--pure-white);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all var(--spring-ease);
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
-    }
-
-    .journey-flow-strip {
-      margin-top: 18px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .journey-step {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-obsidian);
-      border: 1px solid rgba(168, 85, 247, 0.22);
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      font-weight: 700;
-      transition: all var(--transition-fast);
-    }
-
-    .journey-step.active {
-      color: var(--pure-white);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
-    }
-
-    .journey-step.completed {
-      color: var(--pure-white);
-      border-color: rgba(16, 185, 129, 0.55);
-    }
-
-    .journey-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      color: var(--cyan);
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 800;
-      flex-shrink: 0;
-      background-color: var(--bg-surface);
-      color: var(--neon-cyan);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-    }
-
-    .journey-step.active .journey-num {
-      background: linear-gradient(135deg, var(--neon-cyan), var(--royal-purple));
-      color: var(--pure-white);
-      border-color: transparent;
-    }
-
-    .journey-step.completed .journey-num {
-      background-color: var(--emerald-accent);
-      color: var(--bg-obsidian);
-      border-color: transparent;
-    }
-
-    .hero-section {
-      padding: 34px 0 24px;
-    }
-
-    .hero-card {
-      position: relative;
-      border-radius: var(--radius-lg);
-      padding: 40px 34px 32px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 28px;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .hero-content-col {
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-greeting {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--neon-cyan);
-      margin-bottom: 6px;
-    }
-
-    .hero-title {
-      font-family: 'Orbitron', 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.95rem, 4.3vw, 3.25rem);
       font-weight: 900;
-      line-height: 1.18;
-      letter-spacing: 0.03em;
-      margin-bottom: 10px;
-      background: linear-gradient(95deg, var(--neon-cyan) 0%, var(--pure-white) 42%, var(--neon-amber) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.22));
+      cursor: pointer;
     }
-
-    .hero-role {
-      font-size: 1.08rem;
+    .stepper { display: flex; gap: 14px; font-size: 0.85rem; color: var(--muted); }
+    .stepper .active { color: var(--pink); font-weight: 800; }
+    .cart-pill {
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: var(--text);
+      border: 1px solid rgba(34, 211, 238, 0.5);
       font-weight: 700;
-      color: var(--pure-white);
-      margin-bottom: 14px;
+      cursor: pointer;
     }
 
-    .hero-sub {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-      margin-bottom: 22px;
-      max-width: 560px;
-    }
+    /* الواجهات والانتقالات */
+    .stage { max-width: 1120px; margin: 0 auto; padding: 36px 20px 110px; }
+    .view { display: none; opacity: 0; transform: translateY(26px) scale(0.985); }
+    .view.active { display: block; animation: viewEnter 0.55s var(--ease-air) forwards; }
 
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .hero-badges-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
-    }
-
-    .trust-pill-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--pure-white);
-      min-width: 0;
-    }
-
-    .trust-pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background-color: var(--neon-cyan);
-      box-shadow: 0 0 8px var(--neon-cyan);
-    }
-
-    .hero-badges-row .trust-pill-item:nth-child(even) .trust-pill-dot {
-      background-color: var(--neon-amber);
-      box-shadow: 0 0 8px var(--neon-amber);
-    }
-
-    .hero-portrait-stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 20px 16px;
-      border-radius: 22px;
-      background: linear-gradient(165deg, #07050E 0%, #040308 55%, #090613 100%);
-      border: 1.75px solid var(--neon-violet);
-      animation: purpleFrameGlow 4s ease-in-out infinite;
-      width: 100%;
-      overflow: hidden;
-      z-index: 2;
-    }
-
-    .visual-blend-zone {
-      position: relative;
-      width: 100%;
-      max-width: 330px;
-      height: 275px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 16px;
-      background: radial-gradient(circle at 50% 48%, rgba(168, 85, 247, 0.14) 0%, #050409 62%, #030206 100%);
-      border: 1px solid rgba(192, 132, 252, 0.24);
-      overflow: hidden;
-      isolation: isolate;
-    }
-
-    .brand-color-orbit-ring {
-      position: absolute;
-      width: 215px;
-      height: 215px;
-      border-radius: 50%;
-      background: conic-gradient(
-        from 0deg,
-        rgba(34, 211, 238, 0.42),
-        rgba(168, 85, 247, 0.52),
-        rgba(232, 121, 249, 0.45),
-        rgba(34, 211, 238, 0.42)
-      );
-      -webkit-mask-image: radial-gradient(circle, transparent 48%, #000 66%, transparent 78%);
-      mask-image: radial-gradient(circle, transparent 48%, #000 66%, transparent 78%);
-      animation: circularColorOrbit 9s linear infinite;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .blended-portrait-wrap {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-
-    .blended-portrait-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      mix-blend-mode: normal;
-      border-radius: 12px;
-      filter: contrast(1.08) saturate(1.16);
-      animation: brandColorCycle 10s linear infinite;
-    }
-
-    .portrait-fallback-monogram {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 8px;
+    .hero-box {
       text-align: center;
-      padding: 20px;
+      padding: 60px 24px;
+      border-radius: 32px;
+      background: linear-gradient(160deg, rgba(18, 13, 36, 0.94), rgba(7, 5, 16, 0.97));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: 0 0 60px rgba(124, 58, 237, 0.2);
     }
-
-    .portrait-fallback-monogram strong {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.06em;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    .kicker { color: var(--cyan); font-family: 'Orbitron', sans-serif; letter-spacing: 0.15em; margin-bottom: 12px; }
+    .air-title {
+      font-size: clamp(1.9rem, 4.8vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.25;
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--pink));
       -webkit-background-clip: text;
-      background-clip: text;
       color: transparent;
+      animation: airRise 1s var(--ease-air) both;
     }
+    .lead { color: var(--muted); max-width: 620px; margin: 16px auto 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
-    .video-reel-btn {
-      position: relative;
-      z-index: 3;
+    .neon-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid rgba(192, 132, 252, 0.55);
-      background-color: var(--bg-surface);
-      color: var(--pure-white);
-      font-size: 0.86rem;
-      font-weight: 700;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
       cursor: pointer;
-      transition: all var(--spring-ease);
+      text-decoration: none;
+      transition: transform 0.25s var(--ease-air), box-shadow 0.25s;
     }
-
-    .video-reel-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+    .neon-btn.small { padding: 10px 18px; font-size: 0.9rem; }
+    .neon-btn.primary {
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed, var(--pink));
+      box-shadow: 0 0 24px rgba(232, 121, 249, 0.35);
     }
+    .neon-btn.secondary { color: var(--cyan); background: var(--panel); border-color: rgba(34, 211, 238, 0.5); }
+    .neon-btn.ghost { color: var(--text); background: transparent; border-color: rgba(168, 85, 247, 0.45); }
+    .neon-btn:hover { transform: translateY(-3px); }
 
-    section.catalog-section,
-    section.info-section,
-    section.checkout-section {
-      padding: 34px 0;
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-size: clamp(1.28rem, 2.4vw, 1.78rem);
-      font-weight: 900;
-      color: var(--pure-white);
-      border-inline-start: 4px solid var(--neon-cyan);
-      padding-inline-start: 12px;
-    }
-
-    .section-subtitle {
-      color: var(--text-secondary);
-      font-size: 0.89rem;
-    }
-
-    .categories-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .cat-pill {
-      padding: 8px 15px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-card);
-      color: var(--text-secondary);
-      font-size: 0.84rem;
-      font-weight: 700;
+    .view-head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .back-btn, .ghost-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      padding: 8px 14px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: all var(--transition-fast);
     }
 
-    .cat-pill:hover {
-      color: var(--pure-white);
-      border-color: var(--neon-cyan);
-    }
-
-    .cat-pill.active {
-      color: var(--pure-white);
-      background: linear-gradient(135deg, var(--royal-purple), var(--neon-pink));
-      border-color: transparent;
-      box-shadow: 0 0 16px rgba(232, 121, 249, 0.32);
-    }
-
-    .toolbar-grid {
+    .hub-grid, .products-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 22px;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
-
-    .input-control,
-    .select-control,
-    .textarea-control {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-obsidian);
-      color: var(--pure-white);
-      border: 1.5px solid rgba(168, 85, 247, 0.34);
-      font-size: 0.92rem;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    .hub-card {
+      text-align: right;
+      background: var(--panel);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 24px;
+      padding: 24px;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-air), border-color 0.3s;
     }
-
-    .input-control:focus,
-    .select-control:focus,
-    .textarea-control:focus {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.25);
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
+    .hub-card:hover { transform: translateY(-6px); border-color: var(--cyan); }
+    .badge { display: inline-block; font-size: 0.75rem; color: var(--cyan); margin-bottom: 8px; font-family: 'Orbitron', sans-serif; }
 
     .product-card {
-      background-color: var(--bg-card);
-      border: 1.5px solid rgba(168, 85, 247, 0.22);
-      border-radius: var(--radius-md);
-      padding: 15px;
+      background: var(--panel);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 24px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 13px;
-      transition: transform var(--spring-ease), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+      gap: 12px;
     }
+    .product-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 14px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; }
+    .price { font-family: 'Orbitron', sans-serif; color: var(--pink); font-weight: 900; }
+    .compare { color: var(--muted); text-decoration: line-through; font-size: 0.85rem; }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; }
 
-    .product-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--neon-pink);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 22px rgba(232, 121, 249, 0.2);
-    }
-
-    .product-media {
-      position: relative;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background-color: var(--bg-obsidian);
-      aspect-ratio: 4 / 3;
-    }
-
-    .product-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform var(--transition-smooth);
-    }
-
-    .product-card:hover .product-media img {
-      transform: scale(1.05);
-    }
-
-    .product-badge {
-      position: absolute;
-      top: 10px;
-      inset-inline-start: 10px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 0.72rem;
-      font-weight: 800;
-      background-color: rgba(11, 9, 20, 0.92);
-      color: var(--neon-cyan);
-      border: 1px solid rgba(34, 211, 238, 0.5);
-    }
-
-    .product-badge.offer {
-      color: var(--neon-amber);
-      border-color: rgba(245, 158, 11, 0.6);
-    }
-
-    .product-category-tag {
-      font-size: 0.76rem;
-      color: var(--neon-cyan);
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .product-name {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--pure-white);
-      margin-bottom: 5px;
-    }
-
-    .product-summary {
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .product-pricing {
-      display: flex;
-      align-items: baseline;
-      gap: 9px;
-      margin-bottom: 10px;
-    }
-
-    .price-current {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 800;
-      font-size: 1.02rem;
-      color: var(--neon-pink);
-    }
-
-    .price-compare {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      text-decoration: line-through;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .card-actions .btn-primary {
-      padding: 10px 14px;
-      font-size: 0.84rem;
-    }
-
-    .card-actions .btn-secondary {
-      padding: 10px 13px;
-      font-size: 0.82rem;
-    }
-
-    .flying-cart-orb {
+    .checkout-toast {
       position: fixed;
-      z-index: 9999;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.85), 0 0 36px rgba(232, 121, 249, 0.65);
-      pointer-events: none;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.72s ease;
-    }
-
-    .flying-cart-orb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .floating-checkout-dock {
-      position: fixed;
-      bottom: 20px;
+      bottom: 24px;
       left: 50%;
-      transform: translate(-50%, 140%);
-      z-index: 150;
-      width: calc(100% - 28px);
-      max-width: 720px;
-      background: linear-gradient(135deg, rgba(17, 14, 31, 0.97), rgba(11, 9, 20, 0.98));
-      backdrop-filter: blur(16px);
-      border: 1.5px solid var(--neon-violet);
-      border-radius: var(--radius-pill);
-      padding: 10px 14px 10px 20px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75), 0 0 28px rgba(168, 85, 247, 0.42);
+      transform: translate(-50%, 150%);
+      z-index: 200;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 14px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(18, 13, 36, 0.96);
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 0 32px rgba(34, 211, 238, 0.35);
       opacity: 0;
-      pointer-events: none;
-      transition: transform 0.42s var(--spring-ease), opacity 0.3s ease;
+      transition: transform 0.45s var(--ease-air), opacity 0.35s;
     }
+    .checkout-toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-    .floating-checkout-dock.visible {
-      transform: translate(-50%, 0);
-      opacity: 1;
-      pointer-events: auto;
+    .modal {
+      margin: auto;
+      width: min(92vw, 560px);
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--violet);
+      border-radius: 22px;
+      padding: 18px;
     }
-
-    .dock-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .dock-badge {
+    .modal::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px); }
+    .modal-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-bar button {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid rgba(168, 85, 247, 0.4);
       width: 32px;
       height: 32px;
-      border-radius: 50%;
-      background: rgba(34, 211, 238, 0.16);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    .dock-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .dock-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--pure-white);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .dock-sub {
-      font-size: 0.78rem;
-      color: var(--neon-cyan);
-      font-weight: 700;
-    }
-
-    .dock-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .dock-actions .btn-primary {
-      padding: 10px 18px;
-      font-size: 0.85rem;
-      white-space: nowrap;
-    }
-
-    .dock-close-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background-color: rgba(8, 22, 42, 0.9);
-      color: #7DD3FC;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-    }
-
-    .dock-close-btn:hover {
-      color: #FACC15;
-      border-color: #FACC15;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .feature-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    }
-
-    .feature-card h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--pure-white);
-    }
-
-    .feature-card p {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .checkout-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .checkout-panel,
-    .summary-panel {
-      background-color: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      border: 1.5px solid rgba(168, 85, 247, 0.32);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
-    }
-
-    .checkout-panel.checkout-highlight {
-      animation: checkoutSpotlight 1.5s ease-out;
-    }
-
-    .form-fields {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .field-item {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-item.span-2 {
-      grid-column: 1 / -1;
-    }
-
-    .field-item label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--soft-lavender);
-    }
-
-    .field-error {
-      font-size: 0.78rem;
-      color: var(--rose-alert);
-      min-height: 18px;
-    }
-
-    .checkout-actions-row {
-      display: flex;
-      margin-top: 8px;
-    }
-
-    .neon-border-table-wrap {
-      margin-top: 16px;
-      border-radius: var(--radius-md);
-      padding: 14px;
-      background-color: var(--bg-obsidian);
-      border: 1.5px solid rgba(168, 85, 247, 0.45);
-      overflow-x: auto;
-    }
-
-    .selected-thumbs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed rgba(168, 85, 247, 0.35);
-    }
-
-    .thumb-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      background-color: var(--bg-surface);
-      border: 1px solid rgba(168, 85, 247, 0.42);
-      color: var(--pure-white);
-      font-size: 0.8rem;
-    }
-
-    .thumb-chip img {
-      width: 38px;
-      height: 38px;
-      border-radius: 7px;
-      object-fit: cover;
-      border: 1px solid var(--neon-cyan);
-    }
-
-    table.neon-order-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      font-size: 0.85rem;
-    }
-
-    table.neon-order-table th,
-    table.neon-order-table td {
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      padding: 9px 11px;
-      text-align: start;
-      word-break: break-word;
-    }
-
-    table.neon-order-table th {
-      color: var(--neon-cyan);
-      background-color: var(--bg-surface);
-      width: 34%;
-      font-weight: 800;
-    }
-
-    table.neon-order-table td {
-      color: var(--pure-white);
-    }
-
-    .cart-items-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .cart-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-obsidian);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-    }
-
-    .cart-row-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .cart-row-left img {
-      width: 44px;
-      height: 44px;
       border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid rgba(232, 121, 249, 0.45);
+      cursor: pointer;
     }
+    .modal video, .detail-img { width: 100%; border-radius: 14px; max-height: 300px; object-fit: cover; }
+    .detail-desc { color: var(--muted); margin: 12px 0; }
+    .detail-footer { display: flex; justify-content: space-between; align-items: center; }
 
-    .qty-controls {
-      display: inline-flex;
+    .checkout-form { text-align: right; display: grid; gap: 14px; }
+    .checkout-summary {
+      padding: 16px;
+      border-radius: 16px;
+      background: #070510;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .cart-item-line {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(168, 85, 247, 0.25);
     }
-
-    .qty-btn {
+    .qty-btns { display: inline-flex; gap: 6px; }
+    .qty-btns button {
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      background-color: var(--bg-surface);
-      color: var(--pure-white);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: var(--panel);
+      color: var(--text);
       font-weight: 800;
       cursor: pointer;
     }
-
-    .qty-btn:hover {
-      border-color: var(--neon-cyan);
-    }
-
-    .feedback-box {
-      margin-top: 14px;
+    .checkout-input {
+      width: 100%;
       padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 700;
-      display: none;
+      border-radius: 12px;
+      background: #070510;
+      color: var(--text);
+      border: 1px solid rgba(168, 85, 247, 0.45);
     }
+    .status-ok { color: var(--emerald); font-weight: 800; }
+    .status-err { color: var(--rose); font-weight: 800; }
 
-    .feedback-box.error {
-      display: block;
-      color: var(--rose-alert);
-      background-color: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.5);
+    @keyframes viewEnter { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes airRise {
+      from { opacity: 0; transform: translateY(34px); filter: blur(8px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
     }
-
-    .neon-confirm-card {
-      margin-top: 18px;
-      padding: 20px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(145deg, rgba(6, 22, 46, 0.98) 0%, rgba(12, 34, 66, 0.96) 55%, rgba(36, 25, 4, 0.96) 100%);
-      border: 2px solid #FACC15;
-      box-shadow:
-        0 0 24px rgba(56, 189, 248, 0.42),
-        0 0 38px rgba(250, 204, 21, 0.28),
-        inset 0 0 18px rgba(56, 189, 248, 0.14);
-      animation: neonCardReveal 0.28s var(--spring-ease);
-      display: none;
+    @keyframes floatAir {
+      from { opacity: 0; transform: scale(0.82) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .neon-confirm-card.visible {
-      display: block;
-    }
-
-    .neon-confirm-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .neon-confirm-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .neon-check-orb {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #FACC15, #38BDF8);
-      color: #041124;
-      font-weight: 900;
-      font-size: 1.1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.65), 0 0 22px rgba(56, 189, 248, 0.45);
-      flex-shrink: 0;
-    }
-
-    .neon-confirm-title {
-      font-size: 1.06rem;
-      font-weight: 900;
-      color: #FACC15;
-      text-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
-    }
-
-    .neon-confirm-body {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #E0F2FE;
-      line-height: 1.7;
-      margin-bottom: 12px;
-    }
-
-    .neon-confirm-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(56, 189, 248, 0.5);
-      font-size: 0.84rem;
-      color: #FDE047;
-      font-weight: 800;
-    }
-
-    footer.site-footer {
-      margin-top: 44px;
-      background-color: var(--bg-card);
-      border-top: 1px solid var(--border-subtle);
-      padding: 34px 0 84px;
-    }
-
-    .footer-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 18px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .footer-links a:hover {
-      color: var(--pure-white);
-    }
-
-    .footer-bottom {
-      padding-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    .designer-credit {
-      font-weight: 700;
-      color: var(--neon-cyan);
-      letter-spacing: 0.02em;
-    }
-
-    dialog.product-modal {
-      margin: auto;
-      max-width: 600px;
-      width: calc(100% - 28px);
-      background-color: var(--bg-card);
-      color: var(--pure-white);
-      border: 1.5px solid rgba(168, 85, 247, 0.65);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    }
-
-    dialog.product-modal::backdrop {
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(5px);
-    }
-
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .close-modal-btn {
-      flex-shrink: 0;
-      background-color: var(--bg-surface);
-      color: var(--pure-white);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      width: 34px;
-      height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    @media (max-width: 1120px) {
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .features-grid,
-      .journey-flow-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .hero-card,
-      .checkout-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-badges-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 768px) {
-      .container {
-        padding: 0 14px;
-      }
-      .promo-strip {
-        font-size: 0.76rem;
-        padding: 7px 10px;
-      }
-      .header-inner {
-        min-height: 64px;
-        gap: 8px;
-      }
-      .brand-logo {
-        gap: 7px;
-      }
-      .brand-mark {
-        width: 28px;
-        height: 28px;
-        font-size: 0.76rem;
-        border-radius: 8px;
-      }
-      .brand-wordmark {
-        font-size: 0.96rem;
-      }
-      .header-actions {
-        gap: 6px;
-      }
-      .lang-toggle,
-      .cart-trigger {
-        height: 34px;
-        padding: 0 10px;
-        font-size: 0.78rem;
-      }
-      .cart-count-pill {
-        padding: 1px 6px;
-        font-size: 0.7rem;
-        min-width: 18px;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-        width: 34px;
-        height: 34px;
-        font-size: 0.92rem;
-      }
-      .desktop-nav,
-      .header-cta-pill {
-        display: none;
-      }
-      .toolbar-grid,
-      .form-fields {
-        grid-template-columns: 1fr;
-      }
-      .hero-section {
-        padding: 20px 0 16px;
-      }
-      .hero-card {
-        padding: 22px 16px 20px;
-        gap: 16px;
-        border-radius: 20px;
-      }
-      .hero-title {
-        font-size: 1.85rem;
-      }
-      .hero-role {
-        font-size: 0.96rem;
-      }
-      .hero-sub {
-        font-size: 0.9rem;
-        margin-bottom: 18px;
-      }
-      .hero-cta-group {
-        flex-direction: column;
-        gap: 10px;
-      }
-      .hero-cta-group .btn-primary,
-      .hero-cta-group .btn-secondary {
-        width: 100%;
-      }
-      .hero-badges-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .trust-pill-item {
-        padding: 7px 9px;
-        font-size: 0.74rem;
-      }
-      .hero-portrait-stage {
-        padding: 16px 12px;
-        border-radius: 18px;
-      }
-      .visual-blend-zone {
-        max-width: 270px;
-        height: 225px;
-        border-radius: 14px;
-      }
-      .brand-color-orbit-ring {
-        width: 170px;
-        height: 170px;
-      }
-      .checkout-panel,
-      .summary-panel {
-        padding: 18px 15px;
-      }
-      .floating-checkout-dock {
-        border-radius: 20px;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 12px 14px;
-        bottom: 12px;
-      }
-      .dock-actions {
-        justify-content: space-between;
-      }
-      .dock-actions .btn-primary {
-        flex: 1;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .products-grid,
-      .features-grid,
-      .journey-flow-strip {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .brand-wordmark {
-        font-size: 0.86rem;
-      }
-      .lang-toggle,
-      .cart-trigger {
-        padding: 0 8px;
-        font-size: 0.74rem;
-      }
-      .hero-badges-row {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 700px) {
+      .stepper { display: none; }
+      .checkout-toast { width: calc(100% - 24px); border-radius: 20px; flex-wrap: wrap; justify-content: center; }
     }
   </style>
 </head>
 <body>
-  <div class="promo-strip" id="promoStrip">
-    AISSAM SHOP — الدفع عند الاستلام بالدرهم المغربي (MAD) • تأكيد فوري لطلبك وتوصيل سريع
+  <div id="splashScreen" class="splash-screen" aria-hidden="false">
+    <div class="splash-orb"></div>
+    <img src="assets/founder.png" alt="AISSAM SHOP" class="splash-logo" onerror="this.style.display='none'" />
+    <span class="splash-tag">AISSAM NEON ENGINE</span>
+    <button type="button" id="skipSplashBtn" class="ghost-btn">تخطي</button>
   </div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand-logo" aria-label="AISSAM SHOP Home">
-        <span class="brand-mark">AS</span>
-        <span class="brand-wordmark">AISSAM SHOP</span>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#catalog" data-i18n="navProducts">المنتجات</a>
-        <a href="#offers" data-i18n="navOffers">العروض</a>
-        <a href="#trust" data-i18n="navDelivery">التوصيل والثقة</a>
-        <a href="#checkout" data-i18n="navCheckout">استمارة الطلب</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">
-          <span id="langLabel">FR</span>
-        </button>
-        <a href="#checkout" class="cart-trigger" id="cartJumpBtn" aria-label="Shopping Cart">
-          <span data-i18n="cartLabel">السلة</span>
-          <span class="cart-count-pill" id="cartCount">0</span>
-        </a>
-        <a href="#checkout" class="header-cta-pill" data-i18n="headerOrderCta">اطلب الآن ←</a>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
-          ☰
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#catalog" data-i18n="navProducts">المنتجات</a>
-      <a href="#offers" data-i18n="navOffers">العروض</a>
-      <a href="#trust" data-i18n="navDelivery">التوصيل والثقة</a>
-      <a href="#checkout" data-i18n="navCheckout">استمارة الطلب</a>
-    </div>
+  <header class="topbar">
+    <button type="button" class="brand-btn" data-route="home">AISSAM SHOP</button>
+    <nav class="stepper" aria-label="مراحل التصفح">
+      <span data-step="home" class="active">01 البوابة</span>
+      <span data-step="hub">02 الأقسام</span>
+      <span data-step="segment">03 المنتجات</span>
+      <span data-step="checkout">04 الطلب</span>
+    </nav>
+    <button type="button" class="cart-pill" data-route="checkout">
+      السلة (<span id="headerCartCount">0</span>)
+    </button>
   </header>
 
-  <main>
-    <section class="hero-section">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-content-col">
-            <div class="hero-greeting" data-i18n="heroGreeting">مرحباً، أنا عصام</div>
-            <h1 class="hero-title">AISSAM SHOP</h1>
-            <div class="hero-role" data-i18n="heroRole">متجر إلكتروني عصري • الدفع عند الاستلام (MAD)</div>
-            <p class="hero-sub" data-i18n="heroSubtitle">
-              نختار بعناية منتجات عملية وعصرية للسوق المغربي مع الدفع نقداً عند الاستلام وتأكيد فوري وسريع لطلبك.
-            </p>
-            <div class="hero-cta-group">
-              <a href="#catalog" class="btn-primary" data-i18n="ctaShop">تصفح المنتجات ←</a>
-              <a href="#checkout" class="btn-secondary" id="heroOrderShortcut" data-i18n="ctaContactOrder">تأكيد طلبك الآن</a>
-            </div>
-            <div class="hero-badges-row">
-              <div class="trust-pill-item">
-                <span class="trust-pill-dot"></span>
-                <span data-i18n="badgeCod">الدفع عند الاستلام</span>
-              </div>
-              <div class="trust-pill-item">
-                <span class="trust-pill-dot"></span>
-                <span data-i18n="badgeMorocco">توصيل مدن المغرب</span>
-              </div>
-              <div class="trust-pill-item">
-                <span class="trust-pill-dot"></span>
-                <span data-i18n="badgeFastConfirm">تأكيد فوري للطلب</span>
-              </div>
-              <div class="trust-pill-item">
-                <span class="trust-pill-dot"></span>
-                <span data-i18n="badgeMad">بالدرهم المغربي MAD</span>
-              </div>
-            </div>
-          </div>
+  <main id="stage" class="stage">
+    <section id="view-home" class="view active">
+      <div class="hero-box">
+        <p class="kicker">NEON COMMERCE • MAD</p>
+        <h1 class="air-title">مرحباً بك في متجر عصام نيوني الإلكتروني العصري</h1>
+        <p class="lead">تجربة متعددة الواجهات بانتقالات بصرية ودفع عند الاستلام في المغرب.</p>
 
-          <aside class="hero-portrait-stage" aria-label="Brand Visual and Promo Video">
-            <div class="visual-blend-zone">
-              <div class="brand-color-orbit-ring" aria-hidden="true"></div>
-              <div class="blended-portrait-wrap">
-                <img
-                  id="founderPortraitImg"
-                  src="founder.png"
-                  alt="AISSAM SHOP Brand Mark"
-                  loading="eager"
-                  onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
-                />
-                <div class="portrait-fallback-monogram" id="portraitFallback">
-                  <strong>AISSAM SHOP</strong>
-                </div>
-              </div>
-            </div>
-
-            <button type="button" class="video-reel-btn" id="openPromoVideoBtn">
-              <span>▶</span>
-              <span data-i18n="watchPromoVideo">فيديو تعريفي بالعلامة</span>
-            </button>
-          </aside>
-        </div>
-
-        <div class="journey-flow-strip" aria-label="Purchase Journey Steps">
-          <div class="journey-step active" id="step1Indicator">
-            <span class="journey-num">1</span>
-            <span data-i18n="step1Label">اختر المنتج المناسب</span>
-          </div>
-          <div class="journey-step" id="step2Indicator">
-            <span class="journey-num">2</span>
-            <span data-i18n="step2Label">أضفه إلى السلة</span>
-          </div>
-          <div class="journey-step" id="step3Indicator">
-            <span class="journey-num">3</span>
-            <span data-i18n="step3Label">املأ استمارة الشراء</span>
-          </div>
-          <div class="journey-step" id="step4Indicator">
-            <span class="journey-num">4</span>
-            <span data-i18n="step4Label">انتظر مكالمة التأكيد</span>
-          </div>
+        <div class="hero-actions">
+          <button type="button" id="shopNowBtn" class="neon-btn primary">تسوق الآن</button>
+          <button type="button" id="watchVideoBtn" class="neon-btn secondary">مشاهدة مقطع للعلامة التجارية</button>
+          <a id="followFbBtn" href="#" target="_blank" rel="noopener noreferrer" class="neon-btn ghost">تابعنا</a>
         </div>
       </div>
     </section>
 
-    <section id="catalog" class="catalog-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title" data-i18n="catalogTitle">المنتجات والتصنيفات</h2>
-            <p class="section-subtitle" data-i18n="catalogSubtitle">تشكيلة مختارة من المنتجات المتوفرة بالدرهم المغربي (MAD)</p>
-          </div>
-          <span style="font-size: 0.85rem; color: var(--text-secondary);" id="resultsCount"></span>
-        </div>
-
-        <div class="categories-row" id="categoryPills" role="tablist" aria-label="Product Categories"></div>
-
-        <div class="toolbar-grid">
-          <input
-            type="search"
-            id="searchInput"
-            class="input-control"
-            placeholder="ابحث عن منتج (مثال: ساعة، سماعات، حقيبة)..."
-            aria-label="Search products"
-          />
-          <select id="filterSelect" class="select-control" aria-label="Filter by collection">
-            <option value="all" data-i18n="filterAll">كل المجموعات</option>
-            <option value="featured" data-i18n="filterFeatured">المنتجات المميزة</option>
-            <option value="new" data-i18n="filterNew">وصل حديثاً</option>
-            <option value="offer" data-i18n="filterOffers">عروض وتخفيضات</option>
-          </select>
-          <select id="sortSelect" class="select-control" aria-label="Sort products">
-            <option value="default" data-i18n="sortDefault">الترتيب الافتراضي</option>
-            <option value="price-asc" data-i18n="sortPriceAsc">السعر: من الأقل إلى الأعلى</option>
-            <option value="price-desc" data-i18n="sortPriceDesc">السعر: من الأعلى إلى الأقل</option>
-          </select>
-        </div>
-
-        <div class="products-grid" id="productsGrid"></div>
+    <section id="view-hub" class="view">
+      <div class="view-head">
+        <button type="button" class="back-btn" data-route="home">← العودة</button>
+        <h2>اختر وجهتك داخل المتجر</h2>
+      </div>
+      <div class="hub-grid">
+        <button type="button" class="hub-card" data-segment="discounts">
+          <span class="badge">SALE</span>
+          <h3>تخفيضاتنا</h3>
+          <p>منتجات مختارة بأسعار مخفضة لفترة محدودة.</p>
+        </button>
+        <button type="button" class="hub-card" data-segment="seasonal">
+          <span class="badge">SEASON</span>
+          <h3>منتوجات موسمية</h3>
+          <p>اختيارات تلائم الموسم الحالي والاستخدام اليومي.</p>
+        </button>
+        <button type="button" class="hub-card" data-segment="ads">
+          <span class="badge">SPOTLIGHT</span>
+          <h3>العروض الإعلانية</h3>
+          <p>أحدث الحملات والقطع الأكثر طلباً.</p>
+        </button>
       </div>
     </section>
 
-    <section id="offers" class="catalog-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title" data-i18n="offersTitle">عروض وتخفيضات مختارة</h2>
-            <p class="section-subtitle" data-i18n="offersSubtitle">أسعار ترويجية محدودة متوفرة بالدرهم المغربي (MAD)</p>
-          </div>
-        </div>
-        <div class="products-grid" id="offersGrid"></div>
+    <section id="view-segment" class="view">
+      <div class="view-head">
+        <button type="button" class="back-btn" data-route="hub">← الأقسام</button>
+        <h2 id="segmentTitle">المنتجات</h2>
       </div>
+      <div id="productsGrid" class="products-grid"></div>
     </section>
 
-    <section id="trust" class="info-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title" data-i18n="trustTitle">الثقة وشروط التوصيل في المغرب</h2>
-            <p class="section-subtitle" data-i18n="trustSubtitle">تجربة شراء واضحة وموثوقة مع الدفع عند الاستلام</p>
-          </div>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card">
-            <h3 data-i18n="trust1Title">الدفع عند الاستلام</h3>
-            <p data-i18n="trust1Desc">لا حاجة لبطاقة بنكية مسبقة؛ ادفع نقداً بالدرهم المغربي عند استلام طلبك وتفحصه.</p>
-          </article>
-          <article class="feature-card">
-            <h3 data-i18n="trust2Title">تغطية المدن المغربية</h3>
-            <p data-i18n="trust2Desc">نوصل إلى الدار البيضاء، الرباط، مراكش، طنجة، فاس، أكادير، مكناس، وجدة وغيرها.</p>
-          </article>
-          <article class="feature-card">
-            <h3 data-i18n="trust3Title">معالجة وتأكيد سريع</h3>
-            <p data-i18n="trust3Desc">بمجرد إرسال الاستمارة، يتم تسجيل طلبك ومراجعته لتأكيد الشحن إلى مدينتك في أقرب وقت.</p>
-          </article>
-          <article class="feature-card">
-            <h3 data-i18n="trust4Title">هوية AISSAM SHOP</h3>
-            <p data-i18n="trust4Desc">اختيارات عملية وعصرية تجمع بين التصميم الأنيق وسهولة الاستخدام اليومي.</p>
-          </article>
-        </div>
+    <section id="view-checkout" class="view">
+      <div class="view-head">
+        <button type="button" class="back-btn" data-route="hub">← متابعة التسوق</button>
+        <h2>استمارة إتمام الطلب</h2>
       </div>
-    </section>
 
-    <section id="checkout" class="checkout-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title" data-i18n="checkoutTitle">استمارة تأكيد الطلب</h2>
-            <p class="section-subtitle" data-i18n="checkoutSubtitle">راجع منتجاتك وأدخل بياناتك لإرسال وتأكيد طلبك</p>
-          </div>
-        </div>
-
-        <div class="checkout-grid">
-          <form id="orderForm" class="checkout-panel" novalidate>
-            <div class="form-fields">
-              <div class="field-item">
-                <label for="customerName" data-i18n="labelName">الاسم الكامل *</label>
-                <input type="text" id="customerName" name="customer_name" class="input-control" required />
-                <span class="field-error" id="errName"></span>
-              </div>
-
-              <div class="field-item">
-                <label for="customerPhone" data-i18n="labelPhone">رقم الهاتف المغربي *</label>
-                <input type="tel" id="customerPhone" name="customer_phone" class="input-control" placeholder="06XXXXXXXX / 07XXXXXXXX" required />
-                <span class="field-error" id="errPhone"></span>
-              </div>
-
-              <div class="field-item">
-                <label for="customerCity" data-i18n="labelCity">المدينة المغربية *</label>
-                <select id="customerCity" name="customer_city" class="select-control" required>
-                  <option value="" data-i18n="selectCityPlaceholder">اختر المدينة...</option>
-                  <option value="الدار البيضاء (Casablanca)">الدار البيضاء — Casablanca</option>
-                  <option value="الرباط (Rabat)">الرباط — Rabat</option>
-                  <option value="مراكش (Marrakech)">مراكش — Marrakech</option>
-                  <option value="طنجة (Tangier)">طنجة — Tanger</option>
-                  <option value="فاس (Fes)">فاس — Fès</option>
-                  <option value="أكادير (Agadir)">أكادير — Agadir</option>
-                  <option value="مكناس (Meknes)">مكناس — Meknès</option>
-                  <option value="وجدة (Oujda)">وجدة — Oujda</option>
-                  <option value="القنيطرة (Kenitra)">القنيطرة — Kénitra</option>
-                  <option value="تطوان (Tetouan)">تطوان — Tétouan</option>
-                  <option value="الجديدة (El Jadida)">الجديدة — El Jadida</option>
-                  <option value="آسفي (Safi)">آسفي — Safi</option>
-                  <option value="بني ملال (Beni Mellal)">بني ملال — Béni Mellal</option>
-                  <option value="الناظور (Nador)">الناظور — Nador</option>
-                </select>
-                <span class="field-error" id="errCity"></span>
-              </div>
-
-              <div class="field-item">
-                <label for="paymentMethod" data-i18n="labelPayment">طريقة الدفع</label>
-                <input type="text" id="paymentMethod" name="payment_method" class="input-control" value="الدفع عند الاستلام (Cash on Delivery - MAD)" readonly />
-                <span class="field-error"></span>
-              </div>
-
-              <div class="field-item span-2">
-                <label for="customerAddress" data-i18n="labelAddress">العنوان الكامل للتوصيل *</label>
-                <input type="text" id="customerAddress" name="customer_address" class="input-control" required />
-                <span class="field-error" id="errAddress"></span>
-              </div>
-
-              <div class="field-item span-2">
-                <label for="customerNotes" data-i18n="labelNotes">ملاحظات إضافية (اختياري)</label>
-                <textarea id="customerNotes" name="customer_notes" rows="2" class="textarea-control"></textarea>
-                <span class="field-error"></span>
-              </div>
-            </div>
-
-            <div class="checkout-actions-row">
-              <button type="submit" id="submitOrderBtn" class="btn-primary" style="width: 100%;">
-                <span class="btn-spinner" aria-hidden="true"></span>
-                <span id="submitOrderBtnText" data-i18n="submitOrderBtn">إرسال الطلب</span>
-              </button>
-            </div>
-
-            <div id="orderFeedback" class="feedback-box" role="status" aria-live="polite"></div>
-
-            <div id="neonConfirmCard" class="neon-confirm-card" role="status" aria-live="polite">
-              <div class="neon-confirm-header">
-                <div class="neon-confirm-title-wrap">
-                  <span class="neon-check-orb">✓</span>
-                  <h4 class="neon-confirm-title" id="confirmCardTitle">تم تسجيل طلبك بنجاح!</h4>
-                </div>
-                <button type="button" class="dock-close-btn" id="closeConfirmCardBtn" aria-label="Close">✕</button>
-              </div>
-              <p class="neon-confirm-body" id="confirmCardBody">
-                تم تسجيل طلبك بنجاح لدى AISSAM SHOP، يرجى فقط انتظار المكالمة الهاتفية لتأكيد الطلب وموعد التوصيل.
-              </p>
-              <div class="neon-confirm-meta">
-                <span id="confirmOrderRef"></span>
-                <span data-i18n="confirmPaymentTag">الدفع نقداً عند الاستلام (MAD)</span>
-              </div>
-            </div>
-          </form>
-
-          <aside class="summary-panel">
-            <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;" data-i18n="cartHeading">سلة المشتريات وجدول المعاينة</h3>
-            <div class="cart-items-list" id="cartItemsList"></div>
-
-            <div class="neon-border-table-wrap">
-              <div class="selected-thumbs-bar" id="selectedThumbsBar"></div>
-              <table class="neon-order-table" aria-label="Order Summary Table">
-                <tbody id="orderSummaryRows"></tbody>
-              </table>
-            </div>
-          </aside>
-        </div>
-      </div>
+      <form id="checkoutForm" class="hero-box checkout-form" novalidate>
+        <div id="summaryBox" class="checkout-summary"></div>
+        <input type="text" id="fullName" class="checkout-input" placeholder="الاسم الكامل *" required />
+        <input type="tel" id="phone" class="checkout-input" placeholder="رقم الهاتف المغربي (06/07/05) *" required />
+        <input type="text" id="city" class="checkout-input" placeholder="المدينة *" required />
+        <input type="text" id="address" class="checkout-input" placeholder="العنوان الكامل *" required />
+        <button type="submit" id="submitOrderBtn" class="neon-btn primary">تأكيد وإرسال الطلب إلى Gmail</button>
+        <p id="statusMsg"></p>
+      </form>
     </section>
   </main>
 
-  <div class="floating-checkout-dock" id="floatingCheckoutDock" role="region" aria-live="polite">
-    <div class="dock-info">
-      <span class="dock-badge">✓</span>
-      <div class="dock-text">
-        <span class="dock-title" id="dockAddedTitle">تمت إضافة المنتج إلى السلة</span>
-        <span class="dock-sub" id="dockCartSummary">المجموع: 0 MAD</span>
-      </div>
+  <dialog id="videoModal" class="modal">
+    <div class="modal-bar">
+      <strong>مقطع العلامة التجارية</strong>
+      <button type="button" id="closeVideoBtn">✕</button>
     </div>
-    <div class="dock-actions">
-      <button type="button" class="btn-primary" id="dockGoCheckoutBtn" data-i18n="dockFillFormBtn">
-        ملء استمارة إكمال عملية الشراء ←
-      </button>
-      <button type="button" class="dock-close-btn" id="closeDockBtn" aria-label="Dismiss">✕</button>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="brand-logo" style="margin-bottom: 8px;">
-            <span class="brand-mark" style="width: 28px; height: 28px; font-size: 0.78rem;">AS</span>
-            <span class="brand-wordmark" style="font-size: 1.05rem;">AISSAM SHOP</span>
-          </div>
-          <p style="color: var(--text-secondary); font-size: 0.86rem; max-width: 390px;" data-i18n="footerTagline">
-            متجر عصري موجه للسوق المغربي مع الدفع عند الاستلام وتوصيل سريع لمختلف المدن.
-          </p>
-        </div>
-
-        <div class="footer-links">
-          <a href="#catalog" data-i18n="navProducts">المنتجات</a>
-          <a href="#offers" data-i18n="navOffers">العروض</a>
-          <a href="#trust" data-i18n="navDelivery">التوصيل والثقة</a>
-          <a href="#checkout" data-i18n="navCheckout">استمارة الطلب</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="yearNow">2026</span> AISSAM SHOP. All rights reserved.</span>
-        <span class="designer-credit" data-i18n="designerCredit">صُمم الموقع من طرف ESSAMGANI AISSAM</span>
-      </div>
-    </div>
-  </footer>
-
-  <dialog class="product-modal" id="productModal">
-    <div class="modal-top">
-      <h3 id="modalTitle" style="font-size: 1.15rem; font-weight: 800;"></h3>
-      <button type="button" class="close-modal-btn" id="closeModalBtn">✕</button>
-    </div>
-    <img id="modalImg" src="" alt="" style="width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 14px;" />
-    <p id="modalDesc" style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 14px;"></p>
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-      <span id="modalPrice" style="font-family: 'Orbitron', sans-serif; font-weight: 800; color: var(--neon-pink); font-size: 1.1rem;"></span>
-      <button type="button" class="btn-primary" id="modalAddBtn" data-i18n="addToCart">أضف إلى السلة</button>
-    </div>
-  </dialog>
-
-  <dialog class="product-modal" id="promoVideoModal">
-    <div class="modal-top">
-      <h3 style="font-size: 1.1rem; font-weight: 800;" data-i18n="promoModalTitle">فيديو تعريفي — AISSAM SHOP</h3>
-      <button type="button" class="close-modal-btn" id="closePromoVideoBtn">✕</button>
-    </div>
-    <video
-      id="promoVideoPlayer"
-      controls
-      playsinline
-      preload="metadata"
-      style="width: 100%; max-height: 360px; border-radius: 12px; background-color: var(--bg-obsidian);"
-    >
-      <source src="promo.mp4" type="video/mp4" />
+    <video id="brandVideo" controls playsinline preload="metadata">
+      <source src="assets/promo.mp4" type="video/mp4" />
     </video>
   </dialog>
 
-  <script>
-    const ORDER_EMAIL = "essamgani19@gmail.com";
-    const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ORDER_EMAIL}`;
+  <dialog id="detailModal" class="modal">
+    <div class="modal-bar">
+      <strong id="detailTitle">تفاصيل المنتج</strong>
+      <button type="button" id="closeDetailBtn">✕</button>
+    </div>
+    <img id="detailImg" src="" alt="" class="detail-img" />
+    <p id="detailDesc" class="detail-desc"></p>
+    <div class="detail-footer">
+      <span id="detailPrice" class="price"></span>
+      <button type="button" id="detailAddBtn" class="neon-btn primary">أضف إلى السلة</button>
+    </div>
+  </dialog>
 
-    const TRANSLATIONS = {
-      ar: {
-        dir: "rtl",
-        lang: "ar",
-        toggleLabel: "FR",
-        promoText: "AISSAM SHOP — الدفع عند الاستلام بالدرهم المغربي (MAD) • تأكيد فوري لطلبك وتوصيل سريع",
-        navProducts: "المنتجات",
-        navOffers: "العروض",
-        navDelivery: "التوصيل والثقة",
-        navCheckout: "استمارة الطلب",
-        cartLabel: "السلة",
-        headerOrderCta: "اطلب الآن ←",
-        heroGreeting: "مرحباً، أنا عصام",
-        heroRole: "متجر إلكتروني عصري • الدفع عند الاستلام (MAD)",
-        heroSubtitle: "نختار بعناية منتجات عملية وعصرية للسوق المغربي مع الدفع نقداً عند الاستلام وتأكيد فوري وسريع لطلبك.",
-        ctaShop: "تصفح المنتجات ←",
-        ctaContactOrder: "تأكيد طلبك الآن",
-        badgeCod: "الدفع عند الاستلام",
-        badgeMorocco: "توصيل مدن المغرب",
-        badgeFastConfirm: "تأكيد فوري للطلب",
-        badgeMad: "بالدرهم المغربي MAD",
-        watchPromoVideo: "فيديو تعريفي بالعلامة",
-        promoModalTitle: "فيديو تعريفي — AISSAM SHOP",
-        step1Label: "1. اختر المنتج المناسب",
-        step2Label: "2. أضفه إلى السلة",
-        step3Label: "3. املأ استمارة الشراء",
-        step4Label: "4. انتظر مكالمة التأكيد",
-        addToCart: "أضف إلى السلة",
-        detailsBtn: "التفاصيل",
-        dockAddedPrefix: "تمت إضافة:",
-        dockFillFormBtn: "ملء استمارة إكمال عملية الشراء ←",
-        catalogTitle: "المنتجات والتصنيفات",
-        catalogSubtitle: "تشكيلة مختارة من المنتجات المتوفرة بالدرهم المغربي (MAD)",
-        searchPlaceholder: "ابحث عن منتج (مثال: ساعة، سماعات، حقيبة)...",
-        filterAll: "كل المجموعات",
-        filterFeatured: "المنتجات المميزة",
-        filterNew: "وصل حديثاً",
-        filterOffers: "عروض وتخفيضات",
-        sortDefault: "الترتيب الافتراضي",
-        sortPriceAsc: "السعر: من الأقل إلى الأعلى",
-        sortPriceDesc: "السعر: من الأعلى إلى الأقل",
-        offersTitle: "عروض وتخفيضات مختارة",
-        offersSubtitle: "أسعار ترويجية محدودة متوفرة بالدرهم المغربي (MAD)",
-        trustTitle: "الثقة وشروط التوصيل في المغرب",
-        trustSubtitle: "تجربة شراء واضحة وموثوقة مع الدفع عند الاستلام",
-        trust1Title: "الدفع عند الاستلام",
-        trust1Desc: "لا حاجة لبطاقة بنكية مسبقة؛ ادفع نقداً بالدرهم المغربي عند استلام طلبك وتفحصه.",
-        trust2Title: "تغطية المدن المغربية",
-        trust2Desc: "نوصل إلى الدار البيضاء، الرباط، مراكش، طنجة، فاس، أكادير، مكناس، وجدة وغيرها.",
-        trust3Title: "معالجة وتأكيد سريع",
-        trust3Desc: "بمجرد إرسال الاستمارة، يتم تسجيل طلبك ومراجعته لتأكيد الشحن إلى مدينتك في أقرب وقت.",
-        trust4Title: "هوية AISSAM SHOP",
-        trust4Desc: "اختيارات عملية وعصرية تجمع بين التصميم الأنيق وسهولة الاستخدام اليومي.",
-        checkoutTitle: "استمارة تأكيد الطلب",
-        checkoutSubtitle: "راجع منتجاتك وأدخل بياناتك لإرسال وتأكيد طلبك",
-        labelName: "الاسم الكامل *",
-        labelPhone: "رقم الهاتف المغربي *",
-        labelCity: "المدينة المغربية *",
-        selectCityPlaceholder: "اختر المدينة...",
-        labelPayment: "طريقة الدفع",
-        labelAddress: "العنوان الكامل للتوصيل *",
-        labelNotes: "ملاحظات إضافية (اختياري)",
-        submitOrderBtn: "إرسال الطلب",
-        sendingOrderBtn: "جارٍ الإرسال...",
-        cartHeading: "سلة المشتريات وجدول المعاينة",
-        footerTagline: "متجر عصري موجه للسوق المغربي مع الدفع عند الاستلام وتوصيل سريع لمختلف المدن.",
-        designerCredit: "صُمم الموقع من طرف ESSAMGANI AISSAM",
-        emptyCart: "السلة فارغة حالياً. أضف منتجاً للبدء.",
-        tblCustomer: "الزبون",
-        tblPhone: "الهاتف",
-        tblCity: "المدينة",
-        tblAddress: "العنوان",
-        tblItems: "المنتجات والكميات",
-        tblTotal: "المجموع الإجمالي",
-        tblNotes: "ملاحظات",
-        errRequired: "هذا الحقل مطلوب.",
-        errPhone: "أدخل رقم هاتف مغربي صحيح (مثال: 06XXXXXXXX أو +2126XXXXXXXX).",
-        errEmptyCart: "يرجى إضافة منتج واحد على الأقل إلى السلة قبل إرسال الطلب.",
-        confirmCardTitle: "تم تسجيل طلبك بنجاح!",
-        confirmCardBody: "تم تسجيل طلبك بنجاح لدى AISSAM SHOP، يرجى فقط انتظار المكالمة الهاتفية لتأكيد الطلب وموعد التوصيل.",
-        confirmPaymentTag: "الدفع نقداً عند الاستلام (MAD)"
-      },
-      fr: {
-        dir: "ltr",
-        lang: "fr",
-        toggleLabel: "AR",
-        promoText: "AISSAM SHOP — Paiement à la livraison en Dirham Marocain (MAD) • Confirmation rapide",
-        navProducts: "Produits",
-        navOffers: "Offres",
-        navDelivery: "Livraison & Confiance",
-        navCheckout: "Commander",
-        cartLabel: "Panier",
-        headerOrderCta: "Commander →",
-        heroGreeting: "Bonjour, je suis Aissam",
-        heroRole: "Boutique en ligne moderne • Paiement à la livraison (MAD)",
-        heroSubtitle: "Sélection de produits pratiques et modernes pour le Maroc avec paiement à la livraison et confirmation rapide de votre commande.",
-        ctaShop: "Voir les produits →",
-        ctaContactOrder: "Valider votre commande",
-        badgeCod: "Paiement à la livraison",
-        badgeMorocco: "Livraison villes du Maroc",
-        badgeFastConfirm: "Confirmation rapide",
-        badgeMad: "En Dirham MAD",
-        watchPromoVideo: "Vidéo de présentation",
-        promoModalTitle: "Vidéo de présentation — AISSAM SHOP",
-        step1Label: "1. Choisir le produit",
-        step2Label: "2. Ajouter au panier",
-        step3Label: "3. Remplir le formulaire",
-        step4Label: "4. Attendre l'appel de confirmation",
-        addToCart: "Ajouter au panier",
-        detailsBtn: "Détails",
-        dockAddedPrefix: "Ajouté au panier :",
-        dockFillFormBtn: "Remplir le formulaire de commande →",
-        catalogTitle: "Produits & Catégories",
-        catalogSubtitle: "Sélection disponible en Dirham Marocain (MAD)",
-        searchPlaceholder: "Rechercher un produit (montre, audio, sac)...",
-        filterAll: "Toutes les sélections",
-        filterFeatured: "Produits phares",
-        filterNew: "Nouveautés",
-        filterOffers: "Promotions",
-        sortDefault: "Tri par défaut",
-        sortPriceAsc: "Prix : croissant",
-        sortPriceDesc: "Prix : décroissant",
-        offersTitle: "Offres & Remises Spéciales",
-        offersSubtitle: "Tarifs promotionnels disponibles en Dirham Marocain (MAD)",
-        trustTitle: "Confiance & Livraison au Maroc",
-        trustSubtitle: "Achat simple et transparent avec paiement à la livraison",
-        trust1Title: "Paiement à la livraison",
-        trust1Desc: "Payez en espèces en MAD à la réception de votre colis dans les villes couvertes.",
-        trust2Title: "Villes marocaines",
-        trust2Desc: "Livraison assurée vers Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir, Meknès, Oujda et plus.",
-        trust3Title: "Traitement & Confirmation rapide",
-        trust3Desc: "Dès l'envoi du formulaire, votre commande est enregistrée et traitée dans les plus brefs délais.",
-        trust4Title: "Identité AISSAM SHOP",
-        trust4Desc: "Sélection moderne alliant design soigné et simplicité d'utilisation au quotidien.",
-        checkoutTitle: "Formulaire de Confirmation de Commande",
-        checkoutSubtitle: "Vérifiez vos articles et renseignez vos coordonnées pour valider votre commande",
-        labelName: "Nom complet *",
-        labelPhone: "Téléphone marocain *",
-        labelCity: "Ville du Maroc *",
-        selectCityPlaceholder: "Choisir une ville...",
-        labelPayment: "Mode de paiement",
-        labelAddress: "Adresse complète de livraison *",
-        labelNotes: "Notes supplémentaires (optionnel)",
-        submitOrderBtn: "Envoyer la commande",
-        sendingOrderBtn: "Envoi en cours...",
-        cartHeading: "Votre panier & aperçu",
-        footerTagline: "Boutique e-commerce orientée marché marocain avec paiement à la livraison.",
-        designerCredit: "Conçu par ESSAMGANI AISSAM",
-        emptyCart: "Votre panier est vide. Ajoutez un article pour commander.",
-        tblCustomer: "Client",
-        tblPhone: "Téléphone",
-        tblCity: "Ville",
-        tblAddress: "Adresse",
-        tblItems: "Articles & Quantités",
-        tblTotal: "Montant total",
-        tblNotes: "Notes",
-        errRequired: "Ce champ est obligatoire.",
-        errPhone: "Entrez un numéro marocain valide (ex. 06XXXXXXXX ou +2126XXXXXXXX).",
-        errEmptyCart: "Ajoutez au moins un produit au panier avant d'envoyer la commande.",
-        confirmCardTitle: "Votre commande est enregistrée !",
-        confirmCardBody: "Votre commande est bien enregistrée chez AISSAM SHOP ; veuillez simplement attendre l'appel téléphonique pour confirmer la commande.",
-        confirmPaymentTag: "Paiement en espèces à la livraison (MAD)"
+  <div id="checkoutToast" class="checkout-toast" role="region" aria-live="polite">
+    <span id="toastText">تمت الإضافة إلى السلة</span>
+    <button type="button" id="toastCheckoutBtn" class="neon-btn primary small">ملء استمارة الطلب</button>
+  </div>
+
+  <!--
+    محرك C++ اختياري (يُترجم بـ Emscripten إلى wasm/cart_engine.wasm):
+    #include <emscripten/emscripten.h>
+    extern "C" {
+      EMSCRIPTEN_KEEPALIVE
+      int calc_total_mad(int price_mad, int qty, int multiplier) {
+        return price_mad * qty * multiplier;
       }
+    }
+  -->
+  <script>
+    const FACEBOOK_PAGE_URL = ""; // ضع رابط صفحتك على فيسبوك لاحقاً
+    const ORDER_EMAIL = "essamgani19@gmail.com";
+    const CART_STORAGE_KEY = "aissam_neon_cart_v1";
+
+    const SEGMENT_TITLES = {
+      discounts: "تخفيضاتنا",
+      seasonal: "منتوجات موسمية",
+      ads: "العروض الإعلانية"
     };
 
     const FALLBACK_PRODUCTS = [
       {
-        id: "product-01",
-        nameAr: "ساعة ذكية موديل 01",
-        nameFr: "Montre Connectée Modèle 01",
-        category: "wearables",
-        categoryAr: "ساعات وإكسسوارات ذكية",
-        categoryFr: "Montres & Wearables",
-        collection: "featured",
-        badgeAr: "مميز",
-        badgeFr: "Populaire",
-        isOffer: false,
-        priceMad: 349,
-        compareMad: 499,
+        id: "disc-01",
+        segment: "discounts",
+        nameAr: "ساعة ذكية — تخفيض 01",
+        priceMad: 299,
+        compareMad: 449,
         image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
-        descAr: "تصميم عصري وشاشة واضحة لمتابعة النشاط اليومي والإشعارات بسهولة.",
-        descFr: "Design moderne et affichage clair pour le suivi quotidien et les notifications."
+        descAr: "تخفيض مباشر على ساعة عصرية بشاشة واضحة ومتابعة يومية."
       },
       {
-        id: "product-02",
-        nameAr: "سماعات لاسلكية موديل 02",
-        nameFr: "Casque Sans Fil Modèle 02",
-        category: "audio",
-        categoryAr: "صوتيات لاسلكية",
-        categoryFr: "Audio Sans Fil",
-        collection: "new",
-        badgeAr: "وصل حديثاً",
-        badgeFr: "Nouveau",
-        isOffer: true,
-        priceMad: 249,
+        id: "disc-02",
+        segment: "discounts",
+        nameAr: "سماعات لاسلكية — تخفيض 02",
+        priceMad: 219,
         compareMad: 329,
         image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
-        descAr: "صوت نقي وعزل مريح مع بطارية مناسبة للاستخدام اليومي والتنقل.",
-        descFr: "Son clair et confort d'écoute adapté à l'usage quotidien et aux déplacements."
+        descAr: "صوت نقي وعزل مريح بسعر ترويجي محدود."
       },
       {
-        id: "product-03",
-        nameAr: "حقيبة عصرية موديل 03",
-        nameFr: "Sac Moderne Modèle 03",
-        category: "accessories",
-        categoryAr: "حقائب وإكسسوارات",
-        categoryFr: "Sacs & Accessoires",
-        collection: "offer",
-        badgeAr: "عرض خاص",
-        badgeFr: "Offre",
-        isOffer: true,
-        priceMad: 199,
-        compareMad: 279,
+        id: "seas-01",
+        segment: "seasonal",
+        nameAr: "حقيبة تنقل موسمية 01",
+        priceMad: 239,
+        compareMad: 299,
         image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
-        descAr: "حقيبة عملية بتقسيم منظم وخامة متينة تناسب العمل والدراسة والسفر.",
-        descFr: "Sac pratique à compartiments organisés et matière résistante pour le quotidien."
+        descAr: "تصميم عملي للموسم الحالي مع تقسيم منظم."
       },
       {
-        id: "product-04",
-        nameAr: "سوار رياضي موديل 04",
-        nameFr: "Bracelet Sport Modèle 04",
-        category: "wearables",
-        categoryAr: "ساعات وإكسسوارات ذكية",
-        categoryFr: "Montres & Wearables",
-        collection: "new",
-        badgeAr: "جديد",
-        badgeFr: "Nouveau",
-        isOffer: false,
-        priceMad: 219,
-        compareMad: 289,
-        image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&q=80",
-        descAr: "خفيف الوزن ومريح على المعصم مع متابعة عملية للتمارين والحركة اليومية.",
-        descFr: "Léger et confortable au poignet avec suivi pratique de l'activité quotidienne."
-      },
-      {
-        id: "product-05",
-        nameAr: "إضاءة مكتبية موديل 05",
-        nameFr: "Lampe Bureau Modèle 05",
-        category: "accessories",
-        categoryAr: "حقائب وإكسسوارات",
-        categoryFr: "Sacs & Accessoires",
-        collection: "offer",
-        badgeAr: "تخفيض",
-        badgeFr: "Promo",
-        isOffer: true,
+        id: "seas-02",
+        segment: "seasonal",
+        nameAr: "إضاءة مكتبية موسمية 02",
         priceMad: 179,
-        compareMad: 249,
-        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80",
-        descAr: "إضاءة أنيقة وهادئة للمكتب أو غرف الدراسة والقراءة الليلية.",
-        descFr: "Éclairage soigné et confortable pour bureau, étude ou lecture."
-      },
-      {
-        id: "product-06",
-        nameAr: "سماعات أذن موديل 06",
-        nameFr: "Écouteurs Modèle 06",
-        category: "audio",
-        categoryAr: "صوتيات لاسلكية",
-        categoryFr: "Audio Sans Fil",
-        collection: "featured",
-        badgeAr: "مميز",
-        badgeFr: "Sélection",
-        isOffer: false,
-        priceMad: 189,
         compareMad: 239,
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80",
+        descAr: "إضاءة هادئة للمكتب والدراسة خلال فترات المساء."
+      },
+      {
+        id: "ads-01",
+        segment: "ads",
+        nameAr: "سماعات أذن — عرض إعلاني 01",
+        priceMad: 189,
+        compareMad: 259,
         image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80",
-        descAr: "تصميم مدمج وسهل الحمل مع علبة شحن عملية واتصال مستقر.",
-        descFr: "Format compact facile à transporter avec boîtier pratique et connexion stable."
+        descAr: "الأكثر طلباً في الحملة الإعلانية الحالية مع علبة شحن."
       },
       {
-        id: "product-07",
-        nameAr: "إكسسوار رقمي موديل 07",
-        nameFr: "Accessoire Tech Modèle 07",
-        category: "wearables",
-        categoryAr: "ساعات وإكسسوارات ذكية",
-        categoryFr: "Montres & Wearables",
-        collection: "featured",
-        badgeAr: "مختار",
-        badgeFr: "Top",
-        isOffer: false,
+        id: "ads-02",
+        segment: "ads",
+        nameAr: "إكسسوار رقمي — عرض إعلاني 02",
         priceMad: 159,
-        compareMad: 210,
+        compareMad: 219,
         image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&q=80",
-        descAr: "قطعة عملية ومواكبة للاستخدام اليومي السريع في المنزل أو أثناء التنقل.",
-        descFr: "Accessoire pratique pensé pour un usage rapide au quotidien ou en déplacement."
-      },
-      {
-        id: "product-08",
-        nameAr: "حقيبة سفر صغيرة موديل 08",
-        nameFr: "Pochette Voyage Modèle 08",
-        category: "accessories",
-        categoryAr: "حقائب وإكسسوارات",
-        categoryFr: "Sacs & Accessoires",
-        collection: "new",
-        badgeAr: "وصل حديثاً",
-        badgeFr: "Nouveau",
-        isOffer: false,
-        priceMad: 169,
-        compareMad: 229,
-        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80",
-        descAr: "حجم مناسب لحفظ الأساسيات والكابلات والإكسسوارات بأمان أثناء الرحلات.",
-        descFr: "Format idéal pour ranger essentiels, câbles et accessoires en voyage."
+        descAr: "اختيار سريع ومناسب للاستخدام اليومي في المغرب."
       }
     ];
 
-    let PRODUCTS = [...FALLBACK_PRODUCTS];
+    let products = [...FALLBACK_PRODUCTS];
+    let cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    let activeSegment = "discounts";
+    let wasmCalcTotal = null;
 
-    const CATEGORIES = [
-      { id: "all", ar: "الكل", fr: "Tout" },
-      { id: "wearables", ar: "ساعات وإكسسوارات ذكية", fr: "Montres & Wearables" },
-      { id: "audio", ar: "صوتيات لاسلكية", fr: "Audio Sans Fil" },
-      { id: "accessories", ar: "حقائب وإكسسوارات", fr: "Sacs & Accessoires" }
-    ];
-
-    let currentLang = "ar";
-    let activeCategory = "all";
-    let cart = [];
-    let activeModalProductId = null;
-    let lastAddedProduct = null;
-    let isSubmittingOrder = false;
-
-    function t(key) {
-      return TRANSLATIONS[currentLang][key] || TRANSLATIONS.ar[key] || key;
-    }
-
-    function productName(p) {
-      return currentLang === "ar" ? p.nameAr : p.nameFr;
-    }
-
-    function productCategory(p) {
-      return currentLang === "ar" ? p.categoryAr : p.categoryFr;
-    }
-
-    function productDesc(p) {
-      return currentLang === "ar" ? p.descAr : p.descFr;
-    }
-
-    function productBadge(p) {
-      return currentLang === "ar" ? p.badgeAr : p.badgeFr;
-    }
-
-    function formatMad(amount) {
-      return `${amount} MAD`;
-    }
-
-    function setJourneyStage(stage) {
-      const steps = [
-        document.getElementById("step1Indicator"),
-        document.getElementById("step2Indicator"),
-        document.getElementById("step3Indicator"),
-        document.getElementById("step4Indicator")
-      ];
-      steps.forEach((el, idx) => {
-        if (!el) return;
-        const stepNum = idx + 1;
-        el.classList.remove("active", "completed");
-        if (stepNum < stage) {
-          el.classList.add("completed");
-        } else if (stepNum === stage) {
-          el.classList.add("active");
+    async function initWasmEngine() {
+      try {
+        const res = await fetch("./wasm/cart_engine.wasm");
+        if (!res.ok) return;
+        const { instance } = await WebAssembly.instantiateStreaming(res);
+        if (instance.exports && typeof instance.exports.calc_total_mad === "function") {
+          wasmCalcTotal = instance.exports.calc_total_mad;
         }
-      });
-    }
-
-    function animateFlyToCart(sourceEl, imageUrl) {
-      const cartBtn = document.getElementById("cartJumpBtn");
-      if (!sourceEl || !cartBtn) return;
-
-      const startRect = sourceEl.getBoundingClientRect();
-      const endRect = cartBtn.getBoundingClientRect();
-
-      const orb = document.createElement("div");
-      orb.className = "flying-cart-orb";
-      orb.style.left = `${startRect.left + startRect.width / 2 - 22}px`;
-      orb.style.top = `${startRect.top + startRect.height / 2 - 22}px`;
-
-      const img = document.createElement("img");
-      img.src = imageUrl;
-      img.alt = "";
-      orb.appendChild(img);
-      document.body.appendChild(orb);
-
-      requestAnimationFrame(() => {
-        const deltaX = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
-        const deltaY = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
-        orb.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.32)`;
-        orb.style.opacity = "0.2";
-      });
-
-      setTimeout(() => {
-        orb.remove();
-        cartBtn.classList.remove("cart-pop-active");
-        void cartBtn.offsetWidth;
-        cartBtn.classList.add("cart-pop-active");
-      }, 720);
-    }
-
-    function showCheckoutDock(product) {
-      lastAddedProduct = product;
-      const dock = document.getElementById("floatingCheckoutDock");
-      const titleEl = document.getElementById("dockAddedTitle");
-      const subEl = document.getElementById("dockCartSummary");
-
-      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
-      const totalAmount = computeOrderTotal();
-
-      titleEl.textContent = `${t("dockAddedPrefix")} ${productName(product)}`;
-      subEl.textContent =
-        currentLang === "ar"
-          ? `عدد القطع: ${totalQty} • المجموع: ${formatMad(totalAmount)}`
-          : `Articles : ${totalQty} • Total : ${formatMad(totalAmount)}`;
-
-      dock.classList.add("visible");
-    }
-
-    function navigateToCheckoutForm() {
-      document.getElementById("floatingCheckoutDock").classList.remove("visible");
-      setJourneyStage(3);
-
-      const checkoutSection = document.getElementById("checkout");
-      const formPanel = document.getElementById("orderForm");
-      checkoutSection.scrollIntoView({ behavior: "smooth", block: "start" });
-
-      formPanel.classList.remove("checkout-highlight");
-      void formPanel.offsetWidth;
-      formPanel.classList.add("checkout-highlight");
-
-      setTimeout(() => {
-        document.getElementById("customerName").focus({ preventScroll: true });
-      }, 550);
-    }
-
-    function applyLanguage() {
-      document.documentElement.lang = t("lang");
-      document.documentElement.dir = t("dir");
-      document.getElementById("langLabel").textContent = t("toggleLabel");
-      document.getElementById("promoStrip").textContent = t("promoText");
-      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-      document.getElementById("confirmCardTitle").textContent = t("confirmCardTitle");
-      document.getElementById("confirmCardBody").textContent = t("confirmCardBody");
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (TRANSLATIONS[currentLang][key]) {
-          el.textContent = TRANSLATIONS[currentLang][key];
-        }
-      });
-
-      document.getElementById("submitOrderBtnText").textContent = isSubmittingOrder
-        ? t("sendingOrderBtn")
-        : t("submitOrderBtn");
-
-      if (lastAddedProduct) {
-        const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
-        document.getElementById("dockAddedTitle").textContent = `${t("dockAddedPrefix")} ${productName(lastAddedProduct)}`;
-        document.getElementById("dockCartSummary").textContent =
-          currentLang === "ar"
-            ? `عدد القطع: ${totalQty} • المجموع: ${formatMad(computeOrderTotal())}`
-            : `Articles : ${totalQty} • Total : ${formatMad(computeOrderTotal())}`;
+      } catch {
+        wasmCalcTotal = null;
       }
-
-      renderCategories();
-      renderCatalog();
-      renderOffers();
-      renderCartAndSummary();
     }
 
-    function renderCategories() {
-      const wrap = document.getElementById("categoryPills");
-      wrap.innerHTML = "";
-      CATEGORIES.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `cat-pill ${activeCategory === cat.id ? "active" : ""}`;
-        btn.textContent = currentLang === "ar" ? cat.ar : cat.fr;
-        btn.addEventListener("click", () => {
-          activeCategory = cat.id;
-          renderCategories();
-          renderCatalog();
-        });
-        wrap.appendChild(btn);
-      });
-    }
-
-    function getFilteredProducts() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const collectionFilter = document.getElementById("filterSelect").value;
-      const sortMode = document.getElementById("sortSelect").value;
-
-      let list = PRODUCTS.filter((p) => {
-        const matchesCat = activeCategory === "all" || p.category === activeCategory;
-        const matchesCollection =
-          collectionFilter === "all" ||
-          (collectionFilter === "offer" ? p.isOffer : p.collection === collectionFilter);
-        const matchesQuery =
-          !q ||
-          p.nameAr.toLowerCase().includes(q) ||
-          p.nameFr.toLowerCase().includes(q) ||
-          p.descAr.toLowerCase().includes(q) ||
-          p.descFr.toLowerCase().includes(q);
-        return matchesCat && matchesCollection && matchesQuery;
-      });
-
-      if (sortMode === "price-asc") {
-        list = [...list].sort((a, b) => a.priceMad - b.priceMad);
-      } else if (sortMode === "price-desc") {
-        list = [...list].sort((a, b) => b.priceMad - a.priceMad);
+    function calcTotalMad(items) {
+      if (typeof wasmCalcTotal === "function") {
+        return items.reduce((sum, item) => sum + wasmCalcTotal(item.priceMad, item.qty, 1), 0);
       }
-      return list;
+      return items.reduce((sum, item) => sum + item.priceMad * item.qty, 0);
     }
 
-    function createProductCard(product) {
-      const card = document.createElement("article");
-      card.className = "product-card";
-
-      const media = document.createElement("div");
-      media.className = "product-media";
-
-      const img = document.createElement("img");
-      img.src = product.image;
-      img.alt = productName(product);
-      img.loading = "lazy";
-
-      const badge = document.createElement("span");
-      badge.className = `product-badge ${product.isOffer ? "offer" : ""}`;
-      badge.textContent = productBadge(product);
-
-      media.append(img, badge);
-
-      const body = document.createElement("div");
-      const catTag = document.createElement("div");
-      catTag.className = "product-category-tag";
-      catTag.textContent = productCategory(product);
-
-      const title = document.createElement("h3");
-      title.className = "product-name";
-      title.textContent = productName(product);
-
-      const desc = document.createElement("p");
-      desc.className = "product-summary";
-      desc.textContent = productDesc(product);
-
-      body.append(catTag, title, desc);
-
-      const bottom = document.createElement("div");
-      const pricing = document.createElement("div");
-      pricing.className = "product-pricing";
-
-      const currentPrice = document.createElement("span");
-      currentPrice.className = "price-current";
-      currentPrice.textContent = formatMad(product.priceMad);
-
-      const comparePrice = document.createElement("span");
-      comparePrice.className = "price-compare";
-      comparePrice.textContent = formatMad(product.compareMad);
-
-      pricing.append(currentPrice, comparePrice);
-
-      const actions = document.createElement("div");
-      actions.className = "card-actions";
-
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "btn-primary";
-      addBtn.textContent = t("addToCart");
-      addBtn.addEventListener("click", () => addToCart(product.id, img));
-
-      const detailBtn = document.createElement("button");
-      detailBtn.type = "button";
-      detailBtn.className = "btn-secondary";
-      detailBtn.textContent = t("detailsBtn");
-      detailBtn.addEventListener("click", () => openProductModal(product.id));
-
-      actions.append(addBtn, detailBtn);
-      bottom.append(pricing, actions);
-      card.append(media, body, bottom);
-      return card;
+    function saveCart() {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      const totalQty = cart.reduce((s, item) => s + item.qty, 0);
+      document.getElementById("headerCartCount").textContent = String(totalQty);
+      renderCheckoutSummary();
     }
 
-    function renderCatalog() {
+    function navigate(routeName) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      const target = document.getElementById(`view-${routeName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".stepper span").forEach((el) => {
+        el.classList.toggle("active", el.dataset.step === routeName);
+      });
+      if (routeName === "checkout") renderCheckoutSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openSegment(segment) {
+      activeSegment = segment;
+      document.getElementById("segmentTitle").textContent = SEGMENT_TITLES[segment] || "المنتجات";
+      renderSegmentProducts();
+      navigate("segment");
+    }
+
+    function renderSegmentProducts() {
       const grid = document.getElementById("productsGrid");
-      const filtered = getFilteredProducts();
+      const filtered = products.filter((p) => p.segment === activeSegment);
+      const list = filtered.length ? filtered : products;
+
       grid.innerHTML = "";
-      filtered.forEach((p) => grid.appendChild(createProductCard(p)));
-
-      const countEl = document.getElementById("resultsCount");
-      countEl.textContent =
-        currentLang === "ar"
-          ? `عدد المنتجات المعروضة: ${filtered.length}`
-          : `Produits affichés : ${filtered.length}`;
-    }
-
-    function renderOffers() {
-      const offersGrid = document.getElementById("offersGrid");
-      offersGrid.innerHTML = "";
-      PRODUCTS.filter((p) => p.isOffer).forEach((p) => {
-        offersGrid.appendChild(createProductCard(p));
+      list.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        const compareHtml = p.compareMad ? `<span class="compare">${p.compareMad} MAD</span>` : "";
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.nameAr}" loading="lazy" />
+          <h3>${p.nameAr}</h3>
+          <div class="price-row">
+            <span class="price">${p.priceMad} MAD</span>
+            ${compareHtml}
+          </div>
+          <div class="card-actions">
+            <button type="button" class="neon-btn primary small add-btn">أضف إلى السلة</button>
+            <button type="button" class="neon-btn secondary small detail-btn">التفاصيل</button>
+          </div>
+        `;
+        card.querySelector(".add-btn").addEventListener("click", () => addToCart(p));
+        card.querySelector(".detail-btn").addEventListener("click", () => openDetail(p));
+        grid.appendChild(card);
       });
     }
 
-    function addToCart(productId, sourceElement) {
-      const product = PRODUCTS.find((p) => p.id === productId);
-      if (!product) return;
+    function addToCart(product) {
+      const found = cart.find((item) => item.id === product.id);
+      if (found) found.qty += 1;
+      else cart.push({ id: product.id, name: product.nameAr, priceMad: product.priceMad, qty: 1 });
+      saveCart();
 
-      const existing = cart.find((item) => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: productId, qty: 1 });
-      }
-
-      renderCartAndSummary();
-      setJourneyStage(2);
-
-      if (sourceElement) {
-        animateFlyToCart(sourceElement, product.image);
-      }
-
-      showCheckoutDock(product);
+      const total = calcTotalMad(cart);
+      const toast = document.getElementById("checkoutToast");
+      document.getElementById("toastText").textContent = `تمت إضافة "${product.nameAr}" • المجموع: ${total} MAD`;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 7000);
     }
 
     function changeQty(productId, delta) {
       const item = cart.find((entry) => entry.id === productId);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter((entry) => entry.id !== productId);
-      }
-      renderCartAndSummary();
+      if (item.qty <= 0) cart = cart.filter((entry) => entry.id !== productId);
+      saveCart();
     }
 
-    function computeOrderTotal() {
-      return cart.reduce((sum, entry) => {
-        const prod = PRODUCTS.find((p) => p.id === entry.id);
-        return sum + (prod ? prod.priceMad * entry.qty : 0);
-      }, 0);
-    }
-
-    function renderCartAndSummary() {
-      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
-      document.getElementById("cartCount").textContent = String(totalQty);
-
-      const listEl = document.getElementById("cartItemsList");
-      const thumbsBar = document.getElementById("selectedThumbsBar");
-      listEl.innerHTML = "";
-      thumbsBar.innerHTML = "";
-
-      if (cart.length === 0) {
-        const emptyMsg = document.createElement("p");
-        emptyMsg.style.color = "var(--text-secondary)";
-        emptyMsg.style.fontSize = "0.9rem";
-        emptyMsg.textContent = t("emptyCart");
-        listEl.appendChild(emptyMsg);
-      } else {
-        cart.forEach((entry) => {
-          const prod = PRODUCTS.find((p) => p.id === entry.id);
-          if (!prod) return;
-
-          const chip = document.createElement("div");
-          chip.className = "thumb-chip";
-          const chipImg = document.createElement("img");
-          chipImg.src = prod.image;
-          chipImg.alt = productName(prod);
-          const chipLabel = document.createElement("span");
-          chipLabel.textContent = `${productName(prod)} (×${entry.qty})`;
-          chip.append(chipImg, chipLabel);
-          thumbsBar.appendChild(chip);
-
-          const row = document.createElement("div");
-          row.className = "cart-row";
-
-          const left = document.createElement("div");
-          left.className = "cart-row-left";
-
-          const rImg = document.createElement("img");
-          rImg.src = prod.image;
-          rImg.alt = productName(prod);
-
-          const info = document.createElement("div");
-          const pTitle = document.createElement("div");
-          pTitle.style.fontWeight = "800";
-          pTitle.style.fontSize = "0.9rem";
-          pTitle.textContent = productName(prod);
-
-          const pSub = document.createElement("div");
-          pSub.style.fontSize = "0.8rem";
-          pSub.style.color = "var(--text-secondary)";
-          pSub.textContent = `${formatMad(prod.priceMad)} × ${entry.qty} = ${formatMad(prod.priceMad * entry.qty)}`;
-
-          info.append(pTitle, pSub);
-          left.append(rImg, info);
-
-          const controls = document.createElement("div");
-          controls.className = "qty-controls";
-
-          const minusBtn = document.createElement("button");
-          minusBtn.type = "button";
-          minusBtn.className = "qty-btn";
-          minusBtn.textContent = "-";
-          minusBtn.addEventListener("click", () => changeQty(prod.id, -1));
-
-          const qtyLabel = document.createElement("span");
-          qtyLabel.style.fontWeight = "800";
-          qtyLabel.style.minWidth = "20px";
-          qtyLabel.style.textAlign = "center";
-          qtyLabel.textContent = String(entry.qty);
-
-          const plusBtn = document.createElement("button");
-          plusBtn.type = "button";
-          plusBtn.className = "qty-btn";
-          plusBtn.textContent = "+";
-          plusBtn.addEventListener("click", () => changeQty(prod.id, 1));
-
-          controls.append(minusBtn, qtyLabel, plusBtn);
-          row.append(left, controls);
-          listEl.appendChild(row);
-        });
+    function renderCheckoutSummary() {
+      const box = document.getElementById("summaryBox");
+      if (!box) return;
+      if (!cart.length) {
+        box.textContent = "السلة فارغة حالياً. عد إلى الأقسام لإضافة منتج.";
+        return;
       }
+      const total = calcTotalMad(cart);
+      box.innerHTML =
+        cart.map((i) => `
+          <div class="cart-item-line">
+            <span>• ${i.name} — ${i.priceMad * i.qty} MAD</span>
+            <div class="qty-btns">
+              <button type="button" data-id="${i.id}" data-d="-1">-</button>
+              <span>${i.qty}</span>
+              <button type="button" data-id="${i.id}" data-d="1">+</button>
+            </div>
+          </div>
+        `).join("") +
+        `<div style="margin-top:10px;"><strong>المجموع الإجمالي: ${total} MAD</strong></div>`;
 
-      const nameVal = document.getElementById("customerName").value.trim() || "—";
-      const phoneVal = document.getElementById("customerPhone").value.trim() || "—";
-      const cityVal = document.getElementById("customerCity").value || "—";
-      const addrVal = document.getElementById("customerAddress").value.trim() || "—";
-      const notesVal = document.getElementById("customerNotes").value.trim() || "—";
-
-      const itemsSummaryText =
-        cart
-          .map((entry) => {
-            const p = PRODUCTS.find((item) => item.id === entry.id);
-            return p ? `${productName(p)} (${entry.qty} × ${formatMad(p.priceMad)})` : "";
-          })
-          .filter(Boolean)
-          .join(" | ") || "—";
-
-      const rowsData = [
-        [t("tblCustomer"), nameVal],
-        [t("tblPhone"), phoneVal],
-        [t("tblCity"), cityVal],
-        [t("tblAddress"), addrVal],
-        [t("tblItems"), itemsSummaryText],
-        [t("tblTotal"), formatMad(computeOrderTotal())],
-        [t("tblNotes"), notesVal]
-      ];
-
-      const tbody = document.getElementById("orderSummaryRows");
-      tbody.innerHTML = "";
-      rowsData.forEach(([label, val]) => {
-        const tr = document.createElement("tr");
-        const th = document.createElement("th");
-        th.textContent = label;
-        const td = document.createElement("td");
-        td.textContent = val;
-        tr.append(th, td);
-        tbody.appendChild(tr);
+      box.querySelectorAll("button[data-id]").forEach((btn) => {
+        btn.addEventListener("click", () => changeQty(btn.dataset.id, Number(btn.dataset.d)));
       });
     }
 
-    function openProductModal(productId) {
-      const prod = PRODUCTS.find((p) => p.id === productId);
-      if (!prod) return;
-      activeModalProductId = prod.id;
-      document.getElementById("modalTitle").textContent = productName(prod);
-      document.getElementById("modalImg").src = prod.image;
-      document.getElementById("modalImg").alt = productName(prod);
-      document.getElementById("modalDesc").textContent = productDesc(prod);
-      document.getElementById("modalPrice").textContent = formatMad(prod.priceMad);
-      const modal = document.getElementById("productModal");
-      if (typeof modal.showModal === "function") {
-        modal.showModal();
-      }
-    }
-
-    function isValidMoroccanPhone(phone) {
-      const cleaned = phone.replace(/[\s()-]/g, "");
-      return /^(?:\+212|00212|0)?[567]\d{8}$/.test(cleaned);
-    }
-
-    function validateOrderForm() {
-      let valid = true;
-      const nameEl = document.getElementById("customerName");
-      const phoneEl = document.getElementById("customerPhone");
-      const cityEl = document.getElementById("customerCity");
-      const addrEl = document.getElementById("customerAddress");
-
-      document.getElementById("errName").textContent = "";
-      document.getElementById("errPhone").textContent = "";
-      document.getElementById("errCity").textContent = "";
-      document.getElementById("errAddress").textContent = "";
-
-      if (!nameEl.value.trim()) {
-        document.getElementById("errName").textContent = t("errRequired");
-        valid = false;
-      }
-
-      if (!isValidMoroccanPhone(phoneEl.value.trim())) {
-        document.getElementById("errPhone").textContent = t("errPhone");
-        valid = false;
-      }
-
-      if (!cityEl.value) {
-        document.getElementById("errCity").textContent = t("errRequired");
-        valid = false;
-      }
-
-      if (!addrEl.value.trim()) {
-        document.getElementById("errAddress").textContent = t("errRequired");
-        valid = false;
-      }
-
-      if (cart.length === 0) {
-        valid = false;
-      }
-
-      return valid;
-    }
-
-    function buildOrderData() {
-      const itemsList = cart.map((entry) => {
-        const prod = PRODUCTS.find((p) => p.id === entry.id);
-        return {
-          productName: prod ? `${prod.nameAr} / ${prod.nameFr}` : entry.id,
-          quantity: entry.qty,
-          unitPriceMad: prod ? prod.priceMad : 0,
-          subtotalMad: prod ? prod.priceMad * entry.qty : 0,
-          imageUrl: prod ? prod.image : ""
-        };
-      });
-
-      const formattedItems = itemsList
-        .map((i) => `• ${i.productName} | Qty: ${i.quantity} × ${i.unitPriceMad} MAD = ${i.subtotalMad} MAD\n  🖼️ ${i.imageUrl}`)
-        .join("\n");
-
-      const totalMad = computeOrderTotal();
-      const orderTimestamp = new Date().toLocaleString("en-GB", {
-        timeZone: "Africa/Casablanca"
-      });
-      const orderRef = `AS-${Math.floor(100000 + Math.random() * 900000)}`;
-
-      return {
-        orderRef,
-        customerName: document.getElementById("customerName").value.trim(),
-        phoneNumber: document.getElementById("customerPhone").value.trim(),
-        moroccanCity: document.getElementById("customerCity").value,
-        deliveryAddress: document.getElementById("customerAddress").value.trim(),
-        notes: document.getElementById("customerNotes").value.trim() || "—",
-        itemsList,
-        formattedItems,
-        totalMad,
-        orderTimestamp
+    function openDetail(product) {
+      document.getElementById("detailTitle").textContent = product.nameAr;
+      document.getElementById("detailImg").src = product.image;
+      document.getElementById("detailDesc").textContent = product.descAr;
+      document.getElementById("detailPrice").textContent = `${product.priceMad} MAD`;
+      const addBtn = document.getElementById("detailAddBtn");
+      addBtn.onclick = () => {
+        addToCart(product);
+        document.getElementById("detailModal").close();
       };
+      document.getElementById("detailModal").showModal();
     }
 
-    function dispatchOrderToGmailBackground(data) {
-      const payload = {
-        _subject: `New Order [${data.orderRef}] — AISSAM SHOP | ${data.customerName} (${data.totalMad} MAD)`,
-        _template: "table",
-        order_reference: data.orderRef,
-        customer_full_name: data.customerName,
-        phone_number: data.phoneNumber,
-        moroccan_city: data.moroccanCity,
-        delivery_address: data.deliveryAddress,
-        ordered_products_quantities_and_images: data.formattedItems,
-        total_order_amount: `${data.totalMad} MAD`,
-        payment_method: "Cash on Delivery (الدفع عند الاستلام)",
-        order_date_and_time: data.orderTimestamp,
-        customer_notes: data.notes
-      };
-
-      fetch(FORMSUBMIT_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload),
-        keepalive: true
-      }).catch(() => {});
-    }
-
-    function showNeonConfirmationCard(data) {
-      const card = document.getElementById("neonConfirmCard");
-      const refEl = document.getElementById("confirmOrderRef");
-      refEl.textContent =
-        currentLang === "ar"
-          ? `رقم الطلب: ${data.orderRef} • المجموع: ${formatMad(data.totalMad)}`
-          : `Réf. commande : ${data.orderRef} • Total : ${formatMad(data.totalMad)}`;
-
-      card.classList.add("visible");
-      setJourneyStage(4);
-      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    async function loadProductsFromJson() {
+    async function initProducts() {
       try {
-        const response = await fetch("./products.json", { cache: "no-store" });
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-        const data = await response.json();
-        if (Array.isArray(data) && data.length > 0) {
-          PRODUCTS = data;
-          renderCatalog();
-          renderOffers();
-          renderCartAndSummary();
-        }
-      } catch (error) {
-        console.warn("Loaded fallback catalog:", error);
+        const res = await fetch("./products.json", { cache: "no-store" });
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) products = data;
+      } catch {
+        products = [...FALLBACK_PRODUCTS];
       }
     }
 
-    document.getElementById("langToggle").addEventListener("click", () => {
-      currentLang = currentLang === "ar" ? "fr" : "ar";
-      applyLanguage();
-    });
+    function initSplash() {
+      const splash = document.getElementById("splashScreen");
+      const hide = () => splash.classList.add("hide");
+      document.getElementById("skipSplashBtn").addEventListener("click", hide);
+      setTimeout(hide, 1500);
+    }
 
-    document.getElementById("mobileMenuBtn").addEventListener("click", (e) => {
-      const drawer = document.getElementById("mobileDrawer");
-      const expanded = drawer.classList.toggle("open");
-      e.currentTarget.setAttribute("aria-expanded", String(expanded));
-    });
-
-    document.getElementById("openPromoVideoBtn").addEventListener("click", () => {
-      const modal = document.getElementById("promoVideoModal");
-      const player = document.getElementById("promoVideoPlayer");
-      if (typeof modal.showModal === "function") {
-        modal.showModal();
-        player.play().catch(() => {});
+    function initFacebookButton() {
+      const fb = document.getElementById("followFbBtn");
+      if (!FACEBOOK_PAGE_URL) {
+        fb.addEventListener("click", (e) => {
+          e.preventDefault();
+          alert("أضف رابط صفحتك على فيسبوك داخل FACEBOOK_PAGE_URL");
+        });
+        return;
       }
+      fb.href = FACEBOOK_PAGE_URL;
+    }
+
+    function isValidMoroccanPhone(v) {
+      return /^(?:\+212|00212|0)?[567]\d{8}$/.test(v.replace(/[\s()-]/g, ""));
+    }
+
+    document.querySelectorAll("[data-route]").forEach((el) => {
+      el.addEventListener("click", () => navigate(el.dataset.route));
+    });
+    document.querySelectorAll(".hub-card").forEach((card) => {
+      card.addEventListener("click", () => openSegment(card.dataset.segment));
+    });
+    document.getElementById("shopNowBtn").addEventListener("click", () => navigate("hub"));
+    document.getElementById("toastCheckoutBtn").addEventListener("click", () => {
+      document.getElementById("checkoutToast").classList.remove("show");
+      navigate("checkout");
+    });
+    document.getElementById("watchVideoBtn").addEventListener("click", () => {
+      const modal = document.getElementById("videoModal");
+      const video = document.getElementById("brandVideo");
+      modal.showModal();
+      video.play().catch(() => {});
+    });
+    document.getElementById("closeVideoBtn").addEventListener("click", () => {
+      document.getElementById("brandVideo").pause();
+      document.getElementById("videoModal").close();
+    });
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+      document.getElementById("detailModal").close();
     });
 
-    document.getElementById("closePromoVideoBtn").addEventListener("click", () => {
-      const modal = document.getElementById("promoVideoModal");
-      const player = document.getElementById("promoVideoPlayer");
-      player.pause();
-      modal.close();
-    });
-
-    document.getElementById("modalAddBtn").addEventListener("click", () => {
-      if (activeModalProductId) {
-        addToCart(activeModalProductId, document.getElementById("modalImg"));
-      }
-      document.getElementById("productModal").close();
-    });
-
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("productModal").close();
-    });
-
-    document.getElementById("dockGoCheckoutBtn").addEventListener("click", navigateToCheckoutForm);
-    document.getElementById("heroOrderShortcut").addEventListener("click", (e) => {
+    document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      navigateToCheckoutForm();
-    });
+      const statusMsg = document.getElementById("statusMsg");
+      statusMsg.className = "";
 
-    document.getElementById("closeDockBtn").addEventListener("click", () => {
-      document.getElementById("floatingCheckoutDock").classList.remove("visible");
-    });
-
-    document.getElementById("closeConfirmCardBtn").addEventListener("click", () => {
-      document.getElementById("neonConfirmCard").classList.remove("visible");
-    });
-
-    ["searchInput", "filterSelect", "sortSelect"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", renderCatalog);
-      document.getElementById(id).addEventListener("change", renderCatalog);
-    });
-
-    ["customerName", "customerPhone", "customerCity", "customerAddress", "customerNotes"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", () => {
-        setJourneyStage(3);
-        renderCartAndSummary();
-      });
-      document.getElementById(id).addEventListener("change", () => {
-        setJourneyStage(3);
-        renderCartAndSummary();
-      });
-    });
-
-    document.getElementById("orderForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (isSubmittingOrder) return;
-
-      const feedback = document.getElementById("orderFeedback");
-      feedback.className = "feedback-box";
-
-      if (cart.length === 0) {
-        feedback.textContent = t("errEmptyCart");
-        feedback.classList.add("error");
+      if (!cart.length) {
+        statusMsg.className = "status-err";
+        statusMsg.textContent = "أضف منتجاً واحداً على الأقل قبل إرسال الطلب.";
         return;
       }
 
-      if (!validateOrderForm()) {
+      const nameVal = document.getElementById("fullName").value.trim();
+      const phoneVal = document.getElementById("phone").value.trim();
+      const cityVal = document.getElementById("city").value.trim();
+      const addrVal = document.getElementById("address").value.trim();
+
+      if (!nameVal || !cityVal || !addrVal || !isValidMoroccanPhone(phoneVal)) {
+        statusMsg.className = "status-err";
+        statusMsg.textContent = "تحقق من تعبئة جميع الحقول ورقم الهاتف المغربي بشكل صحيح.";
         return;
       }
 
-      const data = buildOrderData();
-      const submitBtn = document.getElementById("submitOrderBtn");
-      const submitBtnText = document.getElementById("submitOrderBtnText");
+      const total = calcTotalMad(cart);
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "جارٍ الإرسال...";
 
-      isSubmittingOrder = true;
-      submitBtn.disabled = true;
-      submitBtn.classList.add("is-sending");
-      submitBtnText.textContent = t("sendingOrderBtn");
-
-      dispatchOrderToGmailBackground(data);
-
-      setTimeout(() => {
-        showNeonConfirmationCard(data);
-        isSubmittingOrder = false;
-        submitBtn.disabled = false;
-        submitBtn.classList.remove("is-sending");
-        submitBtnText.textContent = t("submitOrderBtn");
-      }, 320);
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${ORDER_EMAIL}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `طلب جديد - AISSAM SHOP (${total} MAD)`,
+            customer_name: nameVal,
+            phone: phoneVal,
+            city: cityVal,
+            address: addrVal,
+            items: cart.map((i) => `${i.name} x${i.qty}`).join(" | "),
+            total_mad: `${total} MAD`
+          })
+        });
+        if (!res.ok) throw new Error("Network error");
+        cart = [];
+        saveCart();
+        statusMsg.className = "status-ok";
+        statusMsg.textContent = "تم إرسال طلبك بنجاح، يرجى انتظار المكالمة الهاتفية للتأكيد.";
+      } catch {
+        statusMsg.className = "status-err";
+        statusMsg.textContent = "تعذر الإرسال حالياً، حاول مجدداً.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "تأكيد وإرسال الطلب إلى Gmail";
+      }
     });
 
-    document.getElementById("yearNow").textContent = String(new Date().getFullYear());
-    applyLanguage();
-    loadProductsFromJson();
+    saveCart();
+    initFacebookButton();
+    initProducts();
+    initWasmEngine();
+    initSplash();
   </script>
 </body>
 </html>
